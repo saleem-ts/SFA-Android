@@ -1,0 +1,696 @@
+package com.product.sfa.lmd.Inventory.loadin.lmdloadbatch.batchNew;
+
+import android.content.Context;
+import android.os.Handler;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.product.sfa.R;
+import com.product.sfa.inventory.loadin.DecimalDigitsInputFilter;
+import com.product.sfa.inventory.loadin.batch.BatchArrayList;
+import com.product.sfa.inventory.loadin.batch.BatchTotal;
+import com.product.sfa.startdayenddayprocess.StartEndDayProcessSharedPref;
+import com.product.sfa.utils.customalertdialog.CustomAlertDialog;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import java.util.ArrayList;
+import java.util.Locale;
+
+public class LoadInLmdBatchNewAdapter extends RecyclerView.Adapter<LoadInLmdBatchNewAdapter.ViewHolderCustomer> implements CustomAlertDialog.OnAlertButtonClickListeners{
+
+
+    private Context cContext;
+    private ArrayList<BatchArrayList> batch_list;
+
+    Boolean isEditing = false;
+    BatchTotal totListener;
+    String weighingItem;
+    String status="",VanToVanFlag;
+    String reasonId;
+
+
+    public LoadInLmdBatchNewAdapter(Context cContext, ArrayList<BatchArrayList> batch_list, String weighingItem, String status, String VanToVanFlag, String reasonId) {
+        this.cContext = cContext;
+        this.batch_list = batch_list;
+        this.weighingItem = weighingItem;
+        this.status = status;
+        this.VanToVanFlag = VanToVanFlag;
+        this.reasonId = reasonId;
+
+        this.totListener =  (BatchTotal) cContext;
+
+    }
+
+
+    @Override
+    public LoadInLmdBatchNewAdapter.ViewHolderCustomer onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view;
+
+        view = LayoutInflater.from(parent.getContext()).inflate(R.layout.loadin_batch_new_adapter, parent, false);
+
+        return new LoadInLmdBatchNewAdapter.ViewHolderCustomer(view, new LoadInLmdBatchNewAdapter.CustomTextWatcher());
+
+    }
+
+
+
+    @Override
+    public long getItemId(int position) {
+        return super.getItemId(position);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolderCustomer holder, int position) {
+
+//        try{
+        final BatchArrayList model = batch_list.get(position);
+        holder.tvBatchDate.setText(model.getBatch_Date());
+        holder.tvBatchCode.setText(model.getBatch_Code());
+        holder.tvUom.setText(model.getBatch_Uom());
+        if (weighingItem.equals("Y"))
+        holder.tvUomQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(model.getSysQty())));
+        else
+        holder.tvUomQty.setText(model.getSysQty());
+
+        if (status.equals("LD") || status.equals("ND") || VanToVanFlag.equals("TI")) {
+            holder.rlLiPlus.setEnabled(false);
+            holder.rlLiPlus.setAlpha(0.5f);
+            holder.rlLiMinus.setAlpha(0.5f);
+            holder.rlLiMinus.setEnabled(false);
+            holder.ivMinus.setEnabled(false);
+            holder.ivPlus.setEnabled(false);
+            holder.etLiQty.setEnabled(false);
+        } else {
+                holder.rlLiMinus.setEnabled(true);
+                holder.rlLiMinus.setAlpha(1.0f);
+                holder.rlLiPlus.setEnabled(true);
+                holder.rlLiPlus.setAlpha(1.0f);
+                holder.etLiQty.setEnabled(true);
+                holder.etAdjQty.setEnabled(true);
+                holder.ivMinus.setEnabled(true);
+                holder.ivPlus.setEnabled(true);
+//            }
+        }
+
+        if (weighingItem.equals("Y")) {
+            if (model.getAdjQty().equals("0.000")) {
+                holder.etAdjQty.setText("0.0");
+            } else {
+                holder.etAdjQty.setText(model.getAdjQty());
+            }
+            if (model.getLiQty().equals("0.000")) {
+                holder.etLiQty.setHint("0");
+            } else {
+                holder.etLiQty.setText(model.getLiQty());
+            }
+        } else {
+            if (model.getAdjQty().equals("0")) {
+                holder.etAdjQty.setText("0");
+            } else {
+                holder.etAdjQty.setText(model.getAdjQty());
+            }
+            if (model.getLiQty().equals("0")) {
+                holder.etLiQty.setHint("0");
+            } else {
+                holder.etLiQty.setText(model.getLiQty());
+            }
+        }
+            if (weighingItem.equals("Y")) {
+
+                int decimalCount = 0;
+                String dCount = StartEndDayProcessSharedPref.getweighing_decimalcount();
+                if (dCount != null && !dCount.isEmpty()) {
+                    decimalCount = Integer.parseInt(dCount);
+                }
+                if (decimalCount > 0) {
+                    InputFilter[] filters = new InputFilter[]{new DecimalDigitsInputFilter(10, decimalCount)};
+                    holder.etLiQty.setFilters(filters);
+
+                }
+            } else {
+                holder.etLiQty.setInputType(InputType.TYPE_CLASS_NUMBER);
+
+            }
+
+
+
+
+        holder.rlLiPlus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                holder.rlLiPlus.startAnimation(AnimationUtils.loadAnimation(cContext, R.anim.anim_item));
+                holder.etLiQty.clearFocus();
+                if (holder.etLiQty.getText().length() > 0) {
+                    if(model.getWeighingItem().equals("Y")){
+                        double sysqty= safeParseDouble(model.getSysQty());
+                        double currentval=safeParseDouble(holder.etLiQty.getText().toString());
+                        if (sysqty >= currentval) {
+                            double newval = currentval + 1;
+                            if(newval <= sysqty) {
+                                holder.etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(newval))));
+                                double Value = Double.parseDouble(model.getSysQty()) - newval;
+                                holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(Value))));
+                            }else{
+                                holder.etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(currentval))));
+                                double Value = Double.parseDouble(model.getSysQty()) - currentval;
+                                holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(Value))));
+
+                            }
+//                                holder.etAdjQty.setText(String.valueOf(Value));
+                            batch_list.get(position).setAdjQty(holder.etAdjQty.getText().toString());
+                            batch_list.get(position).setLiQty(holder.etLiQty.getText().toString());
+                            isEditing = false;
+                            totListener.updateTotalDecimal();
+                        } else {
+                            Double balance = Double.parseDouble(model.getSysQty()) - Double.parseDouble(holder.etLiQty.getText().toString());
+                            Double val = Double.parseDouble(String.valueOf(0));
+                            val = val + 1;
+                            Double Value = Double.parseDouble(model.getSysQty()) - val;
+//                                holder.etAdjQty.setText(String.valueOf(Value));
+                            holder.etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf( val))));
+                            holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(Value))));
+                            batch_list.get(position).setAdjQty(holder.etAdjQty.getText().toString());
+                            batch_list.get(position).setLiQty(String.valueOf(val));
+                            isEditing = false;
+                            totListener.updateTotalDecimal();
+                        }
+                    }
+                    else {
+                        if (Integer.parseInt(model.getSysQty()) > Integer.parseInt(holder.etLiQty.getText().toString())) {
+                            int val = 0;
+                            if (holder.etLiQty.getText().toString().equals(""))
+                                val = 0;
+                            else
+                                val = Integer.parseInt(holder.etLiQty.getText().toString());
+                            val = val + 1;
+                            holder.etLiQty.setText(String.valueOf(val));
+                            int Value = Integer.parseInt(model.getSysQty()) - val;
+                            holder.etAdjQty.setText(String.valueOf(Value));
+                            batch_list.get(position).setAdjQty(holder.etAdjQty.getText().toString());
+                            batch_list.get(position).setLiQty(holder.etLiQty.getText().toString());
+                            isEditing = false;
+                            totListener.updateTotal();
+                        }
+                    }
+                }
+                else {
+                    if(model.getWeighingItem().equals("Y")){
+                        //holder.etLiQty.setText("1");
+                        holder.etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 1.0));
+                        double sysQty = Double.parseDouble(model.getSysQty());
+                        double liQty = Double.parseDouble(holder.etLiQty.getText().toString());
+                        double adjQty = sysQty - liQty;
+                        holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", adjQty));
+                        batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 1.0));
+                        batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", adjQty));
+                        totListener.updateTotalDecimal();
+                    }
+                    else {
+                        holder.etLiQty.setText("1");
+                        int sysQty = Integer.parseInt(model.getSysQty());
+                        int liQty = Integer.parseInt(holder.etLiQty.getText().toString());
+                        int adjQty = sysQty - liQty;
+                        holder.etAdjQty.setText(String.valueOf(adjQty));
+                        batch_list.get(position).setLiQty("1");
+                        batch_list.get(position).setAdjQty(String.valueOf(adjQty));
+                        totListener.updateTotal();
+                    }
+
+                }
+
+            }
+        });
+
+        holder.rlLiMinus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                {
+                    holder.rlLiMinus.startAnimation(AnimationUtils.loadAnimation(cContext, R.anim.anim_item));
+                    holder.etLiQty.clearFocus();
+                    if (!holder.etLiQty.getText().toString().equals("") || !holder.etLiQty.getText().toString().equals(".")) {
+                        if(weighingItem.equals("Y")){
+                            if (!holder.etLiQty.getText().toString().equals("") || !holder.etLiQty.getText().toString().equals(".")) {
+                                Double val = safeParseDouble(holder.etLiQty.getText().toString());
+                                Double sysqty = safeParseDouble(model.getSysQty());
+                                if (val > 0.0) {
+                                    if (val <= sysqty) {
+                                        val = val - 1;
+                                        if(val <= 0)
+                                        {
+                                            holder.etLiQty.setText(String.valueOf(Double.parseDouble(String.valueOf(0))));
+                                            holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(sysqty))));
+
+                                        }else {
+                                            holder.etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(val))));
+                                            double Value = sysqty - val;
+//                                        holder.etAdjQty.setText(String.valueOf(Value));
+                                            holder.etAdjQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(String.valueOf(Value))));
+
+                                        }
+
+                                        batch_list.get(position).setAdjQty(holder.etAdjQty.getText().toString());
+                                        batch_list.get(position).setLiQty(holder.etLiQty.getText().toString());
+                                        isEditing = false;
+                                        totListener.updateTotalDecimal();
+                                    } else {
+                                        batch_list.get(position).setLiQty("0.000");
+                                        holder.etLiQty.setText("");
+                                        holder.etAdjQty.setText(model.getSysQty());
+                                        batch_list.get(position).setAdjQty(model.getSysQty());
+                                        totListener.updateTotalDecimal();
+                                    }
+                                }
+                            }
+                        }
+                        else {
+                            if (Integer.parseInt(holder.etLiQty.getText().toString()) != 0) {
+                                int val = Integer.parseInt(holder.etLiQty.getText().toString());
+                                val = val - 1;
+                                if (val > 0) {
+                                    val = val;
+                                } else {
+                                    val = 0;
+                                }
+                                holder.etLiQty.setText(String.valueOf(val));
+                                int Value = Integer.parseInt(model.getSysQty()) - val;
+                                holder.etAdjQty.setText(String.valueOf(Value));
+
+                                batch_list.get(position).setAdjQty(holder.etAdjQty.getText().toString());
+                                batch_list.get(position).setLiQty(holder.etLiQty.getText().toString());
+                                isEditing = false;
+                                totListener.updateTotal();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+        holder.etLiQty.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                holder.etLiQty.getText().clear();
+
+            }
+        });
+
+        holder.etLiQty.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if (b) {
+                    //if(Integer.parseInt(holder.etHUom.getText().toString().trim()) < Integer.parseInt(model.getHQty()))
+                    {
+                        holder.textWatcher.updatePosition(position, "liQty", model.getIndex(), holder.etLiQty, holder.tvUomQty, holder.etAdjQty);
+                        holder.etLiQty.addTextChangedListener(holder.textWatcher);
+                        isEditing = true;
+                    }
+                } else {
+                    holder.etLiQty.removeTextChangedListener(holder.textWatcher);
+                    isEditing = false;
+                }
+            }
+        });
+        holder.etAdjQty.setSelection(holder.etAdjQty.getText().length());
+        holder.etLiQty.setSelection(holder.etLiQty.getText().length());
+
+//        } catch (Exception ex) {
+//            ex.printStackTrace();
+//            StackTraceElement element = ex.getStackTrace()[0];
+//            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+//            String fullMessage = String.valueOf(ex) + "\n" + location;
+//            showAlertDialog(cContext.getResources().getString(R.string.alert), fullMessage, cContext.getResources().getString(R.string.ok), "", "", "");
+//        }
+
+
+    }
+    @Override
+    public int getItemCount() {
+        return batch_list.size();
+    }
+
+    public boolean isNumberValid(String number) {
+
+        return number.matches("^(?:(?:\\-{1})?\\d+(?:\\.{1}\\d+)?)$");
+    }
+
+    @Override
+    public void onAlertPositiveButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+    private void showAlertDialog(String title, String description, String positiveBtn, String negativeBtn, String tag, Object supplementaryValues) {
+        new CustomAlertDialog.Builder()
+                .with(cContext)
+                .setTitle(title)
+                .setDescription(description)
+                .setPositiveButtonText(positiveBtn)
+                .setNegativeButtonText(negativeBtn)
+                .setSupplementValues(supplementaryValues)
+                .setTag(tag)
+                .setListener(this)
+                .isCancelable(false)
+                .show();
+    }
+
+    @Override
+    public void onAlertNegativeButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+
+    public static class ViewHolderCustomer extends RecyclerView.ViewHolder {
+
+        TextView tvBatchCode;
+
+        TextView tvBatchDate;
+        TextView tvUom;
+        TextView tvUomQty;
+        ImageView ivMinus,ivPlus;
+
+        EditText etAdjQty,etLiQty;
+        // RelativeLayout rlCustomerItems;
+        RelativeLayout rlAdjPlus,rlLiPlus,rlAdjMinus,rlLiMinus;
+
+        public LoadInLmdBatchNewAdapter.CustomTextWatcher textWatcher;
+
+        public ViewHolderCustomer(@NonNull View itemView, LoadInLmdBatchNewAdapter.CustomTextWatcher watcher) {
+            super(itemView);
+//            try{
+            tvBatchCode = itemView.findViewById(R.id.tv_batch_value);
+            tvBatchDate = itemView.findViewById(R.id.tv_expiry_date);
+            ivMinus = itemView.findViewById(R.id.btn_minus);
+            ivPlus = itemView.findViewById(R.id.btn_plus);
+            tvUom = itemView.findViewById(R.id.tv_li_qty_uom);
+            tvUomQty = itemView.findViewById(R.id.tv_li_qty_value);
+//            rlAdjPlus = itemView.findViewById(R.id.rl_plus_case_sales_adapter1);
+            rlLiPlus = itemView.findViewById(R.id.rl_plus);
+            rlLiMinus = itemView.findViewById(R.id.rl_minus);
+//            rlAdjMinus = itemView.findViewById(R.id.rl_minus_case_sales_adapter);
+            etLiQty = itemView.findViewById(R.id.tv_qty_value);
+            etAdjQty = itemView.findViewById(R.id.tv_adj_qty_value);
+
+            this.textWatcher = watcher;
+//            } catch (Exception ex) {
+//                ex.printStackTrace();
+//                 }
+
+        }
+    }
+
+    public void updateList(ArrayList<BatchArrayList> list) {
+        batch_list = list;
+        notifyDataSetChanged();
+
+    }
+
+    public class CustomTextWatcher implements TextWatcher {
+
+        private int position;
+        private int listPosition;
+        long delay = 1000;
+        private String tvFlag;
+        long last_text_edit_time = 0;
+        String strText = "";
+        Handler handler = new Handler();
+        private TextView tvAdjQty;
+        EditText etPieceQty,etLiQty;
+        int etVal;
+
+        public void updatePosition(int position, String tvFlag, int listPosition, EditText etPieceQty, TextView tvAdjQty,EditText etLiQty ) {
+            this.position = position;
+            this.listPosition = listPosition;
+            this.tvFlag = tvFlag;
+            this.tvAdjQty = tvAdjQty;
+            this.etPieceQty = etPieceQty;
+            this.etLiQty = etLiQty;
+
+        }
+
+        @Override
+        public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+        }
+
+        @Override
+
+        public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+        }
+
+        @Override
+        public void afterTextChanged(Editable editable) {
+//            try {
+//try{
+            if (isEditing) {
+
+                strText = editable.toString().trim();
+
+                if (batch_list.get(position).getWeighingItem().equals("N") && strText.contains(".")) {
+                    editable.replace(0, editable.length(), strText.replace(".", ""));
+                    Toast.makeText(etLiQty.getContext(), cContext.getResources().getString(R.string.Decimal_not_allowed_for_this_item), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (tvFlag.equals("case")) {
+                    batch_list.get(position).setAdjQty(strText);
+                    if (batch_list.get(position).getAdjQty().equals("")) {
+                        if(batch_list.get(position).getWeighingItem().equals("Y")){
+                            batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                            batch_list.get(position).setLiQty(batch_list.get(position).getSysQty());
+                            totListener.updateTotalDecimal();
+                        }
+                        else {
+                            batch_list.get(position).setAdjQty("0");
+                            batch_list.get(position).setLiQty(batch_list.get(position).getSysQty());
+                            totListener.updateTotal();
+                        }
+
+                    } else {
+                        if (batch_list.get(position).getWeighingItem().equals("Y")) {
+                            if (Double.parseDouble(batch_list.get(position).getAdjQty()) != 0) {
+                                if (Double.parseDouble(batch_list.get(position).getSysQty()) < Double.parseDouble(batch_list.get(position).getAdjQty())) {
+                                    batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                    batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                    //etLiQty.setText(batch_list.get(position).getSysQty());
+                                    etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(batch_list.get(position).getSysQty())));
+                                    totListener.updateTotalDecimal();
+                                } else if (Double.parseDouble(batch_list.get(position).getSysQty()) == Double.parseDouble(batch_list.get(position).getAdjQty())) {
+                                    batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                    etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                    totListener.updateTotalDecimal();
+                                } else if (Double.parseDouble(batch_list.get(position).getSysQty()) >= Double.parseDouble(batch_list.get(position).getAdjQty())) {
+                                    double adjVal = Double.parseDouble(batch_list.get(position).getSysQty()) - Double.parseDouble(batch_list.get(position).getAdjQty());
+                                    //batch_list.get(position).setLiQty(Integer.toString(adjVal));
+                                    batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", adjVal));
+                                    etLiQty.setText(batch_list.get(position).getLiQty());
+
+                                    totListener.updateTotalDecimal();
+                                }
+                            } else {
+                                // etPieceQty.setText(batch_list.get(position).getAdjQty());
+                                batch_list.get(position).setAdjQty(batch_list.get(position).getAdjQty());
+//                                etLiQty.setText(batch_list.get(position).getSysQty());
+                                etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", Double.parseDouble(batch_list.get(position).getSysQty())));
+                                notifyItemChanged(position);
+                                totListener.updateTotalDecimal();
+                                //tvAdjQty.setText(batch_list.get(position).getHQty());
+                            }
+                        }
+                        else {
+                        if (Integer.parseInt(batch_list.get(position).getAdjQty()) != 0) {
+                            if (Integer.parseInt(batch_list.get(position).getSysQty()) < Integer.parseInt(batch_list.get(position).getAdjQty())) {
+                                batch_list.get(position).setAdjQty("0");
+                                //tvAdjQty.setText(batch_list.get(position).getAdjQty());
+                                //etPieceQty.setText("0");
+                                batch_list.get(position).setAdjQty("0");
+                                batch_list.get(position).setLiQty("0");
+//                                etLiQty.setText(batch_list.get(position).getSysQty());
+                                etLiQty.setText(batch_list.get(position).getSysQty());
+                                totListener.updateTotal();
+                            } else if (Integer.parseInt(batch_list.get(position).getSysQty()) == Integer.parseInt(batch_list.get(position).getAdjQty())) {
+                                batch_list.get(position).setLiQty("0");
+                                etLiQty.setText("0");
+
+                                totListener.updateTotal();
+                            } else if (Integer.parseInt(batch_list.get(position).getSysQty()) >= Integer.parseInt(batch_list.get(position).getAdjQty())) {
+                                int adjVal = Integer.parseInt(batch_list.get(position).getSysQty()) - Integer.parseInt(batch_list.get(position).getAdjQty());
+                                //batch_list.get(position).setLiQty(Integer.toString(adjVal));
+                                batch_list.get(position).setLiQty(String.valueOf(adjVal));
+                                etLiQty.setText(batch_list.get(position).getLiQty());
+
+                                totListener.updateTotal();
+                            }
+                        } else {
+                            // etPieceQty.setText(batch_list.get(position).getAdjQty());
+                            batch_list.get(position).setAdjQty(batch_list.get(position).getAdjQty());
+//                            etLiQty.setText(batch_list.get(position).getSysQty());
+                            etLiQty.setText(batch_list.get(position).getSysQty());
+                            notifyItemChanged(position);
+                            totListener.updateTotal();
+                            //tvAdjQty.setText(batch_list.get(position).getHQty());
+                        }
+                    }
+
+
+
+                    }
+
+                } else {
+
+                    batch_list.get(position).setLiQty(strText);
+                    if (batch_list.get(position).getLiQty().equals("")) {
+                        if(batch_list.get(position).getWeighingItem().equals("Y")){
+                            batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                            batch_list.get(position).setAdjQty(batch_list.get(position).getSysQty());
+//                            etLiQty.setText(batch_list.get(position).getSysQty());
+                            etLiQty.setText(batch_list.get(position).getSysQty());
+                            totListener.updateTotalDecimal();
+                        }
+                        else {
+                            batch_list.get(position).setLiQty("0");
+                            batch_list.get(position).setAdjQty(batch_list.get(position).getSysQty());
+                            //etLiQty.setText(batch_list.get(position).getSysQty());
+                            etLiQty.setText(batch_list.get(position).getSysQty());
+
+                            totListener.updateTotal();
+                        }
+//                            notifyItemChanged(position);
+//                            totListener.updateTotal();
+                    } else {
+
+                            if (weighingItem.equals("Y")) {
+                                if (Double.parseDouble(batch_list.get(position).getLiQty()) != 0) {
+                                    if (Double.parseDouble(batch_list.get(position).getSysQty()) < Double.parseDouble(strText)) {
+                                        batch_list.get(position).setLiQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                        batch_list.get(position).setLiQty(batch_list.get(position).getSysQty());
+                                        batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+
+                                        etPieceQty.setText(batch_list.get(position).getSysQty());
+                                        etLiQty.setText("0");
+
+                                        notifyItemChanged(position);
+                                        totListener.updateTotalDecimal();
+                                    } else if (Double.parseDouble(batch_list.get(position).getSysQty()) == Double.parseDouble(batch_list.get(position).getLiQty())) {
+                                        batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                        etLiQty.setText(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", 0.0));
+                                        notifyItemChanged(position);
+                                        totListener.updateTotalDecimal();
+                                    } else if (Double.parseDouble(batch_list.get(position).getSysQty()) >= Double.parseDouble(batch_list.get(position).getLiQty())) {
+                                        double adjVal = Double.parseDouble(batch_list.get(position).getSysQty()) - Double.parseDouble(batch_list.get(position).getLiQty());
+                                        batch_list.get(position).setAdjQty(String.format(Locale.US, "%." + StartEndDayProcessSharedPref.getweighing_decimalcount() + "f", adjVal));
+                                        etLiQty.setText(batch_list.get(position).getAdjQty());
+                                        notifyItemChanged(position);
+                                        totListener.updateTotalDecimal();
+                                    }
+                                } else {
+                                    // etPieceQty.setText(batch_list.get(position).getSysQty());
+                                    batch_list.get(position).setAdjQty(batch_list.get(position).getSysQty());
+                                    etLiQty.setText(batch_list.get(position).getLiQty());
+                                    notifyItemChanged(position);
+                                    totListener.updateTotalDecimal();
+                                    //tvAdjQty.setText(batch_list.get(position).getHQty());
+                                }
+                            } else {
+                                if (Integer.parseInt(batch_list.get(position).getLiQty()) != 0) {
+                                    if (Integer.parseInt(batch_list.get(position).getSysQty()) < Integer.parseInt(strText)) {
+                                        batch_list.get(position).setLiQty("0");
+                                        //tvAdjQty.setText(batch_list.get(position).getAdjQty());
+                                        //etPieceQty.setText(batch_list.get(position).getSysQty());
+                                        batch_list.get(position).setLiQty(batch_list.get(position).getSysQty());
+                                        batch_list.get(position).setAdjQty("0");
+
+                                        etPieceQty.setText(batch_list.get(position).getSysQty());
+                                        etLiQty.setText("0");
+
+                                        notifyItemChanged(position);
+                                        totListener.updateTotal();
+                                    } else if (Integer.parseInt(batch_list.get(position).getSysQty()) == Integer.parseInt(batch_list.get(position).getLiQty())) {
+                                        batch_list.get(position).setAdjQty("0");
+                                        etLiQty.setText("0");
+                                        notifyItemChanged(position);
+                                        totListener.updateTotal();
+                                    } else if (Integer.parseInt(batch_list.get(position).getSysQty()) >= Integer.parseInt(batch_list.get(position).getLiQty())) {
+                                        int adjVal = Integer.parseInt(batch_list.get(position).getSysQty()) - Integer.parseInt(batch_list.get(position).getLiQty());
+                                        batch_list.get(position).setAdjQty(String.valueOf(adjVal));
+                                        etLiQty.setText(batch_list.get(position).getAdjQty());
+                                        notifyItemChanged(position);
+                                        totListener.updateTotal();
+                                    }
+                                } else {
+                                    // etPieceQty.setText(batch_list.get(position).getSysQty());
+                                    batch_list.get(position).setAdjQty(batch_list.get(position).getSysQty());
+                                    etLiQty.setText(batch_list.get(position).getLiQty());
+                                    notifyItemChanged(position);
+                                    totListener.updateTotal();
+                                    //tvAdjQty.setText(batch_list.get(position).getHQty());
+                                }
+                            }
+//                        }
+                    }
+
+
+                }
+
+            }
+//} catch (Exception ex) {
+//    ex.printStackTrace();
+//    StackTraceElement element = ex.getStackTrace()[0];
+//    String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+//    String fullMessage = String.valueOf(ex) + "\n" + location;
+//    showAlertDialog(cContext.getResources().getString(R.string.alert), fullMessage, cContext.getResources().getString(R.string.ok), "", "", "");
+//}
+
+
+        }
+
+
+        private Runnable input_finish_checker = new Runnable() {
+            public void run() {
+                if (System.currentTimeMillis() > (last_text_edit_time + delay - 1000)) {
+                    isEditing = false;
+                }
+            }
+        };
+    }
+    public double calculatePicQty() {
+        double Total = 0;
+        try {
+        for (int i = 0; i < batch_list.size(); i++) {
+
+            Total = Total + Double.parseDouble(batch_list.get(i).getLiQty());
+        }
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(cContext.getResources().getString(R.string.alert), fullMessage,cContext.getResources().getString(R.string.ok), "", "", "");
+        }
+
+        return Total;
+    }
+    private double safeParseDouble(String val) {
+        if (val == null || val.isEmpty() || val.trim().equals(".") || val.trim().equals("-") || val.trim().equals("-.")) {
+            return 0.0;
+        }
+        try {
+            return Double.parseDouble(val.trim().replace(",", ""));
+        } catch (NumberFormatException e) {
+            return 0.0;
+        }
+    }
+}

@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+
+    <TextView
+        android:id="@+id/tv_label_order_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:fontFamily="@font/inter_bold"
+        android:text="Order Requests" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_label_order_report"
+        android:layout_marginTop="@dimen/_10sdp">
+
+        <View
+            android:id="@+id/view_middle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_centerHorizontal="true" />
+
+        <RelativeLayout
+            android:id="@+id/rl_order_request_sales_order"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_gravity="center_vertical"
+
+            android:layout_toStartOf="@+id/view_middle"
+            android:background="@drawable/rectangle_rounded_corner_10dp_shadow">
+
+            <ImageView
+                android:id="@+id/iv_order_request_sales_order"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="8dp"
+                android:src="@drawable/total_orders"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_load_transfer_sales_order_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@+id/iv_order_request_sales_order"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="Sales Orders"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                tools:ignore="RelativeOverlap" />
+
+            <TextView
+                android:id="@+id/tv_order_request_sales_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:fontFamily="@font/inter_bold"
+                android:text="0"
+                android:textSize="@dimen/_10sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_order_request_quotation"
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:layout_toEndOf="@+id/view_middle"
+            android:background="@drawable/rectangle_rounded_corner_10dp_shadow">
+
+            <ImageView
+                android:id="@+id/iv_order_request_quotation"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="8dp"
+                android:src="@drawable/quo"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_order_request_quotation_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@+id/iv_order_request_quotation"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="Quotations"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                tools:ignore="RelativeOverlap" />
+
+            <TextView
+                android:id="@+id/tv_order_request_quotation_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:fontFamily="@font/inter_bold"
+                android:text="0"
+                android:textSize="@dimen/_10sdp" />
+
+
+        </RelativeLayout>
+    </RelativeLayout>
+
+
+</RelativeLayout>

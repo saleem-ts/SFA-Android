@@ -1,0 +1,207 @@
+﻿<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="10dp"
+    android:background="@android:color/transparent">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@android:color/white"
+        app:cardCornerRadius="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <!-- Close icon -->
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="10dp"
+                android:layout_height="15dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginBottom="12dp"
+                android:src="@drawable/close"
+                android:contentDescription="Close" />
+
+            <!-- Text block -->
+            <LinearLayout
+                android:id="@+id/ll_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_below="@id/iv_close"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp">
+
+                <!-- Asset Name -->
+                <TextView
+                    android:id="@+id/tv_asset_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="320L Single Door Cooler Silver"
+                    android:textColor="@android:color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:fontFamily="@font/inter_bold"
+                    android:lineSpacingExtra="2dp" />
+
+                <!-- Ref Code - Location -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp">
+
+                    <TextView
+                        android:id="@+id/tv_ref_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RTL1813"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/segoe_ui_regular" />
+
+                    <TextView
+                        android:id="@+id/tv_dash"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" - "
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/segoe_ui_regular" />
+
+                    <TextView
+                        android:id="@+id/tv_ref_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Al Dhafra Co Op Society, Sila"
+                        android:textColor="@android:color/black"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/segoe_ui_regular" />
+                </LinearLayout>
+
+                <!-- Date + Time -->
+                <TextView
+                    android:id="@+id/tv_date_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="01 Jul 2025 | 11.54"
+                    android:textColor="#888888"
+                    android:textSize="13sp"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/segoe_ui_regular" />
+            </LinearLayout>
+
+            <!-- Buttons -->
+            <RelativeLayout
+                android:id="@+id/rl_date"
+                android:layout_below="@id/ll_content"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/tv_start_date_trade_license"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Select_Date"
+                    android:textColor="@color/black_two" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_start_date_new_cus"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/tv_start_date_trade_license"
+                    android:layout_marginStart="1dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="1dp"
+                    android:layout_marginBottom="1dp"
+                    app:cardCornerRadius="@dimen/_5sdp"
+                    app:cardElevation="@dimen/_2sdp">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        >
+                        <ImageView
+                            android:id="@+id/iv_calender1"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:layout_centerVertical="true"
+                            android:padding="@dimen/_2sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/calendar2"
+                            android:layout_marginStart="@dimen/_5sdp"/>
+
+                        <TextView
+                            android:id="@+id/tv_startdate_trade_license"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_toEndOf="@+id/iv_calender1"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center_vertical"
+                            android:text="@string/Select_Date"
+                            />
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+            </RelativeLayout>
+
+
+            <LinearLayout
+                android:id="@+id/ll_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/rl_date"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:gravity="center"
+                android:layout_marginTop="10dp">
+
+                <!--                <Button-->
+                <!--                    android:id="@+id/btn_reject"-->
+                <!--                    android:layout_width="0dp"-->
+                <!--                    android:layout_height="48dp"-->
+                <!--                    android:layout_weight="1"-->
+                <!--                    android:layout_marginEnd="8dp"-->
+                <!--                    android:text="Carry Forward"-->
+                <!--                    android:textColor="@android:color/white"-->
+                <!--                    android:backgroundTint="#147db4"-->
+                <!--                    android:textAllCaps="false"-->
+                <!--                    android:textSize="14sp" />-->
+
+                <Button
+                    android:id="@+id/btn_load"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Proceed"
+                    android:textColor="@android:color/white"
+                    android:backgroundTint="#5CB85C"
+                    android:background="@drawable/button_customer_sel"
+                    android:textAllCaps="false"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</androidx.cardview.widget.CardView>
+
+

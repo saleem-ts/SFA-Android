@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet_rounded"
+    android:paddingBottom="@dimen/_10sdp"
+    android:paddingStart="@dimen/_10sdp"
+    android:paddingEnd="@dimen/_10sdp">
+    <RelativeLayout
+        android:id="@+id/rl_header_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+        <TextView
+            android:id="@+id/tv_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:drawableStart="@drawable/close_circle_svgrepo_com"
+            android:drawableTint="#FF5252"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/inter_medium"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textColor="#FF5252"
+            android:textSize="16sp" />
+    </RelativeLayout>
+
+
+    <TextView
+        android:id="@+id/tv_label_no_transaction_reason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/notransactionreason_code"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="#484848"
+        android:gravity="center"
+        android:fontFamily="@font/interregular"
+        android:layout_marginBottom="@dimen/_10sdp" />
+
+    <RelativeLayout
+        android:id="@+id/rl_employee_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@drawable/bg_spinner">
+
+        <Spinner
+            android:id="@+id/sp_no_transaction_reason_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="12dp"
+            android:background="@drawable/down_arrow_dropdown"
+            android:popupBackground="@color/white"
+            android:paddingEnd="12dp" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+       >
+
+        <TextView
+            android:id="@+id/btn_cancel_no_transaction_reason_fragment"
+            android:layout_width="@dimen/_75sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:text="@string/Cancel"
+            android:textColor="#484848"
+            android:textSize="@dimen/_11sdp"
+            android:fontFamily="@font/roboto_medium"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginStart="@dimen/_30sdp"/>
+
+        <Button
+            android:id="@+id/btn_confirm_no_transaction_reason_fragment"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/bg_button_blue"
+            android:text="@string/confirm"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            android:layout_alignParentEnd="true"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_30sdp"/>
+    </RelativeLayout>
+
+</LinearLayout>

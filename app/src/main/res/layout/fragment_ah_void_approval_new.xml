@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet_rounded"
+    android:paddingBottom="@dimen/_10sdp"
+    android:paddingStart="@dimen/_10sdp"
+    android:paddingEnd="@dimen/_10sdp"
+    android:id="@+id/ll_Parent">
+    <RelativeLayout
+        android:id="@+id/rl_header_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+        <TextView
+            android:id="@+id/tv_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:drawableStart="@drawable/close_circle_svgrepo_com"
+            android:drawableTint="#FF5252"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/inter_medium"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textColor="#FF5252"
+            android:textSize="16sp" />
+    </RelativeLayout>
+
+
+    <TextView
+        android:id="@+id/tv_approval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/Void_change_Approval"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/black1"
+        android:gravity="center"
+        android:fontFamily="@font/poppins_semibold"
+        android:layout_marginBottom="@dimen/_10sdp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/current_status"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/grey_new"
+        android:gravity="center"
+        android:fontFamily="@font/interregular"
+        android:lineSpacingExtra="2dp"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        />
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+
+        >
+        <ImageView
+            android:id="@+id/ivStatus"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:src="@drawable/pending_status"
+            />
+        <TextView
+            android:id="@+id/tv_Status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Pending_Approval"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="#484848"
+            android:gravity="center"
+            android:fontFamily="@font/inter_medium"
+            android:layout_gravity="center_horizontal"
+
+            />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_refresh"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_weight="1"
+            android:text="@string/refresh"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_alert_btn_orange"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            android:layout_marginEnd="8dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/_11sdp" />
+
+        <Button
+            android:id="@+id/btn_confirm"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            android:layout_weight="1"
+            android:text="@string/proceed"
+            android:visibility="gone"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_alert_btn_blue"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            android:layout_marginStart="8dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/_11sdp" />
+
+    </LinearLayout>
+
+</LinearLayout>

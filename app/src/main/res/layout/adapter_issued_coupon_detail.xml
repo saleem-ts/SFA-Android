@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_parent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/cl_layout_sales_adapter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rl_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            >
+
+            <TextView
+                android:id="@+id/tv_coupon_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="Book of 50"
+                android:gravity="center_vertical"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_8sdp"
+                android:textStyle="bold" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_cs_pc"
+            android:layout_width="@dimen/_157sdp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp">
+
+            <RelativeLayout
+                android:id="@+id/rl_cs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                >
+
+                <TextView
+                    android:id="@+id/tv_coupon_price_adapter"
+                    android:layout_width="@dimen/_41sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_25sdp"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="0.00"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold"
+                    />
+
+
+
+                <TextView
+                    android:id="@+id/tv_coupon_quantity"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="@dimen/_30sdp"
+                    android:text="0.00"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold" />
+
+
+            </RelativeLayout>
+
+
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/cl_upc_dcd"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_13sdp"
+        android:layout_below="@+id/cl_layout_sales_adapter"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:background="@color/grey_light"
+        android:visibility="gone"
+        >
+
+        <TextView
+            android:id="@+id/tv_van_stk_label"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text="@string/coupon_in_hand"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+
+        <TextView
+            android:id="@+id/tv_coupon_in_hand_label"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_toEndOf="@+id/tv_van_stk_label"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text=":"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+        <TextView
+            android:id="@+id/tv_coupon_in_hand"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_toEndOf="@+id/tv_coupon_in_hand_label"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text="10"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <TextView
+            android:id="@+id/tv_total_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/_1sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="AED 0.00"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_7sdp" />
+
+
+    </RelativeLayout>
+
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:layout_below="@+id/cl_upc_dcd"
+        android:background="@color/light_grey"></View>
+
+</RelativeLayout>

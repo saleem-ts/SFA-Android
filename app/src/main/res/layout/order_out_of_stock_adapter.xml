@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_item_parent_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_card_border"
+    android:elevation="1dp">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/white">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:ignore="UselessParent">
+
+            <LinearLayout
+                android:id="@+id/ll_item_available"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignEnd="@id/rl_divider"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:orientation="vertical"
+                tools:ignore="UselessParent">
+
+                <LinearLayout
+                    android:id="@+id/ll_brand_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_item_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="18dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Item Code"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_7sdp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_item_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/ll_brand_code"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="Item Name"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_7sdp" />
+
+                <LinearLayout
+                    android:id="@+id/ll_category_subcategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_item_name"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_item_category"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Item Cat"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_7sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/separator_one"
+                        android:textColor="@color/black"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tv_item_subcategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Item SubCat"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_7sdp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginBottom="2dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="|"
+                        android:textColor="@color/black"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tv_item_brand"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Item Brand"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_7sdp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/ll_availablity_button_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:orientation="vertical"
+                android:gravity="center"
+               >
+
+                <RadioButton
+                    android:id="@+id/in_stock"
+                    android:layout_width="@dimen/_85sdp"
+                    android:layout_height="@dimen/_17sdp"
+                    android:checked="false"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:scaleX="0.8"
+                    android:scaleY="0.8"
+                    android:text="@string/In_Stock"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold" />
+
+                <RadioButton
+                    android:id="@+id/out_of_stock"
+                    android:layout_width="@dimen/_85sdp"
+                    android:layout_height="@dimen/_17sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:checked="false"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:scaleX="0.8"
+                    android:scaleY="0.8"
+                    android:text="@string/Out_Of_Stock"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+
+
+            <RelativeLayout
+                android:id="@+id/rl_divider"
+                android:layout_width="1dp"
+                android:layout_height="wrap_content"
+                android:layout_alignTop="@+id/ll_availablity_button_layout"
+                android:layout_alignBottom="@+id/ll_availablity_button_layout"
+                android:layout_marginEnd="5dp"
+                android:layout_toStartOf="@+id/ll_availablity_button_layout"
+                android:background="@color/grey_eight" />
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/rl_divider"
+                android:id="@+id/rl_stock"
+                android:gravity="center"
+                android:visibility="gone"
+                >
+                <TextView
+                    android:id="@+id/tv_stock"
+                    android:layout_width="@dimen/_27sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Stock"
+                    android:gravity="center"
+                    android:textColor="@color/black"
+                    android:textSize="8sp" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_below="@id/tv_stock"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:background="@drawable/bg_card_border"
+                    android:elevation="0dp"
+                    >
+                    <EditText
+                        android:id="@+id/et_stock_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerHorizontal="true"
+                        android:background="@color/transparent"
+                        android:textSize="@dimen/_7sdp"
+                        android:textColor="@color/grey_two"
+                        android:maxLines="1"
+                        android:imeOptions="actionDone"
+                        android:textAlignment="center"
+                        android:inputType="number"/>
+                </androidx.cardview.widget.CardView>
+            </RelativeLayout>
+            <ImageView
+                android:id="@+id/iv_noty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_toStartOf="@+id/rl_divider"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dot"
+                android:visibility="gone"/>
+
+
+        </RelativeLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

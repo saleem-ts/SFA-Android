@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:id="@+id/rl_customer_start_dialog"
+    android:gravity="center"
+    >
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true">
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.38"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.65"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.11"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.89"
+
+            />
+
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintTop_toTopOf="@+id/gl_card_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_card_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_card_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_card_end"
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <TextView
+                    android:id="@+id/tv_customer_name_start_dialog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/inter_bold"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/total_batch_qty_ntmatch" />
+
+                <TextView
+                    android:id="@+id/tv_confirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_customer_name_start_dialog"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="@string/total_batches_entered_are_not_matching_with_the_sales_quantity_entered_try_entering_proper_values"
+
+                    />
+                <TextView
+                    android:id="@+id/tv_addedvalue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_below="@+id/tv_confirm"
+                    android:gravity="left"
+                    android:layout_marginStart="@dimen/_10sdp"
+
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/added_value" />
+
+                <TextView
+                    android:id="@+id/tv_balancevalue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_below="@+id/tv_addedvalue"
+                    android:gravity="left"
+                    android:layout_marginStart="@dimen/_10sdp"
+
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:text="@string/balance_qty_to_be_added" />
+
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_balancevalue"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="@dimen/_13sdp">
+
+                    <Button
+                        android:id="@+id/btn_cancel_start_dialog"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@color/transparent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/cancel"
+                        android:textAllCaps="false"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal"
+
+                        />
+
+                    <Button
+                        android:id="@+id/btn_start"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginBottom="@dimen/_15sdp"
+                        android:layout_toEndOf="@+id/btn_cancel_start_dialog"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/Ok"
+                        android:textAllCaps="false"
+                        android:textColor="#fff"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal" />
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>

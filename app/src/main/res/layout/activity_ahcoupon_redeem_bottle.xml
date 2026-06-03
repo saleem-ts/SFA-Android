@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/transaction_selection_loadin_details"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+
+    <RelativeLayout
+        android:id="@+id/layout5"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_below="@+id/abl_customer_selection"
+        android:background="@drawable/rectangle_white_gradient1">
+        <TextView
+            android:id="@+id/tv_item"
+            android:layout_width="@dimen/_170sdp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center"
+            android:text="@string/Items"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/_8sdp" />
+        <TextView
+            android:id="@+id/tv_qty"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_toEndOf="@+id/tv_item"
+            android:gravity="center"
+            android:layout_alignParentEnd="true"
+            android:text="@string/qty"
+            android:textSize="@dimen/_8sdp" />
+
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_nodata_loadin_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/layout5"
+        android:layout_marginTop="@dimen/_70sdp"
+        android:gravity="center_horizontal"
+        android:text="@string/no_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_items_loadin_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/layout5"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:layout_marginEnd="@dimen/_3sdp"
+        android:orientation="vertical">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+
+
+</RelativeLayout>

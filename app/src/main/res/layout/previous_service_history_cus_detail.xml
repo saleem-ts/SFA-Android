@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:background="@drawable/bg_card_border">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tv_previous_history"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/prev_service_his"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@android:color/black"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:fontFamily="@font/inter_bold"/>
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/tv_last_visit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/last_three_visit"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="#666666"
+        android:fontFamily="@font/inter_medium"
+        android:layout_alignBaseline="@id/tv_previous_history"
+        android:layout_alignParentEnd="true"
+        />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_history"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_last_visit"
+        android:layout_marginTop="12dp" />
+    </RelativeLayout>
+
+</RelativeLayout>

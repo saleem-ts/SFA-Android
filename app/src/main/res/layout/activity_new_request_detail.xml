@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:id="@+id/rl_new_request"
+    android:fitsSystemWindows="true"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    >
+    <include
+
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+
+    <TextView
+        android:id="@+id/tv_Req_type_details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/abl_customer_selection"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Request_Type"
+        android:textColor="@color/grey_three"
+        android:textSize="@dimen/_10sdp" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_country"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        app:cardCornerRadius="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        android:layout_below="@+id/tv_Req_type_details"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/bg_card_border"
+        android:elevation="0dp">
+
+        <Spinner
+            android:id="@+id/sp_Request"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            />
+    </androidx.cardview.widget.CardView>
+    <TextView
+        android:id="@+id/tv_Captured_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cv_back_ed"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/attach_image"
+        android:textSize="@dimen/_12sdp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_imageTaken"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_Captured_image"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:nestedScrollingEnabled="false"
+
+        />
+
+    <TextView
+        android:id="@+id/tv_notes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cv_country"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/remarks"
+        android:textSize="@dimen/_12sdp" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_back_ed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_notes"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:cardCornerRadius="@dimen/_5sdp"
+        android:background="@drawable/bg_card_border"
+        android:elevation="0dp">
+
+        <EditText
+            android:id="@+id/et_notes_capture"
+            android:layout_width="match_parent"
+            android:layout_height="91dp"
+            android:background="@color/transparent"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="top|start"
+            android:includeFontPadding="false"
+            android:maxLength="120"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingStart="@dimen/_7sdp"
+            android:paddingEnd="@dimen/_5sdp"
+            android:paddingBottom="@dimen/_5sdp"
+            android:hint="@string/type_here"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            tools:ignore="Autofill,LabelFor,TextFields"
+            android:textAlignment="viewStart"
+
+            />
+    </androidx.cardview.widget.CardView>
+
+
+    <TextView
+        android:id="@+id/tv_note_count_capture"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_below="@id/cv_back_ed"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_30sdp"
+        android:hint="0/120"
+        android:maxLength="120" />
+
+
+    <TextView
+        android:id="@+id/tv_Submit"
+        android:layout_width="@dimen/_80sdp"
+        android:layout_height="@dimen/_25sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_15sdp"
+        android:background="@drawable/button_rounded_green"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:gravity="center"
+        android:padding="@dimen/_2sdp"
+        android:text="@string/submit"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11sdp" />
+
+
+</RelativeLayout>

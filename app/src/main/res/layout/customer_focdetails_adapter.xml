@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:elevation="2dp"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/rl_layout_collection_detail_adapter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rl_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:padding="@dimen/_3sdp">
+
+            <TextView
+                android:id="@+id/tv_item_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="4305787"
+                android:textAlignment="viewStart"
+                android:textColor="#6E62A4"
+                android:textSize="@dimen/_8sdp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tv_item_name"
+                android:layout_width="@dimen/_125sdp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_item_code"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:paddingEnd="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_8sdp"
+                android:textColor="@color/grey_three"
+                android:text="apple juice 500 ml"
+                android:textAlignment="viewStart"
+
+                 />
+
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_cs_pc"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginBottom="@dimen/_3sdp">
+
+            <LinearLayout
+                android:id="@+id/ll_cs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:orientation="vertical">
+
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="cs"
+                        android:gravity="center"
+
+                        android:layout_marginEnd="@dimen/_45sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="@color/grey_three"
+                        android:id="@+id/tv_cs"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pc"
+                    android:gravity="center"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/grey_three"
+                    android:id="@+id/tv_pc"/>
+                </LinearLayout>
+
+
+</RelativeLayout>
+        <RelativeLayout
+            android:layout_height="wrap_content"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginBottom="@dimen/_3sdp">
+            <LinearLayout
+                android:id="@+id/ll_qty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:orientation="vertical">
+
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="cs"
+                    android:gravity="center"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/grey_three"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:id="@+id/tv_cs_val"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pc"
+                    android:gravity="center"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/grey_three"
+                    android:id="@+id/tv_pc_val"/>
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/ll_lin_divider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_layout_collection_detail_adapter"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@color/background"
+        >
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="@color/grey_one"/>
+    </LinearLayout>
+</RelativeLayout>

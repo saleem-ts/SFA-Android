@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/reqAdapter"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_5sdp"
+    app:cardCornerRadius="@dimen/_5sdp"
+    android:elevation="1dp"
+    android:fitsSystemWindows="true"
+    android:padding="@dimen/_1sdp"
+    android:layout_marginBottom="@dimen/_4sdp"
+   >
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+
+        <!-- LEFT SIDE - Title -->
+        <TextView
+            android:id="@+id/tv_surveytitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black1"
+            android:textSize="@dimen/_12sdp"
+            android:text="hoiiiiiii"
+            android:fontFamily="@font/segoe_ui_regular"/>
+        <TextView
+            android:id="@+id/tv_survey_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#777777"
+            android:textSize="@dimen/_9sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_below="@id/tv_surveytitle"
+            />
+
+        <!-- LEFT SIDE - Subtitle -->
+        <TextView
+            android:id="@+id/tv_surveytime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_survey_code"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:textColor="@color/black2"
+            android:textSize="@dimen/_10sdp"
+            android:text=""
+            android:visibility="gone"
+            android:fontFamily="@font/segoe_ui_regular"/>
+
+        <!-- RIGHT SIDE - Pending Button -->
+        <TextView
+            android:id="@+id/tv_pending"
+            android:layout_width="@dimen/_45sdp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:background="@drawable/survey_pending_red"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center"
+            android:padding="@dimen/_2sdp"
+            android:text="@string/Pending"
+            android:textColor="@color/orange"
+            android:textSize="@dimen/_9sdp" />
+
+        <!-- RIGHT SIDE - Done Button -->
+        <TextView
+            android:id="@+id/tv_done"
+            android:layout_width="@dimen/_45sdp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:text="@string/done"
+            android:visibility="gone"
+            android:textColor="@color/green2"
+            android:textSize="@dimen/_9sdp"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:background="@drawable/bg_green_pill"
+            android:padding="@dimen/_2sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+         />
+
+    </RelativeLayout>
+
+</RelativeLayout>

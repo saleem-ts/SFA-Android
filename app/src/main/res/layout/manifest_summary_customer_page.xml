@@ -1,0 +1,199 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_manifest_summary"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_manifest_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="@dimen/_6sdp"
+        app:cardElevation="0dp"
+        app:cardUseCompatPadding="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_card_border">
+            <TextView
+                android:id="@+id/tv_manifest_summary_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/manifest_summary"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/inter_medium"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+            <TextView
+                android:id="@+id/tv_todays_delivery_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/todays_delivery"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="@dimen/_10sdp"
+                android:layout_below="@+id/tv_manifest_summary_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/inter_bold" />
+
+            <TextView
+                android:id="@+id/tv_total_orders_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_Orders"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_9sdp"
+                android:layout_below="@+id/tv_todays_delivery_label"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+            <TextView
+                android:id="@+id/tv_total_orders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="@dimen/_11sdp"
+                android:layout_below="@+id/tv_total_orders_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/inter_semibold" />
+            <TextView
+                android:id="@+id/tv_delivered_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Delivered"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_9sdp"
+                android:layout_below="@+id/tv_total_orders"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+            <TextView
+                android:id="@+id/tv_delivered"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="@dimen/_11sdp"
+                android:layout_below="@+id/tv_delivered_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/inter_semibold" />
+            <TextView
+                android:id="@+id/tv_not_delivered_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/not_Delivered"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_9sdp"
+                android:layout_below="@+id/tv_delivered"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+            <TextView
+                android:id="@+id/tv_not_delivered"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"
+                android:layout_below="@+id/tv_not_delivered_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/inter_semibold" />
+            <View
+                android:id="@+id/view_middle"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true" />
+            <TextView
+                android:id="@+id/tv_order_delivery_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/order_vs_delivery"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_9sdp"
+                android:layout_below="@+id/tv_todays_delivery_label"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_25sdp"
+                android:layout_toEndOf="@+id/view_middle"
+                />
+
+
+            <FrameLayout
+                android:id="@+id/fl_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_below="@+id/tv_order_delivery_label"
+                android:layout_marginEnd="@dimen/_25sdp"
+                >
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/circularProgressIndicatorManifest"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    android:rotation="-90"
+                    app:indicatorDirectionCircular="clockwise"
+                    app:indicatorSize="@dimen/_90sdp"
+                    app:trackThickness="@dimen/_9sdp"
+                    app:trackColor="@color/light_grey"
+                    app:indicatorColor="@color/green7"
+                    />
+                <LinearLayout
+                    android:id="@+id/ll_center_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_gravity="center">
+
+                    <TextView
+                        android:id="@+id/tv_progress_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 %"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/_8sdp"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <TextView
+                        android:id="@+id/tv_progress_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Delivered"
+                        android:textColor="#808080"
+                        android:textSize="@dimen/_4sdp"
+                        android:fontFamily="@font/segoe_ui_regular" />
+                </LinearLayout>
+            </FrameLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/_3sdp"
+    android:layout_margin="@dimen/_3sdp"
+    android:id="@+id/cv_service_job_detail"
+    android:background="@drawable/button_customer_sel"
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:padding="@dimen/_5sdp"
+        android:gravity="center"
+        android:layout_height="wrap_content"
+        >
+
+        <RelativeLayout
+            android:id="@+id/rl_service_job_adapter"
+            android:padding="@dimen/_5sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+
+
+            <TextView
+                android:id="@+id/tv_service_job_id_service_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="S123455"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp" />
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_divider_service_header_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="|"
+                android:layout_marginTop="-4dp"
+                android:layout_toEndOf="@+id/tv_service_job_id_service_adapter"
+                android:textColor="@color/grey_three"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textSize="@dimen/_11sdp"
+                android:padding="@dimen/_1sdp"/>
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_service_req_id_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="S123455"
+                android:layout_toEndOf="@+id/tv_divider_service_header_adapter"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp" />
+
+            <TextView
+                android:id="@+id/tv_asset_serial_no_service_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_service_job_id_service_adapter"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="S123455"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:id="@+id/tv_divider2_service_header_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="|"
+                android:layout_below="@+id/tv_service_job_id_service_adapter"
+                android:layout_toEndOf="@+id/tv_asset_serial_no_service_adapter"
+                android:textColor="@color/grey_three"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textSize="@dimen/_8sdp"
+                />
+            <TextView
+                android:id="@+id/tv_asset_serial_type_service_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_service_job_id_service_adapter"
+                android:layout_toEndOf="@+id/tv_divider2_service_header_adapter"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="S123455"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_scheduled_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_asset_serial_no_service_adapter"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="28-FEB-2024"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_divider3_service_header_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="|"
+                android:layout_below="@+id/tv_asset_serial_no_service_adapter"
+                android:layout_toEndOf="@+id/tv_scheduled_date"
+                android:textColor="@color/grey_three"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textSize="@dimen/_8sdp"
+                />
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_actual_start_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_asset_serial_no_service_adapter"
+                android:layout_toEndOf="@+id/tv_divider3_service_header_adapter"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="3:16 PM"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:id="@+id/tv_Exp_timeDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_scheduled_date"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/exp_colon"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:id="@+id/tv_Exp_DatetimeDurationDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_scheduled_date"
+                android:layout_toEndOf="@+id/tv_Exp_timeDetails"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="17-Mar-24 | 10.50 | 1hr 20 min "
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:id="@+id/tv_Act_timeDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_Exp_timeDetails"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/act_colon"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+            <TextView
+                android:id="@+id/tv_Act_DatetimeDurationDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_Exp_timeDetails"
+                android:layout_toEndOf="@+id/tv_Act_timeDetails"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="17-Mar-24 | 10.50 | 1hr 20 min "
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tv_service_job_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerInParent="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Open"
+            android:textAlignment="viewStart"
+            android:textColor="@color/blue_1"
+            android:textSize="@dimen/_9sdp" />
+        <TextView
+            android:id="@+id/tv_service_job_resolved"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Resolved"
+            android:visibility="gone"
+            android:textColor="@color/green"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/_9sdp" />
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

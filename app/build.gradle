@@ -1,0 +1,166 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    //version change
+    namespace "com.product.sfa"
+    //
+    compileSdkVersion 34
+    buildToolsVersion "34.0.0"
+
+    defaultConfig {
+        applicationId "com.product.sfa"
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 76
+        versionName "1.0.76"
+        vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+        resConfigs "en", "ar" // Keep only English and Arabic resources
+    }
+
+
+    buildTypes {
+        debug {
+            buildConfigField "Boolean", "DEBUG_MODE", "true"
+            ndk {
+                abiFilters 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a'
+            }
+        }
+        release {
+            buildConfigField "Boolean", "DEBUG_MODE", "false"
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+            ndk {
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url "https://jitpack.io" }
+}
+
+apply plugin: 'com.google.gms.google-services'
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.activity:activity:1.8.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+
+        // ===== Local AAR / JAR files =====
+        implementation files('libs/expandablelayout-2.9.2.aar')
+        implementation files('libs/crashreporter-1.1.0.aar')
+        implementation files('libs/volley-1.1.1.aar')
+        implementation files('libs/searchablespinnerlibrary-1.3.1.aar')
+        implementation files('libs/signature-pad-1.2.1.aar')
+        implementation files('libs/barcode-reader-1.1.5.aar')
+        implementation files('libs/swipe-reveal-layout-1.4.1.aar')
+        implementation files('libs/signature-view-1.0.aar')
+//        implementation files('libs/ccp-2.3.1.aar')
+        implementation 'com.hbb20:ccp:2.7.2'
+        implementation files('libs/printer_library.jar')
+        implementation files('libs/ArabicConversion.jar')
+        implementation files('libs/DO_AndroidSDK_v2.5.0.aar')
+
+        // ===== AndroidX Core =====
+        implementation 'androidx.appcompat:appcompat:1.6.1'
+        implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+        implementation 'androidx.recyclerview:recyclerview:1.3.2'
+        implementation 'androidx.annotation:annotation:1.7.1'
+        implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+
+        // ===== Material =====
+        implementation 'com.google.android.material:material:1.11.0'
+
+        // ===== Google Play Services =====
+        implementation 'com.google.android.gms:play-services-location:21.0.1'
+        implementation 'com.google.android.gms:play-services-maps:18.2.0'
+
+        // ===== Navigation =====
+        implementation 'androidx.navigation:navigation-fragment:2.7.7'
+        implementation 'androidx.navigation:navigation-ui:2.7.7'
+
+        // ===== Permissions =====
+        implementation 'com.karumi:dexter:6.2.1'
+
+        // ===== PDF =====
+        implementation 'com.github.tejpratap46:PDFCreatorAndroid:3.0.2'
+
+        // ===== UI Utils =====
+        implementation 'com.intuit.sdp:sdp-android:1.1.0'
+        implementation 'com.mikhaellopez:circularprogressbar:3.1.0'
+        implementation 'com.prolificinteractive:material-calendarview:1.4.3'
+
+        // ===== Charts =====
+        implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+
+        // ===== Barcode =====
+        implementation 'com.google.zxing:core:3.5.3'
+        implementation('com.journeyapps:zxing-android-embedded:4.3.0') {
+            transitive = false
+        }
+
+        // ===== Image Loading =====
+        implementation 'com.squareup.picasso:picasso:2.8'
+        implementation 'com.github.bumptech.glide:glide:4.15.1'
+        annotationProcessor 'com.github.bumptech.glide:compiler:4.15.1'
+
+        // ===== Weak Handler =====
+        implementation 'com.github.badoo:android-weak-handler:1.2'
+
+        // ===== Firebase (CORRECT ORDER) =====
+        implementation platform('com.google.firebase:firebase-bom:33.0.0')
+        implementation 'com.google.firebase:firebase-analytics'
+        implementation 'com.google.firebase:firebase-messaging'
+
+        // ===== Retrofit / Network =====
+        implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+        implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+        implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+        implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+        // ===== Testing =====
+        testImplementation 'junit:junit:4.13.2'
+        androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+        androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+        implementation 'com.google.android.flexbox:flexbox:3.0.0'
+    }
+
+
+
+
+

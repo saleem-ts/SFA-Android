@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="purple_800">#6E62A4</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="black_one">#000000</color>
+    <color name="blue1">#437EF6</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_one">#FFFFFF</color>
+    <color name="white_two">#FBFBFB</color>
+    <color name="red1">#F7350A</color>
+    <color name="product_color">#d4d5bd</color>
+    <color name="general_color">#b2d7c9</color>
+    <item name="darkred" type="color">#e08584</item>
+    <item name="darkgreen" type="color">#9de895</item>
+    <color name="green2">#01942c</color>
+    <color name="green6">#309C33</color>
+    <color name="blue2">#5393D3</color>
+    <color name="black1">#484848</color>
+    <color name="black2">#5D6572</color>
+    <color name="blue3">#6FB5F1</color>
+    <color name="blue4">#4F32B0</color>
+    <color name="black3">#797979</color>
+    <color name="black4">#434343</color>
+    <color name="black5">#3F4254</color>
+    <color name="black6">#959595</color>
+    <color name="green4">#50CD89</color>
+    <color name="orange2">#CDB850</color>
+    <color name="bluetext">#0084CE</color>
+    <color name="red3">#C6643A</color>
+    <color name="red4">#EBD8CD</color>
+    <color name="red5">#D37E57</color>
+    <color name="red6">#DC804B</color>
+    <color name="red7">#AD3F18</color>
+    <color name="green5">#37A833</color>
+    <color name="green7">#56BF61</color>
+    <color name="green8">#10B981</color>
+    <color name="red8">#A88933</color>
+    <color name="black7">#313131</color>
+    <color name="beige2">#FFF8EF</color>
+    <color name="grey_20">#C3C2C2</color>
+    <color name="grey_21">#787878</color>
+    <color name="grey_light1">#F5F5F5</color>
+    <color name="blue_5">#DEE9F5</color>
+    <color name="blue_6">#F0F5FA</color>
+    <color name="ash_white">#F4F4F5</color>
+    <color name="blue_7">#3E5BB2</color>
+
+    <color name="off_white">#FCF5E8</color>
+    <color name="hint_black">#BCBBBB</color>
+
+    <color name="login_color">#4E4E4E</color>
+
+    <color name="cancel">#c42f2f</color>
+    <color name="red">#F7350A</color>
+    <color name="red2">#bd835c</color>
+    <color name="red_13">#F64343</color>
+    <color name="Organge">#eb7a34</color>
+    <color name="Orange2">#f6b143</color>
+
+    <color name="light_grey">#CFCFCF</color>
+    <color name="grey_light">#EFEFEF</color>
+    <color name="grey_zero">#00000029</color>
+    <color name="grey_one">#D1D1D1</color>
+    <color name="grey_two">#4E4E4E</color>
+    <color name="grey_new">#707070</color>
+    <color name="grey_three">#646464</color>
+    <color name="grey_four">#4D4D4D</color>
+    <color name="grey_five">#555555</color>
+    <color name="grey_six">#F0F0F0</color>
+    <color name="grey">#f4f4f4</color>
+    <color name="grey_seven">#6B7280</color>
+
+    <color name="appbarTopColor">#e3e3e3</color>
+    <color name="appbarBottomColor">#f4f4f4</color>
+    <color name="appbarTopColor_one">#dbdbdb</color>
+    <color name="appbarBottomColor_one">#f0f0f0</color>
+    <color name="appbarTextColor">#404040</color>
+
+    <color name="background">#ffffff</color>
+    <color name="background1">#EFECEC</color>
+
+    <color name="green_one">#3EC16E</color>
+    <color name="green_two">#33C81B</color>#22b936
+    <color name="green_three">#22b936</color>
+    <color name="green_1">#58A753</color>
+    <color name="green_2">#4CAC59</color>
+    <color name="green_3">#599593</color>
+    <color name="green_4">#31A034</color>
+    <item name="green_11" type="color">#009396</item>
+    <color name="green_6">#49AE3E</color>
+    <color name="green_approval">#62B269</color>
+    <color name="red_11">#BD1616</color>
+    <color name="red_12">#D90606</color>
+    <color name="green12">#047857</color>
+    <color name="transparent">#00000000</color>
+    <color name="blue">#3D5A80</color>
+    <item name="green" type="color">#FF99CC00</item>
+    <color name="red_4">#AA2727</color>
+    <color name="green_5">#388E3C</color>
+    <color name="green_7">#46B23E</color>
+
+    <color name="blueone">#37419F</color>
+    <color name="green_latest">#66AC6B</color>
+    <color name="blue_one">#5385A7</color>
+    <color name="yellow_one">#f3f8b1</color>
+    <color name="customer_list">#D2F5D1</color>
+    <color name="blue_2">#5498AE</color>
+    <color name="grey_eight">#F0F0F0</color>
+    <color name="blue_six">#5498ae</color>
+    <color name="red_one">#A32D1F</color>
+    <color name="red_two">#c90a0a</color>
+    <color name="red_four">#CE5252</color>
+    <color name="black_two">#222222</color>
+    <color name="blue_1">#38ACEC</color>
+    <color name="blue_four">#7BD0EB</color>
+    <color name="blue_five">#7AB8CF</color>
+    <color name="blue_nine">#4275a8</color>
+    <color name="blue_8">#908EAA</color>
+    <color name="greengr">#4BA545</color>
+    <color name="redbr">#CE5B5B</color>
+    <color name="yellowbr">#B59119</color>
+    <color name="yellow">#BFB875</color>
+    <color name="yellow_five">#9C751F</color>
+    <color name="whitegra">#f3f3f3</color>
+    <color name="yellow_sett">#fcf8ed</color>
+    <color name="blue_qty">#2A67EB</color>
+
+    <color name="orange1">#b19b52</color>
+
+    <item name="yellow_four" type="color">#F3BD76</item>
+
+    <color name="tabUnSelectedColor">#e1e1e1</color>
+    <color name="tabSelectedColor">#7BD0EB</color>
+    <color name="blue_3">#5390A7</color>
+
+    <item name="blue_two" type="color">#4791FF</item>
+    <item name="blue_t" type="color">#E8FBF2</item>
+    <item name="green_four" type="color">#3FE642</item>
+    <item name="red_three" type="color">#F83737</item>
+    <item name="red_blur" type="color">#df936f</item>
+    <item name="red_three1" type="color">#F83737</item>
+    <item name="orange_one" type="color">#EC9B34</item>
+    <item name="pink_one" type="color">#F2489D</item>
+    <item name="teal_one" type="color">#47D9FF</item>
+    <item name="yellow_two" type="color">#ECDA42</item>
+    <item name="blue_three" type="color">#47D9FF</item>
+    <item name="yellow_three" type="color">#ECDA42 </item>
+    <item name="green_dark" type="color">#2D772F </item>
+    <item name="red_dark" type="color">#A12727 </item>
+    <item name="semi_green" type="color">#77D183</item>
+    <item name="semi_blue" type="color">#A4B5DC</item>
+    <color name="dark_blue">#3D5A80</color>
+
+    <color name="planned">#F3C892</color>
+    <color name="planned1">#92e1b2</color>
+    <color name="unplanned">#7BD0EB</color>
+    <color name="unplanned1">#df9471</color>
+    <color name="visited">#8CE877</color>
+    <color name="visited1">#e5dd93</color>
+    <color name="pending">#FFA970</color> #e08584
+    <color name="planned11">#9de895</color>
+    <color name="unplanned11">#e5dd93</color>
+    <color name="visited11">#e08584</color>
+    <color name="green1">#25db9c</color>
+    <color name="batch_button">#BE8C5B</color>
+    <color name="tealdrk">#3AC5C6</color>
+    <color name="teallight">#CDEBEB</color>
+    <color name="greyish_black">#8D8D8D</color>
+    <color name="header_bg">#F9F9F9</color>
+    <color name="grey5">#E7E7E7</color>
+    <color name="green11">#34A855</color>
+    <color name="violet">#422193</color>
+    <color name="orange_4">#FFEDD5</color>
+    <color name="orange_5">#DF6E34</color>
+
+
+    <integer-array name="ar_colors">
+        <item>@color/teal_one</item>
+        <item>@color/yellow_two</item>
+    </integer-array>
+    <integer-array name="ar_colors_teal_only">
+        <item>@color/teal_one</item>
+    </integer-array>
+    <integer-array name="ar_colors_yellow_only">
+        <item>@color/yellow_two</item>
+    </integer-array>
+
+    <integer-array name="schedule_colors">
+        <item>@color/yellow_three</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="schedule_colors_yellow_only">
+        <item>@color/yellow_three</item>
+    </integer-array>
+    <integer-array name="schedule_colors_red_only">
+        <item>@color/red_three</item>
+    </integer-array>
+
+    <integer-array name="planned_colors">
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+    </integer-array>
+
+    <integer-array name="planned">
+        <item>@color/planned</item>
+    </integer-array>
+    <integer-array name="unplanned">
+        <item>@color/unplanned</item>
+    </integer-array>
+
+    <integer-array name="visit_colors">
+        <item>@color/green_four</item>
+        <item>@color/orange_one</item>
+
+    </integer-array>
+
+    <integer-array name="service_colors_yrO">
+        <item>@color/pending</item>
+        <item>@color/visited</item>
+    </integer-array>
+    <integer-array name="service_colors_complete">
+        <item>@color/visited</item>
+    </integer-array>
+    <integer-array name="service_colors_pending">
+        <item>@color/pending</item>
+    </integer-array>
+
+    <integer-array name="service_colors_Actual">
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+    </integer-array>
+    <integer-array name="service_colors_planned">
+        <item>@color/planned</item>
+    </integer-array>
+    <integer-array name="service_colors_unplanned">
+        <item>@color/unplanned</item>
+    </integer-array>
+
+    <integer-array name="load_colors_yrO">
+    <item>@color/darkred</item>
+    <item>@color/darkgreen</item>
+    </integer-array>
+
+    <integer-array name="load_colors_yrDue">
+        <item>@color/darkgreen</item>
+    </integer-array>
+
+    <integer-array name="load_colors_yrOverDue">
+
+        <item>@color/darkred</item>
+    </integer-array>
+
+
+
+    <integer-array name="visit_colors_green_only">
+        <item>@color/green_four</item>
+    </integer-array>
+    <integer-array name="visit_colors_yellow_only">
+        <item>@color/orange_one</item>
+    </integer-array>
+
+    <integer-array name="plannedvisit_colors">
+        <item>@color/visited</item>
+        <item>@color/pending</item>
+    </integer-array>
+    <integer-array name="visited">
+        <item>@color/visited</item>
+    </integer-array>
+    <integer-array name="pending">
+        <item>@color/pending</item>
+    </integer-array>
+
+    <integer-array name="productive_colors">
+        <item>@color/semi_green</item>
+        <item>@color/semi_blue</item>
+    </integer-array>
+
+    <integer-array name="productive_colors_semi_green_only">
+        <item>@color/semi_green</item>
+    </integer-array>
+    <integer-array name="productive_colors_semi_blue_only">
+        <item>@color/semi_blue</item>
+    </integer-array>
+
+    <integer-array name="sales_colors">
+        <item>@color/blue_two</item>
+        <item>@color/green_four</item>
+        <item>@color/red_three</item>
+        <item>@color/yellow_three</item>
+    </integer-array>
+
+    <integer-array name="load_out_good_colors">
+        <item>@color/blue_two</item>
+        <item>@color/green_dark</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_out_good_colors_gr">
+        <item>@color/green_dark</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_out_good_colors_br">
+        <item>@color/blue_two</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_out_good_colors_bg">
+        <item>@color/blue_two</item>
+        <item>@color/green_dark</item>
+
+    </integer-array>
+    <integer-array name="load_out_good_colors_b">
+        <item>@color/blue_two</item>
+    </integer-array>
+    <integer-array name="load_out_good_colors_g">
+        <item>@color/green_dark</item>
+    </integer-array>
+    <integer-array name="load_out_good_colors_r">
+        <item>@color/red_three</item>
+    </integer-array>
+
+
+    <integer-array name="load_out_bad_colors">
+        <item>@color/green_dark</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_out_bad_colors_dark_green">
+        <item>@color/green_dark</item>
+    </integer-array>
+    <integer-array name="load_out_bad_colors_red">
+        <item>@color/red_three</item>
+    </integer-array>
+
+    <integer-array name="load_colors">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colorss">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors1">
+        <item>@color/planned1</item>
+        <item>@color/unplanned1</item>
+        <item>@color/visited1</item>
+    </integer-array>
+    <integer-array name="load_colors2">
+        <item>@color/unplanned1</item>
+        <item>@color/visited1</item>
+    </integer-array>
+    <integer-array name="load_colors4">
+        <item>@color/planned1</item>
+        <item>@color/visited1</item>
+    </integer-array>
+    <integer-array name="load_colors6">
+        <item>@color/planned1</item>
+        <item>@color/unplanned1</item>
+    </integer-array>
+    <integer-array name="load_colors3">
+        <item>@color/visited1</item>
+    </integer-array>
+    <integer-array name="load_colors5">
+        <item>@color/planned1</item>
+    </integer-array>
+    <integer-array name="load_colors7">
+        <item>@color/unplanned1</item>
+    </integer-array>
+    <integer-array name="load_colors11">
+        <item>@color/planned11</item>
+        <item>@color/visited11</item>
+        <item>@color/unplanned11</item>
+    </integer-array>
+    <integer-array name="load_colors21">
+        <item>@color/visited11</item>
+        <item>@color/unplanned11</item>
+    </integer-array>
+    <integer-array name="load_colors22">
+        <item>@color/unplanned11</item>
+    </integer-array>
+    <integer-array name="load_colors41">
+        <item>@color/planned11</item>
+        <item>@color/unplanned11</item>
+    </integer-array>
+    <integer-array name="load_colors61">
+        <item>@color/planned11</item>
+        <item>@color/visited11</item>
+    </integer-array>
+    <integer-array name="load_colors31">
+        <item>@color/visited11</item>
+    </integer-array>
+    <integer-array name="load_colors51">
+        <item>@color/planned11</item>
+    </integer-array>
+    <integer-array name="load_colors71">
+        <item>@color/unplanned11</item>
+    </integer-array>
+    <integer-array name="load_colors_gy">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_gyy">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors_re">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+    </integer-array>
+    <integer-array name="load_colors_yr">
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_yrr">
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors_gr">
+        <item>@color/green_one</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_grr">
+        <item>@color/green_one</item>
+        <item>@color/unplanned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors_g">
+        <item>@color/green_one</item>
+    </integer-array>
+    <integer-array name="load_colors_y">
+        <item>@color/planned</item>
+    </integer-array>
+    <integer-array name="load_colors_r">
+        <item>@color/unplanned</item>
+    </integer-array>
+    <integer-array name="load_colors_reject">
+        <item>@color/red_three</item>
+    </integer-array>
+
+    <integer-array name="load_colors_che">
+        <item>@color/red_blur</item>
+    </integer-array>
+
+    <integer-array name="load_colors_CP">
+        <item>@color/green_one</item>
+        <item>@color/planned</item>
+    </integer-array>
+    <integer-array name="load_colors_CNP">
+        <item>@color/green_one</item>
+        <item>@color/unplanned</item>
+    </integer-array>
+    <integer-array name="load_colors_CRE">
+        <item>@color/green_one</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_CREe">
+        <item>@color/green_one</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors_PNP">
+        <item>@color/planned</item>
+        <item>@color/unplanned</item>
+    </integer-array>
+    <integer-array name="load_colors_PREJ">
+        <item>@color/planned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_PREJj">
+        <item>@color/planned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="load_colors_NPREJ">
+        <item>@color/unplanned</item>
+        <item>@color/red_blur</item>
+    </integer-array>
+    <integer-array name="load_colors_NPREJj">
+        <item>@color/unplanned</item>
+        <item>@color/red_three</item>
+    </integer-array>
+
+    <color name="orange_text">#E47B2F</color>
+
+    <color name="orange">#c9753c</color>
+    <color name="BLUE">#5385A7</color>
+
+    <color name="green3">#F3FFEE</color>
+    <color name="rose3">#FEF2F2</color>
+    <color name="light_blue_bg">#F0F7FE</color>
+    <color name="light_yellow_bg">#fef7f0</color>
+
+    <integer-array name="return_colors">
+        <item>@color/red_three</item>
+        <item>@color/green_two</item>
+    </integer-array>
+
+    <integer-array name="return_colors_green_only">
+        <item>@color/green_two</item>
+    </integer-array>
+
+    <integer-array name="return_colors_red_only">
+        <item>@color/red_three</item>
+    </integer-array>
+
+    <integer-array name="load_out_colors">
+        <item>@color/green_dark</item>
+        <item>@color/red_dark</item>
+        <item>@color/blue_one</item>
+
+
+    </integer-array>
+     <integer-array name="delivery_colors">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_orp">
+
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_grp">
+        <item>@color/green_two</item>
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_gop">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_gor">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_gyrb">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_gyrbg">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_go">
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_gp">
+        <item>@color/green_two</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+
+    <integer-array name="delivery_colors_or">
+        <item>@color/blue_two</item>
+        <item>@color/red_three</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+
+    <!-- int fullyDel // green_two
+569:     int partialDel // yellow_one
+570:     int notDel //red_three
+571:     int notProcessed //green1
+572:     int loadOutNotDelTotal //blue_two
+573:     int loadOutNotProcessedTotal //green2 -->
+    <integer-array name="delivery_colors_gr">
+        <item>@color/green_two</item>
+        <item>@color/red_three</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_op">
+        <item>@color/yellow_one</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_rp">
+        <item>@color/red_three</item>
+        <item>@color/blue_two</item>
+        <item>@color/green1</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_rgy">
+        <item>@color/red_three</item>
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_rgyg">
+        <item>@color/red_three</item>
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_bgy">
+        <item>@color/blue_two</item>
+        <item>@color/green_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_bgr">
+        <item>@color/blue_two</item>
+        <item>@color/green_two</item>
+        <item>@color/red_three</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_bgrg">
+        <item>@color/blue_two</item>
+        <item>@color/green_two</item>
+        <item>@color/red_three</item>
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_byr">
+        <item>@color/blue_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/green2</item>
+    </integer-array>
+    <integer-array name="delivery_colors_byrg">
+        <item>@color/blue_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_byrg2">
+        <item>@color/blue_two</item>
+        <item>@color/yellow_one</item>
+        <item>@color/red_three</item>
+        <item>@color/green_two</item>
+    </integer-array>
+    <integer-array name="delivery_colors_g">
+        <item>@color/green_two</item>
+    </integer-array>
+    <integer-array name="delivery_colors_o">
+        <item>@color/yellow_one</item>
+    </integer-array>
+    <integer-array name="delivery_colors_r">
+        <item>@color/red_three</item>
+    </integer-array>
+    <integer-array name="delivery_colors_p">
+        <item>@color/blue_two</item>
+    </integer-array>
+    <integer-array name="delivery_colors_g1">
+        <item>@color/green1</item>
+    </integer-array>
+    <integer-array name="delivery_colors_g2">
+        <item>@color/green2</item>
+    </integer-array>
+
+
+    <integer-array name="delivery_colors_extended">
+        <item>@color/green_5</item>     <!-- Fully Delivered -->
+        <item>@color/yellow_two</item>    <!-- Partially Delivered -->
+        <item>@color/red_three</item>       <!-- Not Delivered -->
+        <item>@color/red_blur</item>    <!-- LO Not Delivered -->
+        <item>@color/blue_three</item>    <!-- Not Processed -->
+        <item>@color/green6</item>      <!-- LO Not Processed -->
+        <item>@color/orange_one</item>      <!-- LO Partially Delivered (new) -->
+    </integer-array>
+
+</resources>

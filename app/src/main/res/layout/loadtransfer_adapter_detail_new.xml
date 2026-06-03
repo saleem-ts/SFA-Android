@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:id="@+id/rl_parent">
+    <LinearLayout
+        android:id="@+id/ll_transfer_item_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card_border"
+        android:orientation="vertical"
+        android:padding="16dp">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tv_transfer_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LTG-300625200117"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/segoe_ui_regular" />
+
+        </RelativeLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/time"
+                android:id="@+id/iv_clock_icon"/>
+            <TextView
+                android:id="@+id/tv_transfer_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/Today_comma"
+                android:textColor="#999999"
+                android:textSize="12sp"
+                android:fontFamily="@font/segoe_ui_regular" />
+            <TextView
+                android:id="@+id/tv_transfer_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="10:30 AM"
+                android:textColor="#999999"
+                android:textSize="12sp"
+                android:fontFamily="@font/segoe_ui_regular" />
+        </LinearLayout>
+
+
+    </LinearLayout>
+    <TextView
+        android:id="@+id/tv_transfer_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/bg_green_pill"
+        android:paddingStart="12dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp"
+        android:text="Completed"
+        android:textColor="#047857"
+        android:textSize="10sp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular" />
+</RelativeLayout>

@@ -1,0 +1,131 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_returns_scheduled"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_card_border">
+
+            <TextView
+                android:id="@+id/tv_returns_scheduled_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:padding="@dimen/_1sdp"
+                android:text="@string/returns_scheduled"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_10sdp" />
+
+            <TextView
+                android:id="@+id/tv_returns_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/todays_return"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_12sdp"
+                android:layout_below="@+id/tv_returns_scheduled_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/inter_semibold" />
+            <LinearLayout
+                android:layout_below="@+id/tv_returns_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3"
+                android:padding="@dimen/_8sdp">
+
+                <!-- 1ï¸âƒ£ Total Scheduled Column -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_total_scheduled_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Total_Scheduled"
+                        android:textColor="@color/black1"
+                        android:textSize="@dimen/_10sdp"
+                        android:fontFamily="@font/segoe_ui_regular"/>
+
+                    <TextView
+                        android:id="@+id/tv_total_scheduled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/inter_semibold"/>
+                </LinearLayout>
+
+                <!-- 2ï¸âƒ£ Return Taken Column -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_return_taken_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/return_taken"
+                        android:textColor="@color/black1"
+                        android:textSize="@dimen/_10sdp"
+                        android:fontFamily="@font/segoe_ui_regular"/>
+
+                    <TextView
+                        android:id="@+id/tv_return_taken"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/inter_semibold"/>
+                </LinearLayout>
+
+                <!-- 3ï¸âƒ£ Pending Returns Column -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_pending_returns_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pending_return"
+                        android:textColor="@color/black1"
+                        android:textSize="@dimen/_10sdp"
+                        android:fontFamily="@font/segoe_ui_regular"/>
+
+                    <TextView
+                        android:id="@+id/tv_pending_returns"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/inter_semibold"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+</RelativeLayout>

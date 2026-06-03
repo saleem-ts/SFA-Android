@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_security_deposit_adapter">
+    <RelativeLayout
+        android:id="@+id/rl_parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        >
+
+        <RelativeLayout
+            android:id="@+id/rl_item_Load_request_adapter"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_width="@dimen/_130sdp"
+            android:layout_centerVertical="true"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_coupon_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="OF3CVP"
+                android:textAlignment="viewStart"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_8sdp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_coupon_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_below="@+id/tv_coupon_name"
+                android:text="Romana water - 5 Gallon"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/_8sdp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+        <TextView
+            android:layout_centerVertical="true"
+            android:id="@+id/tv_deposit_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="25.00"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            android:layout_toEndOf="@+id/rl_item_Load_request_adapter"/>
+        <TextView
+            android:layout_centerVertical="true"
+            android:id="@+id/tv_qty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="2"
+            android:layout_marginStart="@dimen/_60sdp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            android:layout_toEndOf="@+id/tv_deposit_value"/>
+        <TextView
+            android:layout_centerVertical="true"
+            android:id="@+id/tv_line_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="50.00"
+            android:textAlignment="viewStart"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:layout_alignParentEnd="true"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/cl_upc_dcd"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_13sdp"
+        android:layout_below="@+id/rl_parent"
+        android:background="@color/grey_light">
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_empty_bottle_stock"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text="@string/empty_bottle_stock"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_empty_bottle_stock_divider"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_toEndOf="@+id/tv_empty_bottle_stock"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text=":"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_empty_bottle_stock_value"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_toEndOf="@+id/tv_empty_bottle_stock_divider"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center_vertical"
+            android:text="0"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_6sdp" />
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/grey_one"
+        android:layout_below="@id/cl_upc_dcd"
+        android:layout_marginTop="@dimen/_1sdp"/>
+</RelativeLayout>

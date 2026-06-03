@@ -1,0 +1,13 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/_5sdp"
+    android:insetRight="@dimen/_5sdp">
+
+    <selector>
+        <item android:drawable="@drawable/button_blue_all"
+            android:state_selected="true"/>
+
+        <item android:drawable="@drawable/tab_background_plain"
+            android:state_selected="false"/>
+    </selector>
+
+</inset>

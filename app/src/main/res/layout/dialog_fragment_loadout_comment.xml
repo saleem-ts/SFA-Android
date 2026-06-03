@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bottom_sheet_radius"
+    android:id="@+id/rel_deliverycomment_parent"
+    android:padding="@dimen/_20sdp">
+
+    <!-- Top Cancel button -->
+    <LinearLayout
+        android:id="@+id/ll_top_cancel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:gravity="center_vertical"
+        android:paddingBottom="@dimen/_20sdp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:src="@drawable/ic_cancel_red"
+            app:tint="#FF4A4A" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="@string/cancel"
+            android:textColor="@color/red_13"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            android:fontFamily="@font/segoe_ui_regular" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/v_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:layout_below="@id/ll_top_cancel"
+        android:background="#E0E0E0"
+        android:visibility="gone" />
+
+    <!-- Comments Section -->
+    <LinearLayout
+        android:id="@+id/ll_comments_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/ll_top_cancel"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="@dimen/_5sdp">
+
+        <ImageView
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:src="@drawable/comment_icon"
+            app:tint="#4A4A4A" />
+
+        <TextView
+            android:id="@+id/tv_confirm_delivery_confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:text="@string/comments"
+            android:textColor="@color/black1"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/fl_comments"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_77sdp"
+        android:layout_below="@+id/ll_comments_header"
+        android:background="@drawable/bg_ar_collection_outline"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/et_comments"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="top|start"
+            android:textAlignment="viewStart"
+            android:hint="@string/type_your_comments_here"
+            android:textColorHint="#9E9E9E"
+            android:padding="@dimen/_10sdp"
+            android:textColor="#333333"
+            android:textSize="@dimen/_10sdp" />
+    </FrameLayout>
+
+    <!-- Signature Section -->
+    <RelativeLayout
+        android:id="@+id/rl_signature_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/fl_comments"
+        android:paddingBottom="@dimen/_6sdp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/signature_icon"
+                app:tint="#4A4A4A" />
+
+            <TextView
+                android:id="@+id/tv_signature_delivery_confirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:text="@string/signature"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_clear_signature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/ic_refresh_red"
+                app:tint="#FF4A4A" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:text="@string/refresh"
+                android:textColor="@color/red_13"
+                android:textSize="@dimen/_9sdp"
+                android:textStyle="bold"
+                android:fontFamily="@font/segoe_ui_regular" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <FrameLayout
+        android:id="@+id/fl_signature"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_137sdp"
+        android:layout_below="@+id/rl_signature_header"
+        android:background="@drawable/bg_ar_collection_outline">
+
+        <com.github.gcacace.signaturepad.views.SignaturePad
+            android:id="@+id/signaturePad"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent" />
+    </FrameLayout>
+
+    <!-- Bottom Buttons -->
+
+
+    <Button
+        android:id="@+id/btn_confirm"
+        android:layout_width="@dimen/_120sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:background="@drawable/button_blue_startday"
+        android:text="@string/confirm"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:layout_below="@+id/fl_signature"
+        android:layout_centerInParent="true"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_18sdp"
+        />
+
+
+</RelativeLayout>

@@ -1,0 +1,21 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@+id/eli_prtn"
+        android:title="@string/Eligible_Promotions" />
+    <item android:id="@+id/cus_itemlist"
+        android:title="@string/cus_item_list" />
+
+    <item android:id="@+id/cus_profile"
+        android:title="@string/customer_profile" />
+    <item android:id="@+id/kpi"
+        android:title="@string/KPI" />
+    <item android:id="@+id/insights"
+        android:title="@string/Customer_KPI" />
+
+    <item android:id="@+id/delivery_note_no"
+        android:title="" />
+    <item android:id="@+id/delivery_note_lpo"
+        android:title="" />
+    <item android:id="@+id/delivery_note_cancel"
+        android:title="@string/delivery_note_cancel" />
+
+</menu>

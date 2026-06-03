@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_head"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_5sdp"
+    android:background="@color/white">
+
+    <com.chauthai.swipereveallayout.SwipeRevealLayout
+        android:id="@+id/sl_swipe_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:dragEdge="right"
+        app:mode="same_level"
+
+        >
+
+        <RelativeLayout
+            android:id="@+id/rel_delete"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/button_red_gradient_delete"
+            >
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:layout_marginEnd="@dimen/_21sdp"
+                android:gravity="center"
+                android:text="@string/delete"
+                android:textAllCaps="false"
+                android:textColor="@color/white_one"
+                android:textSize="12sp" />
+
+        </RelativeLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_33percent_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".35" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_66percent_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".66" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_75percent_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".75" />
+
+            <RelativeLayout
+                android:id="@+id/rl_item_uom"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_5sdp"
+
+                android:padding="@dimen/_5sdp"
+                android:paddingStart="@dimen/_5sdp"
+                android:paddingEnd="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@+id/gl_33percent_vertical"
+                app:layout_constraintStart_toStartOf="@+id/cl_parent"
+                app:layout_constraintTop_toTopOf="@+id/cl_parent">
+
+                <View
+                    android:id="@+id/vw_center"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:layout_centerHorizontal="true" />
+
+                <TextView
+                    android:id="@+id/tv_uom_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/UOM"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_9sdp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/tv_uom_label"
+                    android:background="@drawable/rectangle_border_black"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/ss_uom"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="@dimen/_1sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:textColor="@color/black"
+                        android:background="@drawable/droplist_item"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_item_selling_price"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:padding="@dimen/_5sdp"
+                android:paddingStart="@dimen/_5sdp"
+                android:paddingEnd="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@+id/gl_66percent_vertical"
+                app:layout_constraintStart_toStartOf="@+id/gl_33percent_vertical"
+                app:layout_constraintTop_toTopOf="@+id/cl_parent">
+
+                <TextView
+                    android:id="@+id/tv_selling_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/selling_price"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:id="@+id/tv_item_selling_price"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/tv_selling_label"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_item_retail_price"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:padding="@dimen/_5sdp"
+                android:paddingStart="@dimen/_5sdp"
+                android:paddingEnd="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@+id/cl_parent"
+                app:layout_constraintStart_toStartOf="@+id/gl_66percent_vertical"
+                app:layout_constraintTop_toTopOf="@+id/cl_parent">
+
+                <TextView
+                    android:id="@+id/tv_retail_price_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/retail_price"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_9sdp" />
+
+                <EditText
+                    android:id="@+id/et_item_retail_price"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/tv_retail_price_label"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:background="@drawable/rectangle_border_black"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:hint="@string/enter_price"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+                    android:textSize="@dimen/_10sdp" />
+
+            </RelativeLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.chauthai.swipereveallayout.SwipeRevealLayout>
+
+</RelativeLayout>

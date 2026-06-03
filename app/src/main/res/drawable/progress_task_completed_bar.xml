@@ -1,0 +1,23 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background (light gold) -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="50dp" />
+            <solid android:color="#F2F2F2" /> <!-- very light base for contrast -->
+        </shape>
+    </item>
+
+    <!-- Progress (gradient from light gold to deep gold) -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="50dp" />
+                <gradient
+                    android:angle="0"
+                    android:startColor="#3975C3"
+                    android:endColor="#85C2EF"
+                    android:type="linear" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_action_history_adapter"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_56sdp"
+    android:layout_marginTop="@dimen/_8sdp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="1dp"
+    android:orientation="horizontal"
+    android:paddingTop="5dp"
+    android:paddingStart="5dp"
+    android:paddingBottom="5dp"
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_PCode"
+                android:text="ITCBJ3453"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_medium"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/blue"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textStyle="bold"/>
+
+
+            <TextView
+                android:id="@+id/tv_sep"
+                android:text="|"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_medium"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_one"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_toEndOf="@+id/tv_PCode"
+                android:textStyle="bold"
+                android:visibility="gone"
+                />
+
+            <TextView
+                android:id="@+id/tv_place"
+                android:text="Al Rawabi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_regular"
+                android:textSize="@dimen/_8sdp"
+                android:textColor="@color/blue"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:visibility="gone"
+                android:layout_toEndOf="@+id/tv_sep"
+                />
+
+
+            <TextView
+                android:id="@+id/tv_PName"
+                android:text="Full  Cream Milk 2 ltr"
+                android:layout_width="@dimen/_170sdp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_PCode"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:fontFamily="@font/barlow_medium"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_four"
+                />
+        </RelativeLayout>
+
+        <!--            <RadioGroup-->
+
+        <!--                android:id="@+id/RG_stock"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:layout_toEndOf="@+id/tv_PCode"-->
+        <!--                android:layout_marginStart="@dimen/_140sdp"-->
+        <!--                >-->
+
+        <!--                <RadioButton-->
+        <!--                    android:id="@+id/in_stock"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:buttonTint="@color/blue_two"-->
+        <!--                    android:checked="true"-->
+        <!--                    android:scaleX="0.8"-->
+        <!--                    android:scaleY="0.8"-->
+        <!--                    android:text="In Stock"-->
+        <!--                    android:textColor="@color/blue_two"-->
+        <!--                    android:textSize="@dimen/_10sdp" />-->
+
+        <!--                <RadioButton-->
+        <!--                    android:id="@+id/out_of_stock"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:onClick="CheckButton"-->
+        <!--                    android:scaleX="0.8"-->
+        <!--                    android:scaleY="0.8"-->
+        <!--                    android:text="Out Of Stock"-->
+        <!--                    android:textSize="@dimen/_10sdp" />-->
+
+        <!--            </RadioGroup>-->
+
+        <RelativeLayout
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true">
+
+            <TextView
+                android:id="@+id/out_of_stock_AH_out"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_17sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:text=""
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_9sdp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

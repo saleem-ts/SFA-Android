@@ -1,0 +1,602 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    tools:context=".merchandisingothers.outofstk.outofstockdetail.OutOfStockDetailList"
+    android:id="@+id/rl_OutOfStockDetail">
+    <include
+        android:id="@+id/bar_outofstock_top"
+        layout="@layout/container_app_bar_layout"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_product_name"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/bar_outofstock_top">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Left1"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".06"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Left3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".24" />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Right1"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".20"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Left2"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".08"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/iv_TOp"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".03"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/iv_Btm"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".11"
+            />
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="@+id/Left1"
+            app:layout_constraintEnd_toEndOf="@+id/Right1"
+            app:layout_constraintTop_toTopOf="@id/iv_TOp"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_Btm"
+            >
+            <ImageView
+                android:id="@+id/iv_brand_img"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/addimage"
+                />
+        </androidx.cardview.widget.CardView>
+        <TextView
+            android:id="@+id/tv_brand_out"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintStart_toStartOf="@+id/Left3"
+            app:layout_constraintTop_toTopOf="@+id/iv_TOp"
+            android:fontFamily="@font/barlow_medium"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp"
+            android:textStyle="bold"
+            android:text="Avion Water Avion Water"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/tv_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".06"
+            />
+
+        <TextView
+            android:id="@+id/tv_accesspoint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintStart_toStartOf="@+id/Left3"
+            app:layout_constraintTop_toTopOf="@+id/tv_top"
+            android:fontFamily="@font/barlow_regular"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_8sdp"
+            android:textStyle="normal"
+            android:text="@string/Access_Point"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Left4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="165dp" />
+        <TextView
+            android:id="@+id/tv_AccessPoint_Out"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintStart_toEndOf="@+id/tv_accesspoint"
+            app:layout_constraintTop_toTopOf="@+id/tv_top"
+            android:fontFamily="@font/barlow_regular"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_8sdp"
+            android:textStyle="normal"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="M1245852"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/relTop"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".13"
+            />
+        <RelativeLayout
+            android:id="@+id/rl_seperate"
+            app:layout_constraintTop_toBottomOf="@id/relTop"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            app:layout_constraintEnd_toEndOf="@+id/filter_right"
+            android:background="@color/grey_one"/>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/search_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".15"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/search_end"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".80"
+            />
+
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_search"
+            app:layout_constraintTop_toBottomOf="@+id/search_top"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            app:layout_constraintEnd_toEndOf="@+id/filter_right"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_32sdp"
+            app:cardCornerRadius="@dimen/_5sdp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+
+                >
+
+                <ImageView
+                    android:id="@+id/iv_search_out_stock"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:src="@drawable/search"
+                    tools:ignore="ContentDescription" />
+
+                <EditText
+                    android:id="@+id/et_search_Out_stock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:hint="@string/search_item"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:layout_toEndOf="@+id/iv_search_out_stock"
+                    android:layout_toStartOf="@+id/iv_clear_out_stock"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:textSize="@dimen/_9sdp"
+                    android:maxLines="1"
+                    android:inputType="text"
+                    android:imeOptions="actionDone"
+                    android:textAlignment="viewStart"
+                    />
+
+                <ImageView
+                    android:id="@+id/iv_clear_out_stock"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:scaleType="centerInside"
+                    android:visibility="invisible"
+                    android:src="@drawable/clear" />
+
+            </RelativeLayout>
+
+
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/filter_left"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".85"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/filter_right"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".94"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/filter_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".17"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/filter_btm"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".20"
+            />
+        <ImageView
+            android:id="@+id/iv_greendot_outOfStock"
+            android:layout_width="@dimen/_5sdp"
+            android:layout_height="@dimen/_5sdp"
+            android:src="@drawable/greendot"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/filter_right"
+            app:layout_constraintBottom_toTopOf="@+id/filter_top"
+            />
+
+        <ImageView
+            android:id="@+id/iv_filter_outOfStock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="@id/filter_left"
+            app:layout_constraintEnd_toEndOf="@id/filter_right"
+            android:src="@drawable/filter"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/filter_top"
+            app:layout_constraintBottom_toBottomOf="@+id/filter_btm"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/filter_txt_tp"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".20"
+            />
+        <TextView
+            android:id="@+id/tv_filter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/filter"
+            android:textSize="@dimen/_8sdp"
+            app:layout_constraintStart_toStartOf="@id/filter_left"
+            app:layout_constraintEnd_toEndOf="@id/filter_right"
+            app:layout_constraintTop_toBottomOf="@+id/filter_txt_tp"
+            android:gravity="center_horizontal"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/recycler_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".27"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/nodata_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".01"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/recycler_bottom"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".91"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/selection_top"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".2"
+            />
+        <!--        <androidx.constraintlayout.widget.Guideline-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:id="@+id/selection_bottom"-->
+        <!--            android:orientation="horizontal"-->
+        <!--            app:layout_constraintGuide_percent=".91"-->
+        <!--            />-->
+        <RelativeLayout
+            android:id="@+id/rl_selected_out_of_stock"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:layout_below="@+id/cv_search"
+            app:layout_constraintTop_toBottomOf="@+id/cv_search"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/filter_right">
+
+            <LinearLayout
+                android:id="@+id/ll_out_stock_yes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                >
+                <ImageView
+                    android:id="@+id/iv_radio_yes_out_stock"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/unselected_radio"
+                    tools:ignore="ContentDescription"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_item_yes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/All_In"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_8sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_out_stock_no"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_toEndOf="@+id/ll_out_stock_yes"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_15sdp"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_radio_no_out_stock"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/unselected_radio"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tv_item_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/All_Out"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_8sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_deselect_out_stock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_toStartOf="@+id/ll_show_unselected_out_stock"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_15sdp"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_deselect_item_available"
+                    android:layout_width="@dimen/_10sdp"
+                    android:layout_height="@dimen/_10sdp"
+                    android:src="@drawable/clear"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tv_deselect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Deselect_All"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_8sdp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_show_unselected_out_stock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_show_unselected_out_stock"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/unchecked"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tv_checked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Show_Unselected"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_8sdp" />
+            </LinearLayout>
+
+
+
+
+        </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/lin_divider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            app:layout_constraintEnd_toEndOf="@+id/filter_right"
+            app:layout_constraintTop_toBottomOf="@+id/rl_selected_out_of_stock">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_one" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/tv_nodata_OOS_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/No_item_found"
+            android:textAlignment="center"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center_horizontal"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            app:layout_constraintEnd_toEndOf="@id/filter_right"
+            app:layout_constraintTop_toTopOf="@+id/nodata_top"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="@+id/recycler_bottom"/>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+
+            android:id="@+id/rv_out_of_stock"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            android:layout_marginTop="@dimen/_5sdp"
+            app:layout_constraintStart_toStartOf="@id/Left1"
+            app:layout_constraintEnd_toEndOf="@id/filter_right"
+            app:layout_constraintTop_toBottomOf="@+id/lin_divider"
+            app:layout_constraintBottom_toBottomOf="@+id/Rel_cnfrm_btm"
+
+            >
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Rel_cnfrm_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".93"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Rel_cnfrm_btm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".98"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Rel_cnfrm_lft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".69"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Rel_count_lft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".05"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/Rel_cnfrm_rgt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".94"
+            />
+
+
+
+        <TextView
+            android:id="@+id/tv_out_of_stock_count"
+            android:text=""
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:gravity="end"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            android:layout_below="@+id/rv_out_of_stock"
+            android:textSize="@dimen/_9sdp"
+            android:visibility="gone"
+            android:layout_alignParentStart="true"
+            app:layout_constraintStart_toStartOf="@+id/Left1"
+            app:layout_constraintTop_toTopOf="@+id/Rel_cnfrm_top"
+            />
+
+        <RelativeLayout
+            android:id="@+id/rl_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@+id/Rel_cnfrm_lft"
+            app:layout_constraintEnd_toEndOf="@id/Rel_cnfrm_rgt"
+            app:layout_constraintTop_toTopOf="@+id/Rel_cnfrm_top"
+            app:layout_constraintBottom_toBottomOf="@+id/Rel_cnfrm_btm"
+            android:background="@drawable/button_rounded_green"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11sdp"
+                android:gravity="center"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:text="@string/submit"
+
+                />
+
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>

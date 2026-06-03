@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_marginStart="1dp"
+    android:layout_marginEnd="1dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:padding="24dp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="@dimen/_2sdp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rel_outofstock_prdlist_adapterparent"
+    >
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_50sdp"
+    android:orientation="vertical"
+    >
+    <TextView
+        android:id="@+id/tv_row_outofstock1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Item Name | jdsf"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textColor="@color/black"
+        android:textSize="12sp"
+        />
+
+    <TextView
+        android:id="@+id/tv_row_outofstock2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:hint="Complaint Type 1 | jdjsdj"
+        android:layout_marginTop="5dp"
+        android:textSize="14sp"
+        android:textColor="@color/black"
+
+        />
+
+    <TextView
+        android:id="@+id/tv_row_outofstock3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:hint="Complaint Type 1 | jdjsdj"
+        android:layout_marginTop="5dp"
+        android:textSize="12sp"
+        android:textColor="@color/black"
+        />
+</LinearLayout>
+
+
+    <CheckBox
+        android:id="@+id/cb_outofstock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="15dp"
+        android:layout_centerVertical="true"
+        android:scaleType="centerInside" />
+
+</RelativeLayout>

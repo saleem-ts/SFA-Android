@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:background="@color/background"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".actionhistory.CreditNote.CreditNoteHeaderActivity">
+<include
+    android:id="@+id/abl_title"
+    layout="@layout/container_app_bar_layout" />
+
+<RelativeLayout
+    android:id="@+id/rl_open_request"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_10sdp"
+    android:layout_marginStart="@dimen/_10sdp"
+    android:layout_marginEnd="@dimen/_10sdp"
+    android:layout_below="@+id/abl_title"
+    >
+    <TextView
+        android:id="@+id/tv_open_request"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Open_Request"
+        android:textColor="@color/grey_four"
+        android:textStyle="bold"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:textSize="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"/>
+    <TextView
+        android:id="@+id/tv_open_number_request_request_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_10sdp"
+        android:layout_alignParentEnd="true"
+        android:textColor="@color/grey_four"
+        android:textStyle="bold"
+        android:text="0"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        />
+</RelativeLayout>
+<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/rv_add_open_request_home"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_below="@+id/rl_open_request"
+    android:layout_marginStart="@dimen/_5sdp"
+    android:layout_marginTop="@dimen/_10sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_3sdp"
+    android:orientation="vertical">
+
+</androidx.recyclerview.widget.RecyclerView>
+<TextView
+    android:id="@+id/tv_nodata"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_centerInParent="true"
+    android:layout_below="@+id/rv_add_open_request_home"
+    android:fontFamily="@font/segoe_ui_regular"
+    android:text="@string/No_data_available"
+    android:textColor="@color/grey_four"
+    android:textSize="@dimen/_10sdp"
+    android:visibility="gone"
+    />
+</RelativeLayout>

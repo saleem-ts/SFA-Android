@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rlWinBack"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/_5sdp"
+    android:paddingEnd="@dimen/_5sdp"
+    android:paddingTop="@dimen/_5sdp"
+    android:paddingBottom="@dimen/_5sdp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Yogurt"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="2dp"
+        />
+
+    <TextView
+        android:id="@+id/tvUsuallyWeekly"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usually buys weekly"
+        android:textSize="@dimen/_8sdp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:textColor="#8B8F9A"
+        android:includeFontPadding="false"
+        android:layout_below="@id/tvTitle"
+        android:layout_marginStart="@dimen/_5sdp"
+        />
+
+</RelativeLayout>

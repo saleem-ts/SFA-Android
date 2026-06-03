@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:background="@android:color/transparent"
+    >
+
+    <!-- Container RelativeLayout -->
+    <RelativeLayout
+        android:id="@+id/rel_progressbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_rounded"
+        android:padding="30dp">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvSyncTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Data Syncing... Please Wait !"
+            android:textSize="@dimen/_12sdp"
+            android:textColor="#000000"
+            android:gravity="center"
+            android:fontFamily="@font/poppins_medium"
+            android:layout_centerHorizontal="true"
+            android:paddingBottom="10dp" />
+
+        <!-- Cloud to Mobile GIF -->
+        <ImageView
+            android:id="@+id/iv_sync_gif"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_100sdp"
+            android:src="@drawable/sync_data_gif"
+            android:adjustViewBounds="true"
+            android:layout_below="@id/tvSyncTitle"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Progress bar -->
+        <RelativeLayout
+            android:id="@+id/progressContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/iv_sync_gif"
+            android:layout_marginBottom="5dp">
+
+            <ProgressBar
+                android:id="@+id/syncProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="11dp"
+                android:progress="0"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_sync_green" />
+
+            <!-- Centered text -->
+            <TextView
+                android:id="@+id/tvProgressPercentage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="10sp"
+                android:textColor="#ffffff"
+
+            android:fontFamily="@font/inter_medium"/>
+        </RelativeLayout>
+
+        <!-- Bottom container for sync type and speed -->
+        <RelativeLayout
+            android:id="@+id/bottomContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/progressContainer"
+            android:paddingTop="1dp"
+            android:paddingBottom="10dp">
+
+            <!-- LEFT: Sync Type -->
+            <RelativeLayout
+                android:id="@+id/leftSyncType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/refrsh"
+                    android:id="@+id/ivSyncIcon" />
+
+                <TextView
+                    android:id="@+id/tvSyncType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Customers"
+                    android:textColor="#5b82c5"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_toEndOf="@id/ivSyncIcon"
+                    android:layout_marginStart="6dp"
+                    android:singleLine="true"
+                    />
+
+            </RelativeLayout>
+
+            <!-- RIGHT: Internet Speed -->
+            <RelativeLayout
+                android:id="@+id/rightSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                >
+
+                <ImageView
+                    android:id="@+id/ivSpeedIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/speed" />
+
+                <TextView
+                    android:id="@+id/tvSpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 KB/s"
+                    android:textColor="#bcad68"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_toEndOf="@id/ivSpeedIcon"
+                    android:layout_marginStart="6dp"
+                    android:layout_centerVertical="true" />
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

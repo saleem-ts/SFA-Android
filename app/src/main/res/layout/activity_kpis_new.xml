@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".KPIs.KPIsNewActivity">
+
+
+    <include
+        android:id="@+id/abl_title_layout"
+        layout="@layout/container_app_bar_layout_new" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/abl_title_layout"
+        android:background="@color/background"
+
+        >
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_start_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.0" />
+
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_start_begin_left_one"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.02" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gl_start_end_right_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.98" />
+
+
+            <LinearLayout
+                android:id="@+id/ll_kpi_cards"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toStartOf="@id/gl_start_end_right_two"
+                app:layout_constraintStart_toEndOf="@+id/gl_start_begin_left_one"
+                app:layout_constraintTop_toTopOf="@id/gl_start_top"
+                >
+                <include
+                    android:id="@+id/first_row_card_layout"
+                    layout="@layout/layout_kpi_horizontal_three_card_new" />
+
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_dynamic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toStartOf="@id/gl_start_end_right_two"
+                app:layout_constraintStart_toEndOf="@+id/gl_start_begin_left_one"
+                app:layout_constraintTop_toBottomOf="@id/ll_kpi_cards"/>
+
+            <RelativeLayout
+                android:id="@+id/rl_action_history"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+                android:elevation="@dimen/_500sdp"
+                app:layout_constraintEnd_toStartOf="@id/gl_start_end_right_two"
+                app:layout_constraintStart_toEndOf="@+id/gl_start_begin_left_one"
+                app:layout_constraintTop_toBottomOf="@id/rv_dynamic"
+                android:visibility="gone"
+                >
+
+                <RelativeLayout
+                    android:id="@+id/rl_action_history_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_gravity="center_vertical"
+                    tools:ignore="UselessParent">
+
+                    <ImageView
+                        android:id="@+id/iv_action_history"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="8dp"
+                        android:src="@drawable/actionhistory"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:id="@+id/tv_start"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="12dp"
+                        android:layout_toEndOf="@+id/iv_action_history"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/action_history"
+                        android:textColor="@color/grey_four"
+                        android:textSize="15sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:rotation="180"
+                        android:src="@drawable/next"
+                        tools:ignore="ContentDescription" />
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_target_goals"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+                android:elevation="@dimen/_500sdp"
+                app:layout_constraintEnd_toStartOf="@id/gl_start_end_right_two"
+                app:layout_constraintStart_toEndOf="@+id/gl_start_begin_left_one"
+                app:layout_constraintTop_toBottomOf="@+id/rl_action_history"
+                android:visibility="gone"
+                >
+
+                <RelativeLayout
+                    android:id="@+id/rl_targets_goals_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_gravity="center_vertical"
+                    tools:ignore="UselessParent">
+
+                    <ImageView
+                        android:id="@+id/iv_targets"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="8dp"
+                        android:src="@drawable/tg"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:id="@+id/tv_target"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="12dp"
+                        android:layout_toEndOf="@+id/iv_targets"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Targets_nd_Goals"
+                        android:textColor="@color/grey_four"
+                        android:textSize="15sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:rotation="180"
+                        android:src="@drawable/next"
+                        tools:ignore="ContentDescription" />
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toStartOf="@id/gl_start_end_right_two"
+                app:layout_constraintStart_toEndOf="@+id/gl_start_begin_left_one"
+                app:layout_constraintTop_toBottomOf="@id/rv_dynamic">
+
+                <LinearLayout
+                    android:id="@+id/ll_visit_report_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/kpi_boarders_bg">
+
+                    <RelativeLayout
+                        android:id="@+id/rl_customer_visit_report_parent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        >
+
+                        <include
+                            android:id="@+id/customer_visit_layout"
+                            layout="@layout/customer_visit_layout" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rl_productive_visit_report_parent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        >
+
+                        <include
+                            android:id="@+id/productive_visit_layout"
+                            layout="@layout/productive_visit_layout_new" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_target_goals_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/target_goals_layout"
+                        layout="@layout/target_goals_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_outstanding_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/outstanding_layout_kpi"
+                        layout="@layout/outstanding_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_deliveries_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/deliveries_layout_kpi"
+                        layout="@layout/deliveries_layout" />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_sales_summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:background="@drawable/kpi_boarders_bg">
+                        <RelativeLayout
+                            android:id="@+id/rl_sales_summary_report_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            >
+                            <include
+                                android:id="@+id/sales_job_report_layout"
+                                layout="@layout/sales_job_report_layout" />
+                        </RelativeLayout>
+                        <RelativeLayout
+                            android:id="@+id/rl_total_invoice_report_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <include
+                                android:id="@+id/total_invoice_report_layout"
+                                layout="@layout/total_invoice_report_layout" />
+                        </RelativeLayout>
+                </LinearLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_coupon_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/ll_sales_summary"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/coupon_report_layout"
+                        layout="@layout/coupon_report_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_incentive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/rl_coupon_report_parent"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/layout_incentive"
+                        layout="@layout/incentive_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_order_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/order_report_layout"
+                        layout="@layout/order_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_order_request_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/order_request_report_layout"
+                        layout="@layout/order_request_report_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_order_delivery_status_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/order_delivery_status_report_layout"
+                        layout="@layout/order_delivery_status_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_ar_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/ar_report_layout"
+                        layout="@layout/ar_report_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_ar_rec_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/ar_rec_report_layout"
+                        layout="@layout/ar_rec_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_adv_payment_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/adv_payment_layout"
+                        layout="@layout/advance_payment_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_asset_kpi_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/kpi_asset_layout"
+                        layout="@layout/kpi_asset_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_merchandising_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    >
+
+                    <include
+                        android:id="@+id/merchandising_layout_kpi"
+                        layout="@layout/merchandising_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_load_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/load_report_layout"
+                        layout="@layout/load_report_layout" />
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_load_transfer_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/load_transfer_report_layout"
+                        layout="@layout/load_transfer_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_vantovan_transfer_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/van_transfer_report_layout"
+                        layout="@layout/vantovan_transfer_report_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_inventory_reconfirmation_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/inventory_reconfirmation_report_layout"
+                        layout="@layout/inventory_reconfirmation_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_load_out_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/load_out_layout"
+                        layout="@layout/load_out_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_time_duration_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/time_duration_report_layout"
+                        layout="@layout/time_duration_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_settlement_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp">
+
+                    <include
+                        android:id="@+id/settlement_report_layout"
+                        layout="@layout/settlement_report_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_multiple_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_below="@+id/rl_settlement_report_parent">
+
+                    <include
+                        android:id="@+id/settlement_multiple_layout"
+                        layout="@layout/settlement_multiple_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_cash_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_multiple_report_parent"
+                    >
+
+                    <Button
+                        android:id="@+id/btn_confirm_payment"
+                        android:layout_width="@dimen/_120sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:background="@drawable/button_blue"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/cash_summary"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal" />
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_45sdp"
+                    tools:ignore="UselessLeaf" />
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

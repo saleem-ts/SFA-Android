@@ -1,0 +1,32 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+android:id="@+id/tab_root"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginStart="@dimen/_3sdp"
+android:layout_marginEnd="@dimen/_3sdp"
+android:gravity="center"
+android:orientation="horizontal"
+android:paddingStart="12dp"
+android:paddingEnd="12dp"
+android:paddingTop="8dp"
+android:paddingBottom="8dp"
+android:background="@drawable/bg_tab_unselected">
+
+    <ImageView
+        android:id="@+id/tab_icon"
+        android:layout_width="@dimen/_25sdp"
+        android:layout_height="@dimen/_25sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:src="@drawable/goodstock"/>
+
+    <TextView
+        android:id="@+id/tab_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Stock"
+        android:fontFamily="@font/poppins_semibold"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="#444444"/>
+
+</LinearLayout>

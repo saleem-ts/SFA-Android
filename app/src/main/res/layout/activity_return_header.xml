@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_return_header"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+
+
+    <TextView
+        android:id="@+id/tv_scheduled_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginStart="@dimen/_11sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="Scheduled Returns (4)"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_10sdp"
+
+        android:visibility="gone" />
+    <TextView
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text="0"
+        android:layout_marginEnd="@dimen/_11sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textColor="@color/grey_three"
+        android:textSize="@dimen/_10sdp"
+        />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/sr_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:layout_below="@+id/tv_scheduled_data"
+        >
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_return_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:orientation="vertical">
+
+        </androidx.recyclerview.widget.RecyclerView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:text="@string/no_data_available"
+        android:textSize="@dimen/_13sdp"
+        android:visibility="gone"
+        />
+
+</RelativeLayout>

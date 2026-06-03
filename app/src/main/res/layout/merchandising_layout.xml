@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:id="@+id/rl_merchandising_dashboard_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <RelativeLayout
+            android:id="@+id/rl_merchandising_report"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+            tools:ignore="UselessParent">
+
+            <ImageView
+                android:id="@+id/iv_order_item1"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:src="@drawable/merchandising"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_order_item1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_toEndOf="@+id/iv_order_item1"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/merchandising_dashboard"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                tools:ignore="RelativeOverlap" />
+
+            <TextView
+                android:id="@+id/tv_merchandising_item_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:background="@color/transparent"
+                android:fontFamily="@font/inter_bold"
+                android:text=""
+                android:layout_toLeftOf="@+id/iv_merchandising_detail_button"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_11sdp"
+                tools:ignore="RelativeOverlap" />
+            <ImageView
+                android:id="@+id/iv_merchandising_detail_button"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:padding="@dimen/_3sdp"
+                android:rotationY="@integer/mirror_flip"
+                android:src="@drawable/expand_arrow" />
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

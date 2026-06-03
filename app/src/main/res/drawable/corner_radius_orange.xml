@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <item >
+                <shape>
+                    <corners android:radius="20dp" />
+                    <solid android:color="#ede2af" />
+                </shape>
+            </item>
+            <item >
+                <shape>
+
+                    <corners android:radius="4dp" />
+                    <padding
+                        android:bottom="1dp"
+                        android:left="1dp"
+                        android:right="1dp"
+                        android:top="1dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

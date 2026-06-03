@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    >
+
+    <RelativeLayout
+        android:id="@+id/rl_delivery_report_parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:ignore="UselessParent">
+
+        <TextView
+            android:id="@+id/tv_label_delivery_report"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="#000000"
+            android:textSize="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:text="@string/sales_summary"
+            tools:ignore="RelativeOverlap" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_label_delivery_report"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:orientation="vertical">
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_10sdp"
+
+                >
+
+                <View
+                    android:id="@+id/view_middle_graph_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_centerHorizontal="true" />
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/bar_sales_job_report"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_150sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@id/view_middle_graph_layout" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@+id/view_middle_graph_layout">
+
+                    <LinearLayout
+                        android:id="@+id/li_total_invoice_summary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/li_total_invoice_summaryy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:layout_marginBottom="@dimen/_12sdp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_total_load_title_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="@string/total_invoices"
+                                android:textColor="@color/grey_four"
+                                android:textSize="14sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:id="@+id/tv_sales_total_invoice_value"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:textAlignment="viewEnd"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:text="15"
+                                android:textColor="@color/grey_four"
+                                android:textSize="16sp"
+                                tools:ignore="RelativeOverlap" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_sales"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_12sdp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="35dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/rounded_blue"
+                                android:elevation="0dp" />
+
+                            <TextView
+                                android:id="@+id/tv_delivery_title_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:text="@string/sales"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:textColor="@color/grey_four"
+                                android:textSize="12sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:id="@+id/tv_sales_value"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:textAlignment="viewEnd"
+                                android:text="10"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:textColor="@color/grey_four"
+                                android:textSize="14sp"
+                                tools:ignore="RelativeOverlap" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_good_return"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_12sdp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="35dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/rounded_green"
+                                android:elevation="0dp" />
+
+                            <TextView
+                                android:id="@+id/tv_delivery_title_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:text="@string/good_return"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:textColor="@color/grey_four"
+                                android:textSize="12sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:id="@+id/tv_sales_good_return_value"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:textAlignment="viewEnd"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:text="22"
+                                android:textColor="@color/grey_four"
+                                android:textSize="14sp"
+                                tools:ignore="RelativeOverlap" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_bad_return"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_12sdp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="35dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/rounded_red"
+                                android:elevation="0dp" />
+
+                            <TextView
+                                android:id="@+id/tv_delivery_title_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:text="@string/bad_return"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:textColor="@color/grey_four"
+                                android:textSize="12sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:id="@+id/tv_sales_bad_return_value"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:textAlignment="viewEnd"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:text="22"
+                                android:textColor="@color/grey_four"
+                                android:textSize="14sp"
+                                tools:ignore="RelativeOverlap" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_foc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_8sdp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="35dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/rounded_yellow_one"
+                                android:elevation="0dp" />
+
+                            <TextView
+                                android:id="@+id/tv_delivery_title_4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:text="@string/Free_of_Cost"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:textColor="@color/grey_four"
+                                android:textSize="12sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:id="@+id/tv_sales_free_cost_value"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:background="@color/transparent"
+                                android:fontFamily="@font/inter_bold"
+                                android:textAlignment="viewEnd"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:text="22"
+                                android:textColor="@color/grey_four"
+                                android:textSize="14sp"
+                                tools:ignore="RelativeOverlap" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+
+            </RelativeLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

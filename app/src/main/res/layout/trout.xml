@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/loadin_header_new_sl">
+    <RelativeLayout
+        android:id="@+id/rl_button_transfer_out_activity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_5sdp"
+        android:background="@color/transparent"
+        >
+        <Button
+            android:layout_centerHorizontal="true"
+            android:id="@+id/btnCancel"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_blue"
+            android:stateListAnimator="@null"
+            android:text="@string/CANCEL"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:layout_centerHorizontal="true"
+            android:id="@+id/btnProceed"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_blue"
+            android:text="@string/confirm"
+            android:stateListAnimator="@null"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <Button
+            android:layout_centerHorizontal="true"
+            android:id="@+id/btn_send_for_approval"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_blue"
+            android:stateListAnimator="@null"
+            android:text="@string/send_approval"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+
+
+
+    </RelativeLayout>
+</RelativeLayout>

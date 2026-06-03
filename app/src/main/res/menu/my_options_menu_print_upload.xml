@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pdf"
+        android:title="@string/Print" />
+    <item android:id="@+id/document_upload"
+        android:title="@string/Document_Upload" />
+</menu>

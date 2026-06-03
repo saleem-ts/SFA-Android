@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="5dp"
+    >
+
+    <!-- Complaint ID -->
+    <TextView
+        android:id="@+id/tvComplaintId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Complaint #SR_RTL1812_00014-1"
+        android:fontFamily="@font/inter_bold"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_4sdp"
+
+
+        />
+
+    <!-- Priority -->
+    <TextView
+        android:id="@+id/tvPriority"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pri_hig"
+        android:padding="3dp"
+        android:background="@drawable/bg_card_red_border"
+        android:textColor="#C00000"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_alignParentEnd="true"
+        android:includeFontPadding="false"
+         />
+
+    <!-- Complaint Title Label -->
+    <TextView
+        android:id="@+id/lblComplaintTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/complaint_title"
+        android:textColor="#000"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_10sdp"
+        android:layout_below="@+id/tvComplaintId"
+        android:layout_marginTop="10dp"
+        android:includeFontPadding="false"/>
+
+    <!-- Complaint Title Data -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Router making noise â€¢ Random shutdowns â€¢ LAN Port 2 not working"
+        android:textColor="#555"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/lblComplaintTitle"
+        android:layout_marginTop="2dp"
+        android:includeFontPadding="false"/>
+
+    <!-- Asset involved label -->
+    <TextView
+        android:id="@+id/lblAsset"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Asset_involved"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="#000"
+        android:layout_below="@id/tvTitle"
+        android:layout_marginTop="10dp"
+        android:includeFontPadding="false"/>
+
+    <!-- Asset Data -->
+    <TextView
+        android:id="@+id/tvAsset"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Router: AX-2000 â€¢ Serial: RT-8902234 â€¢ Installed: May 2022 â€¢ Warranty: Expired"
+        android:textColor="#555"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/lblAsset"
+        android:layout_marginTop="2dp"
+        android:includeFontPadding="false"/>
+
+    <!-- Complaint Type -->
+    <TextView
+        android:id="@+id/lblComplaintType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/complaint_type"
+        android:textColor="#000"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_10sdp"
+        android:layout_below="@id/tvAsset"
+        android:layout_marginTop="10dp"
+        android:includeFontPadding="false"/>
+
+    <TextView
+        android:id="@+id/tvComplaintType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Electrical Issues"
+        android:textColor="#555"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/lblComplaintType"
+        android:layout_marginTop="2dp"
+        android:includeFontPadding="false"/>
+
+    <!-- Comments -->
+    <TextView
+        android:id="@+id/lblComments"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/instruction"
+        android:textColor="#000"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_10sdp"
+        android:layout_below="@id/tvComplaintType"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tvComments"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Check ventilation, power source and previous error logs before replacement."
+        android:textColor="#555"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/lblComments"
+        android:layout_marginTop="2dp" />
+
+    <!-- Required Parts -->
+    <TextView
+        android:id="@+id/lblSku"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/required_parts"
+        android:textColor="#000"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/tvComments"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tvSku"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="5 SKUâ€™s"
+        android:textColor="#000"
+        android:fontFamily="@font/inter_bold"
+        android:textSize="@dimen/_9sdp"
+        android:layout_below="@id/lblSku"
+        android:layout_marginTop="2dp" />
+
+    <!-- Van Stock -->
+    <LinearLayout
+        android:id="@+id/llStockContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@id/tvSku"
+        android:layout_marginTop="6dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="âœ”"
+            android:textColor="@android:color/black"
+            android:textSize="13sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/van_avalable"
+            android:textColor="#00993D"
+            android:textSize="13sp"
+            android:layout_marginStart="@dimen/_2sdp"
+            />
+    </LinearLayout>
+
+</RelativeLayout>

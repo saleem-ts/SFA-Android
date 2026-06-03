@@ -1,0 +1,313 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginBottom="@dimen/_15sdp"
+    android:background="@color/background"
+    tools:context=".KPIs.OutstandingKpi.OustandingDOActivity">
+
+    <include
+
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+    <View
+        android:id="@+id/view_middle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_spinner_customer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="5dp"
+        android:layout_below="@+id/abl_customer_selection"
+        >
+
+    <Spinner
+        android:id="@+id/sp_customer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="1dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="30dp"
+        android:ellipsize="end"
+
+        >
+    </Spinner>
+    </androidx.cardview.widget.CardView>
+    <RadioGroup
+        android:id="@+id/rgStatusFilter"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:layout_below="@+id/cv_spinner_customer"
+        android:layout_marginTop="@dimen/_10sdp">
+
+        <RadioButton
+            android:id="@+id/rbAll"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/All"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_8sdp"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rbDue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/Due"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_8sdp" />
+        <RadioButton
+            android:id="@+id/rbOverDue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/Overdue"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_8sdp" />
+
+    </RadioGroup>
+
+    <RelativeLayout
+        android:id="@+id/rl_outstanding_report"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_below="@+id/rgStatusFilter"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        >
+
+        <View
+            android:id="@+id/view_middle_graph_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_centerHorizontal="true" />
+
+
+        <com.github.mikephil.charting.charts.PieChart
+            android:id="@+id/pie_load_report"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_150sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_toStartOf="@id/view_middle_graph_layout" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_toEndOf="@+id/view_middle_graph_layout">
+
+            <LinearLayout
+                android:id="@+id/li_total_invoice_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/li_total_invoice_summaryy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_total_load_title_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="@string/Total_Outstanding"
+
+                        android:textColor="@color/grey_four"
+                        android:textSize="14sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <TextView
+                        android:id="@+id/tv_outstanding_total_invoice_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:textAlignment="viewStart"
+                        android:text="12/15000.00"
+                        android:textColor="@color/grey_four"
+                        android:textSize="16sp"
+                        tools:ignore="RelativeOverlap" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_outstanding_sales"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="35dp"
+                        android:layout_height="20dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/rounded_green_due"
+                        android:elevation="0dp" />
+
+                    <TextView
+                        android:id="@+id/tv_delivery_title_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Due"
+                        android:textColor="@color/grey_four"
+                        android:textSize="11sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <TextView
+                        android:id="@+id/tv_outstanding_due_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:textAlignment="viewEnd"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:text="8/500.00"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:textColor="@color/grey_four"
+                        android:textSize="14sp"
+                        tools:ignore="RelativeOverlap" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_outstanding_overdue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="35dp"
+                        android:layout_height="20dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/rounded_pink"
+                        android:elevation="0dp" />
+
+                    <TextView
+                        android:id="@+id/tv_delivery_title_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Overdue"
+                        android:textColor="@color/grey_four"
+                        android:textSize="11sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <TextView
+                        android:id="@+id/tv_outstanding_overdue_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:textAlignment="viewEnd"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:text="4/500.00"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:textColor="@color/grey_four"
+                        android:textSize="14sp"
+                        tools:ignore="RelativeOverlap" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_invoice_sales_job_home"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_below="@+id/rl_outstanding_report"
+        android:layout_marginEnd="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tv_In_Range"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Total_Outstanding"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:id="@+id/tv_In_Range_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="0"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_nodata_In_Range"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_data_available"
+            android:textAlignment="center"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/grey_four"
+            android:visibility="gone"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_below="@+id/tv_In_Range"
+            />
+
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_out_due_over"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_invoice_sales_job_home"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:orientation="vertical">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+
+
+
+
+</RelativeLayout>

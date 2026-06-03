@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_credit_invoice"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:layout_centerInParent="true">
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout5"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/rectangle_white_gradient1">
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_invoice_no_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.04"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_invoice_no_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.17"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_date_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.22"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_date_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.43"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_balamount_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.45"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_balamount_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.60"
+
+            />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_alctamount_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.87"
+
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_alctamount_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.97"
+
+            />
+        <TextView
+            android:id="@+id/tv_invoice_no_credit_invoices"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:text="@string/Inv_No."
+            android:textSize="@dimen/_8sdp"
+            android:gravity="center"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintStart_toStartOf="@+id/gl_invoice_no_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_invoice_no_end"
+            />
+        <TextView
+            android:id="@+id/tv_date_credit_invoices"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:text="@string/date_and_time"
+            android:textSize="@dimen/_8sdp"
+            android:gravity="center"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintStart_toStartOf="@+id/gl_date_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_date_end"
+            />
+        <TextView
+            android:id="@+id/tv_customer_credit_invoices"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:text="@string/customer"
+            android:textSize="@dimen/_8sdp"
+            android:gravity="center"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintStart_toStartOf="@+id/gl_balamount_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_balamount_end"
+            />
+        <TextView
+            android:id="@+id/tv_amount_credit_invoices"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:text="@string/amt"
+            android:textSize="@dimen/_8sdp"
+            android:gravity="center"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintStart_toStartOf="@+id/gl_alctamount_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_alctamount_end"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/tv_nodata_credit_invoices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_70sdp"
+        android:text="@string/no_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        android:layout_below="@+id/layout5"
+        android:gravity="center" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_items_credit_invoices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/lin_divider1"
+        android:layout_below="@+id/layout5"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:orientation="vertical"></androidx.recyclerview.widget.RecyclerView>
+    <LinearLayout
+        android:id="@+id/lin_divider1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/rl_credit"
+        >
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="@color/grey_one" />
+    </LinearLayout>
+    <RelativeLayout
+        android:id="@+id/rl_credit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white_one"
+        android:layout_alignParentBottom="true">
+
+        <TextView
+            android:id="@+id/tv_net_cash_credit_invoices"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/net_credit_invoices"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp" />
+        <TextView
+            android:id="@+id/tv_net_cash_colon_credit_invoices"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_toEndOf="@+id/tv_net_cash_credit_invoices"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text=":"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp" />
+
+        <TextView
+            android:id="@+id/tv_net_rupees_credit_invoices"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_toEndOf="@+id/tv_net_cash_colon_credit_invoices"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="0.00"
+            android:textColor="@color/grey_four"
+            android:textDirection="ltr"
+            android:textSize="@dimen/_9sdp" />
+
+        <TextView
+            android:id="@+id/tv_net_rupees_aed_credit_invoices"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginStart="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textStyle="bold"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:layout_toEndOf="@+id/tv_net_rupees_credit_invoices"
+            android:layout_marginTop="@dimen/_15sdp"/>
+
+        <Button
+            android:id="@+id/btn_next_credit_invoices"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@drawable/button_green"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="center"
+            android:padding="@dimen/_2sdp"
+            android:text="@string/next"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="normal" />
+    </RelativeLayout>
+
+</RelativeLayout>

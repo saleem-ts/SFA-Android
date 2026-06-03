@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_item_layout">
+
+    <RelativeLayout
+        android:id="@+id/rl_parent_GOD__adapter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_3sdp"
+        >
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:padding="@dimen/_2sdp">
+
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_centerVertical="true"
+                android:padding="@dimen/_2sdp">
+                <TextView
+                    android:id="@+id/tv_item_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="apple juice 500 ml"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/purple_700"
+                    android:textSize="@dimen/_9sdp"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:textStyle="bold"
+                    />
+                <TextView
+                    android:id="@+id/tv_item_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="apple juice 500 ml"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_9sdp"
+                    android:layout_below="@+id/tv_item_code"
+                    android:layout_marginStart="@dimen/_7sdp"
+                    android:layout_centerVertical="true"/>
+            </RelativeLayout>
+            <TextView
+                android:id="@+id/tv_invNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+                android:text="apple juice 500 ml"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:textColor="@color/grey_two"
+                android:textSize="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_15sdp"
+
+                />
+
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@+id/rl_parent_GOD__adapter"
+        android:background="@color/light_grey">
+
+    </View>
+
+
+
+</RelativeLayout>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    >
+    <RelativeLayout
+        android:id="@+id/rl_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        >
+        <ImageView
+            android:id="@+id/tvrecentImage"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/recentinventory"
+            />
+        <TextView
+            android:id="@+id/tvRecentTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_toEndOf="@+id/tvrecentImage"
+            android:text="@string/recent_activity"
+            android:textSize="@dimen/_12sdp"
+            android:textColor="#434343"
+            android:fontFamily="@font/inter_bold"
+            android:layout_marginBottom="12dp"/>
+        <TextView
+            android:id="@+id/tv_nodata"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableTop="@drawable/nodata"
+            android:text="@string/no_data_available"
+            android:layout_below="@+id/tvrecentImage"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginBottom="@dimen/_50sdp"
+            android:textAlignment="center"
+            android:visibility="gone"
+            android:textSize="@dimen/_15sdp"
+            android:gravity="center" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_header"
+        >
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecentActivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:background="@drawable/inventory_recent_activity_background"
+            />
+    </RelativeLayout>
+
+</LinearLayout>

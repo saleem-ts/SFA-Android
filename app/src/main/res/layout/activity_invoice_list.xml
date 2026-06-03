@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_invoice_list"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    >
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+
+
+    <LinearLayout
+        android:id="@+id/li_filter1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginBottom="@dimen/_10sdp">
+
+        <ImageView
+            android:id="@+id/iv_sales_checked_invoice_list"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/checked"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/tv_sales_invoice_list"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_50sdp"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/sales" />
+
+        <ImageView
+            android:id="@+id/iv_gd_return_checked_invoice_list"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_gravity="center"
+            android:scaleType="fitXY"
+            android:src="@drawable/checked" />
+        <TextView
+            android:id="@+id/tv_good_return_invoice_list"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_50sdp"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/good_return" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/li_filter2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/li_filter1"
+        android:layout_marginBottom="@dimen/_10sdp">
+
+        <ImageView
+            android:id="@+id/iv_bd_return_checked_invoice_list"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center"
+            android:src="@drawable/checked"
+            tools:ignore="ContentDescription"
+            android:layout_marginStart="@dimen/_10sdp"
+            />
+
+        <TextView
+            android:id="@+id/tv_bd_return_invoice_list"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_50sdp"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/bad_return" />
+
+        <ImageView
+            android:id="@+id/iv_foc_checked_invoice_list"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_gravity="center"
+            android:scaleType="fitXY"
+            android:src="@drawable/checked" />
+        <TextView
+            android:id="@+id/tv_foc_invoice_list"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_50sdp"
+            android:text="@string/FOC" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_nodata_invoice_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:text="@string/no_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        android:layout_below="@+id/li_filter2"
+        android:gravity="center" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_invoice_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/li_filter2"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:orientation="vertical">
+    </androidx.recyclerview.widget.RecyclerView>
+</RelativeLayout>

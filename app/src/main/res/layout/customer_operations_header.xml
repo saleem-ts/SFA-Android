@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.AppBarLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp"
+    android:background="@drawable/rectangle_white_gradient"
+    android:id="@+id/c_profile_bar"
+    >
+
+    <RelativeLayout
+        android:id="@+id/rl_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        >
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/next"
+            android:layout_marginStart="24dp"
+            android:layout_centerVertical="true"
+            tools:ignore="ContentDescription"
+            android:layout_marginLeft="24dp" />
+        <TextView
+            android:id="@+id/tv_activity_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:hint="Customer Profile"
+            android:textSize="@dimen/_12sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textStyle="bold"
+            android:textColor="@color/grey_four"
+            android:layout_toEndOf="@+id/iv_back"
+            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_toRightOf="@+id/iv_back"
+            android:layout_marginLeft="@dimen/_14sdp" />
+        <ImageView
+            android:id="@+id/iv_menu"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:src="@drawable/menu"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:scaleType="centerInside"
+            tools:ignore="ContentDescription"
+            android:visibility="invisible"
+            />
+
+    </RelativeLayout>
+</com.google.android.material.appbar.AppBarLayout>

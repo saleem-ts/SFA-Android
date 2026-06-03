@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/abl_customer_selection"
+        android:layout_above="@+id/ll_confirm__details"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <RelativeLayout
+        android:id="@+id/ll_heading"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_35sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:padding="12dp"
+        android:background="@drawable/bg_coupon_cardhead"
+        android:gravity="center_vertical">
+
+        <!-- Left Image -->
+        <ImageView
+            android:id="@+id/img_icon"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:src="@drawable/couponinhandnew"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:scaleType="centerInside"/>
+
+        <!-- Title Text -->
+        <TextView
+            android:id="@+id/tv_booklets_in_Hand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="20"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/black"
+            android:layout_marginEnd="5dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            />
+
+        <!-- Created Date Text -->
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/img_icon"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:text="@string/CouponBookletsInHand"
+            android:textColor="#434343"
+            android:textSize="@dimen/_9sdp"
+            android:fontFamily="@font/inter_medium"
+            android:maxLines="1"
+            android:layout_marginBottom="@dimen/_3sdp"/>
+
+
+    </RelativeLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_below="@id/ll_heading"
+        android:id="@+id/cv_search"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_39sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardElevation="0dp"
+        app:cardCornerRadius="5dp"
+        >
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/tab_spinner_filtering"
+
+            >
+
+            <ImageView
+                android:id="@+id/iv_search_good_stock_fragment"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:src="@drawable/search_new"
+
+                tools:ignore="ContentDescription" />
+
+            <EditText
+                android:id="@+id/et_search_coupon_return"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentBottom="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_toStartOf="@+id/rl_clear"
+                android:layout_toEndOf="@+id/iv_search_good_stock_fragment"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:hint="@string/Search_here"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_6sdp"
+                android:textSize="@dimen/_10sdp"
+                android:textAlignment="viewStart"
+                />
+            <RelativeLayout
+                android:id="@+id/rl_clear"
+                android:layout_width="@dimen/_13sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:layout_centerVertical="true"
+                android:visibility="gone"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_clear_good_stock_fragment"
+                    android:layout_width="@dimen/_13sdp"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_centerVertical="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/clearsearch"
+                    tools:ignore="ContentDescription" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <TextView
+        android:id="@+id/tv_nodata_coupon_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_70sdp"
+        android:text="@string/no_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        android:layout_below="@+id/cv_search"
+        android:gravity="center" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_below="@+id/cv_search"
+        android:id="@+id/rv_items"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_above="@+id/footerLayout1"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginEnd="@dimen/_7sdp">
+
+    </androidx.recyclerview.widget.RecyclerView>
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <include
+        android:id="@+id/footerLayout1"
+        layout="@layout/serialetailheaderlayout_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/ll_confirm__details"
+        />
+    <LinearLayout
+        android:id="@+id/ll_confirm__details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingEnd="@dimen/_3sdp"
+        android:paddingStart="@dimen/_3sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:paddingTop="@dimen/_10sdp"
+
+        android:visibility="visible"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
+        >
+
+
+        <!-- Done Button -->
+        <Button
+            android:id="@+id/btn_proceed_coupon_return"
+            android:layout_width="@dimen/_130sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:background="@drawable/bg_button_blue"
+            android:stateListAnimator="@null"
+            android:text="@string/confirm"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+
+
+
+            />
+    </LinearLayout>
+
+</RelativeLayout>
+

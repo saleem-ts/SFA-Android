@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <include
+        android:id="@+id/abl_title"
+        layout="@layout/container_app_bar_layout_new"
+        />
+
+    <!-- Customer Info layout without CardView -->
+    <RelativeLayout
+        android:id="@+id/rl_customer_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:padding="@dimen/_5sdp">
+
+        <!-- Customer Details Area -->
+        <LinearLayout
+            android:id="@+id/ll_customer_titles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@id/iv_customer_menu"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:orientation="vertical">
+
+            <!-- Customer Code -->
+            <TextView
+                android:id="@+id/tv_customer_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A029004"
+                android:textColor="@color/blue1"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/inter_medium" />
+
+            <!-- Customer Name -->
+            <TextView
+                android:id="@+id/tv_customer_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Customer Name"
+                android:textColor="@color/black_one"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/inter_medium" />
+        </LinearLayout>
+
+        <!-- Download Invoice / Menu Icon -->
+        <ImageView
+            android:id="@+id/iv_customer_menu"
+            android:layout_width="@dimen/_22sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:scaleType="centerInside"
+            android:src="@drawable/more"
+            android:background="@drawable/bg_ar_collection_outline"
+            />
+
+        <!-- Download Button Area (Inline underneath) -->
+        <LinearLayout
+            android:id="@+id/ll_download_outstanding"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ll_customer_titles"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            android:background="?android:attr/selectableItemBackground">
+
+            <ImageView
+                android:id="@+id/iv_download_icon"
+                android:layout_width="@dimen/_35sdp"
+                android:layout_height="@dimen/_35sdp"
+                android:padding="@dimen/_8sdp"
+                android:background="@drawable/bg_outstanding_pink"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_download_latest" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:text="@string/download_latest_outstanding"
+                android:textAlignment="center"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Add New Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:background="@drawable/bg_add_new_outer"
+        android:padding="5dp">
+
+        <LinearLayout
+            android:id="@+id/ll_add_new"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_90sdp"
+            android:background="@drawable/background_dashed_border_teal"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <FrameLayout
+                android:layout_width="@dimen/_35sdp"
+                android:layout_height="@dimen/_35sdp"
+                android:background="@drawable/circle_teal">
+                
+                <ImageView
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:src="@drawable/ic_plus_white_vector"
+                    android:layout_gravity="center"
+                    />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:text="@string/Add_New"
+                android:textColor="@color/green_11"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/inter_semibold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/Tap_to_create_new_AR_transaction"
+                android:textColor="@color/grey_new"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/interregular" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_add_ar_collection_home"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        />
+
+    <!-- Hidden bottom views from previous implementations -->
+    <RelativeLayout
+        android:id="@+id/rl_add_ar_collection_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/tv_add_new_order_request_home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/tv_ar_collection_count_ar_collection_home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/tv_collected_total_ar_collection_home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </RelativeLayout>
+</LinearLayout>

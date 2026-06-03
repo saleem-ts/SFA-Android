@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_ar_Collection_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+
+    <LinearLayout
+        android:id="@+id/ll_summary_cards"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:weightSum="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_weight="0.4"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/bg_total_invoice_card">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_invoice"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_11sdp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+
+            <TextView
+                android:id="@+id/tv_total_invoices_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_weight="0.4"
+            android:layout_marginHorizontal="@dimen/_5sdp"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/bg_overdue_card">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Overdue"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_11sdp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+
+            <TextView
+                android:id="@+id/tv_total_overdue_count_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.2"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:id="@+id/ll_view_pdf">
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pdf_icon_rounded"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_6sdp"
+                android:layout_marginTop="@dimen/_2sdp">
+
+                <ImageView
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_17sdp"
+                    android:src="@drawable/ic_pdf_new_icon" />
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/View_as_PDF"
+                android:textSize="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:textColor="@color/grey_four"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_items_ar_collection_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/rl_ar"
+        android:layout_below="@+id/ll_summary_cards"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_10sdp"
+        android:orientation="vertical" />
+        
+    <RelativeLayout
+        android:id="@+id/rl_ar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ar_top_rounded_white"
+        android:elevation="20dp"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:paddingTop="@dimen/_20sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:layout_alignParentBottom="true">
+        
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp">
+                    <TextView android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Total_No_of_invoices"
+                        android:textColor="@color/grey_three" android:textSize="@dimen/_9sdp" android:layout_alignParentStart="true"/>
+                    <TextView android:id="@+id/tv_outstanding_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/black" android:textSize="@dimen/_9sdp" android:textStyle="bold" android:layout_alignParentEnd="true"/>
+                </RelativeLayout>
+                
+                <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#E0E0E0" android:layout_marginBottom="@dimen/_10sdp" />
+                
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp">
+                    <TextView android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Total_Outstanding"
+                        android:textColor="@color/grey_three" android:textSize="@dimen/_9sdp" android:layout_alignParentStart="true"/>
+                    <TextView android:id="@+id/tv_outstanding_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/black" android:textSize="@dimen/_9sdp" android:layout_alignParentEnd="true"/>
+                </RelativeLayout>
+                
+                <View android:layout_width="match_parent" android:layout_height="0.5dp" android:background="#E0E0E0" android:layout_marginBottom="@dimen/_10sdp" />
+                
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp">
+                    <TextView android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Initial_allocated_amount"
+                        android:textColor="@color/grey_three" android:textSize="@dimen/_9sdp" android:layout_alignParentStart="true"/>
+                    <TextView android:id="@+id/tv_initial_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/black" android:textSize="@dimen/_9sdp" android:layout_alignParentEnd="true"/>
+                </RelativeLayout>
+
+        </LinearLayout>
+        
+    </RelativeLayout>
+</RelativeLayout>

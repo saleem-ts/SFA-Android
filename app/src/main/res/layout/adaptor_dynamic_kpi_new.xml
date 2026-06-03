@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:id="@+id/cvParent"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_centerVertical="true"
+        android:background="@drawable/kpi_boarders_bg"
+        android:padding="@dimen/_10sdp">
+
+        <RelativeLayout
+            android:layout_width="364dp"
+            android:layout_height="32dp"
+
+            >
+
+            <RelativeLayout
+                android:id="@+id/rl_card"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:background="@drawable/action_history_background">
+
+                <ImageView
+                    android:id="@+id/iv_card_1"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/actionhistory" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/tv_card_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:layout_toEndOf="@id/rl_card"
+                android:ellipsize="none"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:maxLines="2"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/action_history"
+                android:textAlignment="viewStart"
+                android:textColor="#1E2939"
+                android:textSize="@dimen/_9sdp"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

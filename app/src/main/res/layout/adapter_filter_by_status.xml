@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rel_filter_by_status"
+    >
+
+    <ImageView
+        android:id="@+id/iv_checkbox_filter_by_status"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
+        android:src="@drawable/selected"
+        android:padding="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitXY"/>
+
+    <TextView
+        android:id="@+id/tv_item_name_filter_by_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:textSize="@dimen/_8sdp"
+        android:text="jabdasdjba"
+        android:layout_toEndOf="@+id/iv_checkbox_filter_by_status"
+        android:layout_marginStart="@dimen/_5sdp"/>
+
+
+
+
+</RelativeLayout>

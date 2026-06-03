@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.AppBarLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp"
+    android:background="@color/white"
+    android:elevation="0dp"
+    android:stateListAnimator="@null"
+
+
+    >
+
+    <RelativeLayout
+        android:id="@+id/rl_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        >
+          <RelativeLayout
+            android:id="@+id/rl_back"
+            android:layout_width="@dimen/_45sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_centerVertical="true"
+            >
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/next"
+            android:layout_marginStart="24dp"
+            android:layout_centerVertical="true"
+            android:rotationY="@integer/mirror_flip"
+            tools:ignore="ContentDescription"
+            />
+          </RelativeLayout>
+        <TextView
+            android:id="@+id/tv_activity_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:hint="@string/activity_title"
+            android:textSize="@dimen/_12sdp"
+            android:fontFamily="@font/poppins_medium"
+            android:textStyle="bold"
+            android:textColor="@color/grey_four"
+            android:layout_toEndOf="@+id/rl_back"
+
+             />
+        <ImageView
+            android:id="@+id/iv_barcode_img"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:scaleType="fitXY"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/rl_menu"
+            android:layout_marginEnd="20dp"
+            android:visibility="invisible"
+            android:src="@drawable/barcode" />
+        <RelativeLayout
+            android:id="@+id/rl_menu"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/iv_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="20dp"
+            android:src="@drawable/options" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+</com.google.android.material.appbar.AppBarLayout>

@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" >
+    <item android:id="@+id/requests"
+        android:title="@string/Closed_Customer_Request" />
+
+</menu>

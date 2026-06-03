@@ -1,0 +1,110 @@
+package com.product.sfa.inventory.inventoryreconfirmation.serial;
+
+import android.content.Context;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.product.sfa.R;
+import com.product.sfa.customer.customeroperation.salesjob.newsalesjob.salesinvoice.salesbatch.serialListener;
+import com.product.sfa.inventory.inventoryreconfirmation.batch.InvReconfirmBatchTableAdapter;
+import com.product.sfa.inventory.inventoryreconfirmation.batch.InvReconfirmTempBatchTableAdapter;
+import com.product.sfa.inventory.loadin.batch.BatchArrayList;
+import com.product.sfa.utils.sqlite.adapter.TempSerialAdjustTableAdapter;
+
+import java.util.ArrayList;
+
+
+public class InvReconfirmationSerialAdapter extends RecyclerView.Adapter<InvReconfirmationSerialAdapter.ViewHolderCustomer>{
+
+
+    private Context cContext;
+    private ArrayList<BatchArrayList> batch_list;
+    serialListener seriallistner;
+    String ItemID;
+
+    public InvReconfirmationSerialAdapter(Context cContext, ArrayList<BatchArrayList> batch_list,String ItemID){
+        this.cContext=cContext;
+        this.batch_list=batch_list;
+        this.ItemID = ItemID;
+        this.seriallistner = (serialListener) cContext;
+    }
+    @Override
+    public InvReconfirmationSerialAdapter.ViewHolderCustomer onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view;
+        view = LayoutInflater.from(parent.getContext()).inflate(R.layout.adapter_serial_batch, parent, false);
+        return new InvReconfirmationSerialAdapter.ViewHolderCustomer(view);
+    }
+
+    @Override
+    public void onBindViewHolder(InvReconfirmationSerialAdapter.ViewHolderCustomer holder, int position) {
+        try {
+            final BatchArrayList model = batch_list.get(position);
+            holder.tvBatchCode.setText(model.getBatchNumber());
+            if (model.getIsChecked().equals("Y")) {
+                holder.ivChecked.setImageDrawable(cContext.getResources().getDrawable(R.drawable.checked));
+            } else {
+                holder.ivChecked.setImageDrawable(cContext.getResources().getDrawable(R.drawable.unchecked));
+            }
+            holder.rl_parent.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Log.d("InvReconfSerialAdapter", "Checkbox clicked at position: " + position);
+                    if (model.getIsChecked().equals("N")) {
+                        model.setIsChecked("Y");
+                        holder.ivChecked.setImageDrawable(cContext.getResources().getDrawable(R.drawable.checked));
+                        batch_list.get(position).setPhy_stk("1");
+                        upDatePhyStock(ItemID, batch_list.get(position).getBatchNumber(), batch_list.get(position).getIsChecked(), batch_list.get(position).getPhy_stk(), model.getIsChecked());
+                        seriallistner.SelectionChanged(position, 1);
+                    } else {
+                        model.setIsChecked("N");
+                        holder.ivChecked.setImageDrawable(cContext.getResources().getDrawable(R.drawable.unchecked));
+                        batch_list.get(position).setPhy_stk("0");
+                        upDatePhyStock(ItemID, batch_list.get(position).getBatchNumber(), batch_list.get(position).getIsChecked(), batch_list.get(position).getPhy_stk(), model.getIsChecked());
+                        seriallistner.SelectionChanged(position, -1);
+                    }
+                    notifyItemChanged(position);
+                }
+            });
+        }catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return batch_list.size();
+    }
+
+    public class ViewHolderCustomer extends RecyclerView.ViewHolder {
+
+        RelativeLayout rl_parent;
+        TextView tvBatchCode;
+        ImageView ivChecked;
+
+        public ViewHolderCustomer(View itemView) {
+            super(itemView);
+            rl_parent= itemView.findViewById(R.id.rl_parent);
+            tvBatchCode = itemView.findViewById(R.id.tv_batch_code_load_in_batch);
+            ivChecked = itemView.findViewById(R.id.iv_checked_loadin_batch);
+        }
+    }
+    public void updateList(ArrayList<BatchArrayList> list) {
+        batch_list = list;
+        notifyDataSetChanged();
+    }
+    public void upDatePhyStock(String ItemID,String BatchNo,String Checked,String PhyStk,String isChecked){
+//        InvReconfirmBatchTableAdapter.update_checked_qty(ItemID,BatchNo, Checked,PhyStk);
+//        InvReconfirmTempBatchTableAdapter.update_checked_qty(ItemID,BatchNo, Checked,PhyStk);
+        TempSerialAdjustTableAdapter.insertAllBatchDataInvReconfirm(ItemID,BatchNo,PhyStk,"S",isChecked);
+        TempSerialAdjustTableAdapter.insertAllBatchDataInvReconfirm(ItemID,BatchNo,PhyStk,"S",isChecked);
+
+    }
+}

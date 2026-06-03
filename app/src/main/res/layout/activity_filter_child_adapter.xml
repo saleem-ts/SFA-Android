@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_32sdp"
+    tools:context=".customer.customeroperations.collection.collectiondetail.FilterChildAdapter">
+    <CheckBox
+        android:id="@+id/cb_category_filter_child_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scaleX="0.80"
+        android:scaleY="0.80"
+        android:layout_marginLeft="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_15sdp"/>
+    <TextView
+        android:id="@+id/tv_category_filter_child_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ready to eat"
+        android:layout_toRightOf="@+id/cb_category_filter_child_adapter"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginLeft="20dp"
+        android:textSize="@dimen/_10sdp"/>
+</RelativeLayout>

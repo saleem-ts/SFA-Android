@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:id="@+id/rl_first_half"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_10sdp"
+        android:background="@drawable/bg_card_border">
+
+        <TextView
+            android:id="@+id/tv_last_visit_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Last_Visit"
+            android:textColor="#828282"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_medium" />
+
+        <TextView
+            android:id="@+id/tv_last_visit_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#000000"
+            android:textSize="@dimen/_12sdp"
+            android:fontFamily="@font/inter_bold"
+            android:layout_below="@id/tv_last_visit_label"
+            android:layout_marginTop="4dp" />
+
+        <RelativeLayout
+            android:id="@+id/rl_navigate"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_navigate_button"
+            android:padding="8dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="5dp">
+
+            <ImageView
+                android:id="@+id/iv_navigate_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="6dp"
+                android:src="@drawable/navigation" />
+
+            <TextView
+                android:id="@+id/tv_navigate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/iv_navigate_icon"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:text="@string/Navigate"
+                android:textSize="14sp"
+                android:textColor="#4A4A4A"
+                android:fontFamily="@font/inter_medium" />
+
+        </RelativeLayout>
+
+        <!-- SALES VALUE -->
+        <TextView
+            android:id="@+id/tv_sales_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#828282"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/inter_medium"
+            android:layout_below="@id/tv_last_visit_date"
+            android:layout_marginTop="6dp" />
+<!--        android:text="Sales value: 1,450 AED â€¢ 42 lines"-->
+
+        <View
+            android:id="@+id/view_divider_start_visit"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#D0D5DD"
+            android:layout_below="@id/tv_sales_value"
+            android:layout_marginTop="10dp" />
+
+        <RelativeLayout
+            android:id="@+id/rl_start_visit"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@id/view_divider_start_visit"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:padding="10dp"
+            android:background="@drawable/button_blue_proceed"
+            android:gravity="center">
+
+
+            <TextView
+                android:id="@+id/tv_start_visit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Start_Visit"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/inter_bold" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/rl_End_visit"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_below="@id/view_divider_start_visit"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:padding="10dp"
+            android:background="@drawable/button_customer_end_proceed"
+            android:layout_alignParentEnd="true"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tv_End_visit"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/End_Visit"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/inter_bold" />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/rl_start_Text"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_below="@id/view_divider_start_visit"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+
+
+            <TextView
+                android:id="@+id/tv_start_Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Start Visit"
+                android:textColor="#0084CE"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+        <TextView
+
+            android:layout_below="@id/tv_start_Text"
+            android:id="@+id/tv_start_Text_Timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Start Visit"
+                android:textColor="#0084CE"
+            android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

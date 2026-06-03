@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background -->
+    <solid android:color="#DFEFFF" />
+
+    <!-- Dotted / dashed border -->
+    <stroke
+        android:width="1px"
+        android:color="#ABC7E2"
+         />
+
+    <!-- Pill shape -->
+    <corners android:radius="50dp" />
+
+</shape>

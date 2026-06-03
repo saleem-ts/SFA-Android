@@ -1,0 +1,244 @@
+package com.product.sfa.lmd.customer.customeroperation.delivery.promotion.promotiondetails.assignmentgroup;
+
+
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.balsikandar.crashreporter.CrashReporter;
+import com.balsikandar.crashreporter.utils.CrashUtil;
+import com.product.sfa.KPIs.RequiresApi;
+import com.product.sfa.R;
+import com.product.sfa.lmd.customer.customeroperation.delivery.promotion.promotiondetails.qualificationgroup.QualificationGroupDataModel;
+import com.product.sfa.startdayenddayprocess.StartEndDayProcessSharedPref;
+import com.product.sfa.utils.DismissKeyboard;
+import com.product.sfa.utils.customalertdialog.CustomAlertDialog;
+import com.product.sfa.utils.multilanguage.AppCompact;
+import com.product.sfa.utils.multilanguage.LanguageManager;
+import com.product.sfa.utils.sqlite.adapter.master.PromoAssignmentTableAdapter;
+import com.product.sfa.utils.sqlite.model.PromoAssignmentDataModel;
+import com.product.sfa.utils.sqlite.model.PromoQualificationDataModel;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import java.util.ArrayList;
+
+public class AssignmentGroupActivity extends AppCompact implements CustomAlertDialog.OnAlertButtonClickListeners{
+
+    private ArrayList<QualificationGroupDataModel> itemList = new ArrayList<>();
+    private RecyclerView rvQualificationGroup;
+    private ArrayList<PromoAssignmentDataModel> PromoAssignList = new ArrayList<>();
+    TextView tvGroupID,tvGroupDesc;
+    String AssignID;
+    ImageView ivBack;
+    RelativeLayout rlTitle,rlBack;
+    TextView tvActivityTitle,tvNoData;
+    View albView;
+    private AssignmentGroupAdapter assignmentGroupAdapter;
+    LanguageManager languageManager;
+
+    String[] prdCode = {"ITCBJ3453","ITCBJ3643","ITCBJ4247","ITCBJ7674","ITCBJ9271"};
+    String[] prdBrand = {"Woodpecker","Woodpecker","Woodpecker","Woodpecker","Woodpecker"};
+    String[] prdDescription = {"Licensed Soft Ball","Handcrafted Wooden Computer","Awesome Rubber Pants","Ergonomic Plastic Bacon","Sleek Plastic Fish"};
+    String[] prdCategory = {"Furniture","Furniture","Furniture","Furniture","Furniture"};
+    String[] prdSubCategory = {"Chair","Chair","Chair","Chair","Chair"};
+
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        PromoAssignmentTableAdapter.init(this);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_qualification_group);
+        try {
+            getIntentValues();
+            cast();
+            initValuesToViews();
+            initCustomerRecyclerView();
+            getCustomerData();
+            listener();
+            if (StartEndDayProcessSharedPref.getCrashReport().equals("Y")) {
+                CrashReporter.initialize(this, CrashUtil.getDefaultPath());
+            }
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+
+    }
+    private void getIntentValues() {
+        if (getIntent().hasExtra("AssignID")) {
+            AssignID = getIntent().getStringExtra("AssignID");
+
+        } else {
+            throw new RuntimeException(getResources().getString(R.string.No_customerID_has_been_send_via_intent));
+        }
+
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        AssignID = savedInstanceState.getString("AssignID");
+
+
+
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("AssignID", AssignID);
+
+
+    }
+
+    @Override
+    public void onBackPressed() {
+        finish();
+    }
+
+    private void getCustomerData() {
+        try {
+            tvGroupID.setText(PromoAssignmentTableAdapter.getNumber(AssignID).toString());
+            PromoAssignmentTableAdapter.getDesc(AssignID);
+            if (languageManager.getLang().equals("en")) {
+                tvGroupDesc.setText(PromoAssignmentTableAdapter.getDesc(AssignID).toString());
+            } else {
+                tvGroupDesc.setText(PromoAssignmentTableAdapter.getDescArabic(AssignID).toString());
+            }
+            PromoAssignList.clear();
+            PromoAssignList.addAll(PromoAssignmentTableAdapter.GetAllAssignmentItem(AssignID));
+            ArrayList<PromoQualificationDataModel> PromoQualArray = new ArrayList<>();
+            for (int l = 0; l < PromoAssignList.size(); l++) {
+                QualificationGroupDataModel model = new QualificationGroupDataModel();
+                model.setPrdCode(PromoAssignList.get(l).getPrd_code());
+                model.setPrdBrand(PromoAssignList.get(l).getBrand());
+                model.setPrdDescription(PromoAssignList.get(l).getItemname());
+                model.setPrdCategory(PromoAssignList.get(l).getCategory());
+                model.setPrdSubCategory(PromoAssignList.get(l).getSubcategory());
+                model.setPrdBrandArabic(PromoAssignList.get(l).getBrandNameArabic());
+                model.setPrdDescriptionArabic(PromoAssignList.get(l).getItemNameArabic());
+                model.setPrdCategoryArabic(PromoAssignList.get(l).getCategoryNameArabic());
+                model.setPrdSubCategoryArabic(PromoAssignList.get(l).getSubcategoryNameArabic());
+                itemList.add(model);
+
+            }
+            assignmentGroupAdapter.notifyDataSetChanged();
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+
+    private void cast() {
+        try {
+            albView = findViewById(R.id.abl_title);
+            ivBack = albView.findViewById(R.id.iv_back);
+            rlBack = albView.findViewById(R.id.rl_back);
+            tvActivityTitle = albView.findViewById(R.id.tv_activity_title);
+            tvNoData = findViewById(R.id.tv_nodata_qualification_group);
+            rlTitle = albView.findViewById(R.id.rl_title);
+            tvGroupDesc = findViewById(R.id.tv_prm_description_qualification_group);
+            tvGroupID = findViewById(R.id.tv_prm_id_qualification_group);
+            new DismissKeyboard(this, findViewById(R.id.rl_qualification_group));
+            languageManager = new LanguageManager(this);
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+    private void initValuesToViews() {
+
+        tvActivityTitle.setText(getResources().getString(R.string.Assignment_Group));
+
+    }
+
+    private void initCustomerRecyclerView() {
+        try {
+            rvQualificationGroup = findViewById(R.id.rv_qualification_group);
+            setCustomerLayoutManager();
+            assignmentGroupAdapter = new AssignmentGroupAdapter(this, itemList);
+            rvQualificationGroup.setAdapter(assignmentGroupAdapter);
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+
+    private void setCustomerLayoutManager() {
+        rvQualificationGroup.setLayoutManager(
+                new LinearLayoutManager(
+                        this,
+                        LinearLayoutManager.VERTICAL,
+                        false
+                )
+        );
+    }
+
+    private void clearData() {
+        tvGroupID.setText("");
+        tvGroupDesc.setText("");
+        itemList.clear();
+        assignmentGroupAdapter.notifyDataSetChanged();
+    }
+    private void showAlertDialog(String title, String description, String postiveBtn, String negtiveBtn, String tag, Object supplementaryValues) {
+        new CustomAlertDialog.Builder()
+                .with(this)
+                .setTitle(title)
+                .setDescription(description)
+                .setPositiveButtonText(postiveBtn)
+                .setNegativeButtonText(negtiveBtn)
+                .setSupplementValues(supplementaryValues)
+                .setTag(tag)
+                .setListener(this)
+                .isCancelable(true)
+                .show();
+    }
+
+    private void listener() {
+        try {
+
+            rlBack.setOnClickListener(view -> {
+                finish();
+            });
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+
+    @Override
+    public void onAlertPositiveButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+
+    @Override
+    public void onAlertNegativeButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+}

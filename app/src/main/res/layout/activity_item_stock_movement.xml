@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/const_picking_start_activity_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    >
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Load In -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvLoadInTitle"
+                    android:text="@string/load_in"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_alignParentTop="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvLoadInValue"
+                    android:text="125,000.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#49AE3E"
+                    android:layout_below="@id/tvLoadInTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+            <!-- Van to Van Transfer In -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvVanToVanTitle"
+                    android:text="@string/vantovan_trnsferIn"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvVanToVanTransInValue"
+                    android:text="10,000.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#49AE3E"
+                    android:layout_below="@id/tvVanToVanTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Inv Recon - Excess -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvInvReconExcessTitle"
+                    android:text="@string/Inv_excess"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvInvReconExcessValue"
+                    android:text="135,000.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#49AE3E"
+                    android:layout_below="@id/tvInvReconExcessTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+            <!-- Good Return -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvGoodReturnTitle"
+                    android:text="@string/good_return"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvGoodReturnValue"
+                    android:text="500.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#49AE3E"
+                    android:layout_below="@id/tvGoodReturnTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <!-- You can continue same pattern for remaining rows -->
+
+        <!-- Row 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!--Van to Van Transfer out -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvVantovantransferout"
+                    android:text="@string/vantovan_transferout"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvVantovantransferoutValue"
+                    android:text="135,000.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#D34747"
+                    android:layout_below="@id/tvVantovantransferout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+            <!-- Load Transfer Offload -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvLoadtransferTitle"
+                    android:text="@string/loadtransfer_offload"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvLoadtransferValue"
+                    android:text="500.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#D34747"
+                    android:layout_below="@id/tvLoadtransferTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <!-- Row 4 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Inv Recon - Shortage -->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvInvReconShortageTitle"
+                    android:text="@string/Inv_Reconfirm_excess"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvInvReconShortageValue"
+                    android:text="135,000.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#D34747"
+                    android:layout_below="@id/tvInvReconShortageTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+            <!-- Sales-->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_dashboard_item"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvSalesTitle"
+                    android:text="@string/Sales"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#434343"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvSalesValue"
+                    android:text="500.00"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="#D34747"
+                    android:layout_below="@id/tvSalesTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
+
+</RelativeLayout>

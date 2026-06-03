@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+
+    >
+
+    <include
+        android:id="@+id/abl_title_layout"
+        layout="@layout/container_app_bar_layout" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_below="@+id/abl_title_layout" >
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+        <RelativeLayout
+            android:id="@+id/rl_action_history_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp">
+
+            <include
+                android:id="@+id/first_row_card_layout"
+                layout="@layout/layout_kpi_buttons" />
+            first_row_card_layout
+        </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_below="@+id/rl_action_history_layout">
+            <RelativeLayout
+            android:id="@+id/rl_load_in_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_below="@+id/rl_visit_parent">
+
+            <include
+                android:id="@+id/dispatch_report_layout"
+                layout="@layout/load_in_layout" />
+        </RelativeLayout>
+            <RelativeLayout
+                android:id="@+id/rl_delivery_report_parent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:layout_below="@+id/rl_load_in_parent">
+
+                <include
+                    android:id="@+id/delivery_report_layout"
+                    layout="@layout/delivery_report_layout" />
+            </RelativeLayout>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/total_invoice_report_layout"
+                        layout="@layout/total_amount_layout" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_load_out_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/load_out_layout"
+                        layout="@layout/lmd_load_out_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_return_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/return_report_layout"
+                        layout="@layout/return_report_layout" />
+                </RelativeLayout>
+<!--                <RelativeLayout-->
+<!--                    android:id="@+id/rl_order_report_parent"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="@dimen/_22sdp"-->
+<!--                    android:layout_marginStart="@dimen/_8sdp"-->
+<!--                    android:layout_marginEnd="@dimen/_8sdp">-->
+
+<!--                    <include-->
+<!--                        android:id="@+id/order_report_layout"-->
+<!--                        layout="@layout/order_report_layout" />-->
+<!--                </RelativeLayout>-->
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_ar_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/ar_report_layout"
+                        layout="@layout/ar_report_layout_new" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:visibility="gone">
+
+                    <include
+                        android:id="@+id/adv_payment_layout"
+                        layout="@layout/ar_report_layout_new" />
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_time_duration_report_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/time_duration_layout"
+                        layout="@layout/time_duration_report_layout" />
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:visibility="gone"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/collection_report_layout"
+                        layout="@layout/collection_details_report_layout" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp">
+
+                    <include
+                        android:id="@+id/settlement_report_layout"
+                        layout="@layout/settlement_report_layout" />
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

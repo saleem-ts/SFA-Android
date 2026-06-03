@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rl_Parent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_5sdp"
+    android:background="@drawable/bg_card_border"
+    android:clickable="true"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/_5sdp"
+            android:layout_margin="@dimen/_5sdp"
+            >
+
+            <TextView
+                android:id="@+id/tv_plg_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="M1261745"
+                android:textColor="@color/grey_four"
+                android:layout_marginBottom="@dimen/_3sdp"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_9sdp"/>
+
+
+            <TextView
+                android:id="@+id/tv_plg_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_plg_code"
+                android:paddingEnd="@dimen/_5sdp"
+                android:text="Cookies and Bakery Shelf 1 -Planogram"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp" />
+
+
+        </RelativeLayout>
+    <ImageView
+        android:id="@+id/iv_sh_tick"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_centerVertical="true"
+        android:src="@drawable/done"
+        android:scaleType="centerInside"
+        android:visibility="invisible"/>
+
+
+
+</RelativeLayout>

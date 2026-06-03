@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white">
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+    <RelativeLayout
+        android:id="@+id/rl_invoice_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_20sdp"
+        android:paddingEnd="@dimen/_20sdp"
+        >
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_with_invoice"
+            android:layout_width="@dimen/_125sdp"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#BE8C5B"
+            app:cardCornerRadius="@dimen/_5sdp"
+            android:layout_alignParentStart="true"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_add_complaint"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:padding="@dimen/_2sdp"
+                    android:layout_marginStart="@dimen/_9sdp"
+                    android:src="@drawable/add"
+                    android:scaleType="fitCenter"
+                    android:layout_centerVertical="true"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/With_invoice"
+                    android:textColor="@color/white"
+                    android:layout_toEndOf="@+id/iv_add_complaint"
+                    android:layout_marginStart="@dimen/_10sdp" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_multiple_invoice"
+            android:layout_width="@dimen/_125sdp"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#5390A7"
+            app:cardCornerRadius="@dimen/_5sdp"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_alignParentStart="true"
+            android:visibility="gone"
+            android:layout_below="@+id/cv_with_invoice"
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/iv_multi_complaint"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:padding="@dimen/_2sdp"
+                    android:src="@drawable/add"
+                    android:scaleType="fitCenter"
+                    android:layout_centerVertical="true" />
+
+                <TextView
+                    android:id="@+id/tv_multi_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_toEndOf="@+id/iv_multi_complaint"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_vertical"
+                    android:text="@string/multiple_invoice"
+                    android:textColor="@color/white" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_without_invoice"
+            android:layout_width="@dimen/_125sdp"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#88AF7B"
+            app:cardCornerRadius="@dimen/_5sdp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/iv_tick_complaint"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:padding="@dimen/_2sdp"
+                    android:src="@drawable/add"
+                    android:scaleType="fitCenter"
+                    android:layout_centerVertical="true" />
+
+                <TextView
+                    android:id="@+id/tv_btn_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_toEndOf="@+id/iv_tick_complaint"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_vertical"
+                    android:text="@string/without_invoice"
+                    android:textColor="@color/white" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/rl_header_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_invoice_type"
+        android:layout_marginTop="@dimen/_15sdp">
+        <TextView
+            android:id="@+id/tv_ar_last_visit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/requests"
+            android:textColor="@color/grey_four"
+            android:textStyle="bold"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="@dimen/_15sdp"
+            />
+
+        <TextView
+            android:id="@+id/tv_request_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@color/grey_four"
+            android:textStyle="bold"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_15sdp"
+            />
+
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_return_requests"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_header_title"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"/>
+    <TextView
+        android:id="@+id/tv_nodata_return_retuest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:text="No data available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        android:layout_below="@+id/rl_header_title"
+        android:gravity="center_horizontal" />
+
+</RelativeLayout>

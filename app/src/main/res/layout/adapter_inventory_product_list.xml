@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_marginStart="@dimen/_1sdp"
+    android:layout_marginEnd="@dimen/_1sdp"
+    android:layout_marginTop="@dimen/_3sdp"
+    android:layout_marginBottom="@dimen/_3sdp"
+    android:padding="@dimen/_15sdp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="@dimen/_2sdp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rel_adpter_parent"
+    >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_50sdp"
+        android:orientation="vertical"
+        >
+        <TextView
+            android:id="@+id/tv_row_outofstock1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:hint="Item Name | jdsf"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_9sdp"
+            />
+
+        <TextView
+            android:id="@+id/tv_row_outofstock2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:hint="Complaint Type 1 | jdjsdj"
+            android:textAlignment="viewStart"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:textSize="@dimen/_11sdp"
+            android:textColor="@color/black"
+
+            />
+
+        <TextView
+            android:id="@+id/tv_row_outofstock3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:hint="Complaint Type 1 | jdjsdj"
+            android:textAlignment="viewStart"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/black"
+            />
+    </LinearLayout>
+
+
+    <ImageView
+        android:id="@+id/iv_outofstock"
+        android:layout_width="@dimen/_10sdp"
+        android:layout_height="@dimen/_10sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="@dimen/_13sdp"
+        android:src="@drawable/done" />
+
+</RelativeLayout>

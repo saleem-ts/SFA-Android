@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/loadin_header_new_sl">
+    <!-- This label will now sit on the portion of the gradient that is mostly white -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:paddingBottom="@dimen/_10sdp"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_10sdp">
+        <!-- Now your Label is on pure Solid White -->
+        <TextView
+            android:id="@+id/tvTotalLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/tot_offload_qty"
+            android:textColor="#030303"
+            android:fontFamily="@font/inter_medium"
+            android:textSize="12sp"
+            android:layout_marginStart="@dimen/_20sdp"/>
+        <!-- Your boxes and button row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+            <!-- Container for LBX and PCS -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_qty_box"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <!-- LBX Section -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="4dp">
+                    <TextView
+                        android:id="@+id/tv_total_load_qty_Uom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LBX"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#707070"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/tv_total_load_qty_Uom_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50.00"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#000000"
+                        android:textSize="@dimen/_8sdp" />
+                </LinearLayout>
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginVertical="8dp"
+                    android:src="@drawable/linenew" />
+                <!-- PCS Section -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="4dp">
+                    <TextView
+                        android:id="@+id/tv_total_load_qty_Uom1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PCS"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#707070"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/tv_total_load_qty_Uom_count1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50.00"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#000000"
+                        android:textSize="@dimen/_8sdp" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Done Button -->
+            <Button
+                android:id="@+id/btn_done_loadin_batch"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_blue"
+                android:stateListAnimator="@null"
+                android:text="@string/done"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

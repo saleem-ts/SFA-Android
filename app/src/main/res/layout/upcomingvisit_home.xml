@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/rl_upcomingvisit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_5sdp"
+        android:paddingEnd="@dimen/_5sdp"
+        android:gravity="center_vertical"
+        >
+
+    <TextView
+        android:id="@+id/tv_upcomingvisit_label"
+        android:layout_width="@dimen/_145sdp"
+        android:layout_height="@dimen/_23sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:fontFamily="@font/poppins_medium"
+        android:padding="@dimen/_1sdp"
+        android:text="@string/upcoming_visit"
+        android:textColor="@color/black_one"
+        android:textSize="@dimen/_13sdp"
+        android:layout_centerVertical="true"
+        />
+        <RelativeLayout
+            android:id="@+id/rl_viewroutemap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_2sdp"
+            android:gravity="center_vertical"
+            android:layout_alignParentEnd="true">
+        <TextView
+            android:id="@+id/tv_viewroutemap_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_toStartOf="@id/iv_mapheader"
+            android:fontFamily="@font/poppins_medium"
+            android:text="@string/view_route_map"
+            android:textColor="@color/blue1"
+            android:textSize="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            />
+        <ImageView
+            android:id="@+id/iv_mapheader"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:src="@drawable/map_header"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            >
+
+        </ImageView>
+        </RelativeLayout>
+    </LinearLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_customer_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_upcomingvisit"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:orientation="vertical"
+            />
+    <TextView
+        android:id="@+id/tv_nodata"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No images"
+        android:visibility="gone"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/grey_four"
+        />
+
+    <RelativeLayout
+        android:id="@+id/rl_viewaall"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:padding="@dimen/_1sdp"
+        android:layout_below="@+id/rv_customer_list">
+
+        <!-- Center container -->
+        <LinearLayout
+            android:id="@+id/ll_center_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/tv_viewaall_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/view_all"
+                android:textColor="@color/blue1"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+
+            <ImageView
+                android:id="@+id/iv_arrow"
+                android:layout_width="@dimen/_10sdp"
+                android:layout_height="@dimen/_10sdp"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:src="@drawable/back" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

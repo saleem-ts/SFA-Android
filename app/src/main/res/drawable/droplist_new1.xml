@@ -1,0 +1,24 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background -->
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="@dimen/_5sdp"
+                android:color="@color/transparent" />
+        </shape>
+    </item>
+
+    <!-- Arrow Image -->
+    <item
+        android:gravity="end|center_vertical"
+        android:right="@dimen/_5sdp">
+
+        <bitmap
+            android:src="@drawable/dropnewld"
+            android:antialias="true"
+            android:filter="false" />  <!-- IMPORTANT -->
+    </item>
+
+</layer-list>

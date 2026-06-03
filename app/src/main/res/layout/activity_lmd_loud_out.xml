@@ -1,0 +1,1634 @@
+﻿<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/abl_customer_selection">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Left"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".05"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Right"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".95"
+            />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top1"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".05"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom1"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".18"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_partial_delivered_loadout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="@+id/Top2"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom2"
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            android:visibility="gone"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV1Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV1Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV1Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV1Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.7" />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/fully"
+                    app:layout_constraintTop_toTopOf="@+id/IV1Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV1Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV1Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV1Right"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".24"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".39"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1Right_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".8551"
+                    />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/TV1bottom"
+                    app:layout_constraintStart_toStartOf="@+id/TV1Left"
+                    app:layout_constraintTop_toTopOf="@+id/TV1Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/fully_delivered"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV2Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV1Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/TV1Left"
+                    app:layout_constraintEnd_toEndOf="@+id/TV1Right"
+                    app:layout_constraintTop_toTopOf="@+id/TV2Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/FD_desc"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV2Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV2Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV2Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV2Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:rotationY="@integer/mirror_flip"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV2Bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/IV2Right"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="@+id/IV2Left"
+                    app:layout_constraintTop_toTopOf="@+id/IV2Top"
+                    app:layout_constraintVertical_bias="0.0" />
+
+                <TextView
+                    android:id="@+id/tv_partially_delivered_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV1Right_count"
+                    app:layout_constraintTop_toTopOf="@+id/IV2Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    app:layout_constraintEnd_toEndOf="@+id/IV2Left"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV22Bottom_count"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV22Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top2"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".20"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom2"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".33"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_not_processed_loadout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="@+id/Top1"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom1"
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="70dp" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/notprocesd"
+                    app:layout_constraintTop_toTopOf="@+id/IV3Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV3Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV3Right"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".26"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/TV3Right_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".851"
+                />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/Not_Processed"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV4Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left"
+                    app:layout_constraintEnd_toEndOf="@+id/TV3Right"
+                    app:layout_constraintTop_toTopOf="@+id/TV4Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/NP_desc"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Leftcount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".925"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".98"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".44"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".54"
+                    />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:rotationY="@integer/mirror_flip"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintTop_toTopOf="@+id/IV4Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV4Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+                <TextView
+                    android:id="@+id/tv_not_processed_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Leftcount"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right1"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top3"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".35"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom3"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".48"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_not_delivered_loadout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            app:layout_constraintTop_toTopOf="@+id/Top2"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom2"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV5Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="20dp" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV5Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV5Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV5Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/partial"
+                    app:layout_constraintTop_toTopOf="@+id/IV5Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV5Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV5Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV5Right"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV5Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".24"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV5Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV5Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1bottom3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".39"
+                    />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV5Left"
+                    app:layout_constraintBottom_toBottomOf="@+id/TV1bottom3"
+                    app:layout_constraintTop_toTopOf="@+id/TV5Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/partially_Delivered"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV6Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV5Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/TV5Left"
+                    app:layout_constraintEnd_toEndOf="@+id/TV5Right"
+                    app:layout_constraintTop_toTopOf="@+id/TV6Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/PD_desc"
+                    />
+                <TextView
+                    android:id="@+id/tv_not_delivered_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/IV6Leftcount"
+                    app:layout_constraintTop_toTopOf="@+id/TV5Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    app:layout_constraintEnd_toEndOf="@+id/IV6Right1"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV11Right_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".855"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV11Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV11Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Leftcount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".925"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Right1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".98"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV6Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:rotationY="@integer/mirror_flip"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV6Bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/IV6Right"
+                    app:layout_constraintStart_toStartOf="@+id/IV6Left"
+                    app:layout_constraintTop_toTopOf="@+id/IV6Top" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/IV6Left"
+                    app:layout_constraintTop_toTopOf="@+id/IV6Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    app:layout_constraintEnd_toEndOf="@+id/TV5Right"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV6Bottom_count"
+                    />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top4"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".50"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom4"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".63"
+            />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top5"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".67"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom5"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".73"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            tools:ignore="MissingConstraints">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV9Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV9Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV9Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV9Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/fully"
+                    app:layout_constraintTop_toTopOf="@+id/IV9Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV9Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV9Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV9Right"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV9Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".26"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV9Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV9Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV9Left"
+                    app:layout_constraintTop_toTopOf="@+id/TV9Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/fully_delivered"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV10Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV9Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/TV9Left"
+                    app:layout_constraintEnd_toEndOf="@+id/TV9Right"
+                    app:layout_constraintTop_toTopOf="@+id/TV10Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/FD_desc"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV10Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV10Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV10Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV10Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55"
+                    />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:rotationY="@integer/mirror_flip"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintTop_toTopOf="@+id/IV10Top"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV10Bottom"
+                    app:layout_constraintStart_toStartOf="@+id/IV10Left"
+                    app:layout_constraintEnd_toEndOf="@+id/IV10Right"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV9Right_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".855"
+                    />
+
+
+                <TextView
+                    android:id="@+id/tv_fully_delivered_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV9Right_count"
+                    app:layout_constraintTop_toTopOf="@+id/IV10Top"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    app:layout_constraintEnd_toEndOf="@+id/IV10Left"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV10Bottom_count"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".959"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV10Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_van_stock_inventory_good_return"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            app:layout_constraintTop_toTopOf="@+id/Top3"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom3"
+
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV7Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV7Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV7Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV7Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70" />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/not_delivred"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV7Bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/IV7Right"
+                    app:layout_constraintStart_toStartOf="@+id/IV7Left"
+                    app:layout_constraintTop_toTopOf="@+id/IV7Top" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV7Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".26" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV7Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV7Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85" />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/not_Delivered"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="@+id/TV7Left"
+                    app:layout_constraintTop_toTopOf="@+id/TV7Top" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV8Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/ND_desc"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV7Bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/TV7Right"
+                    app:layout_constraintStart_toStartOf="@+id/TV7Left"
+                    app:layout_constraintTop_toTopOf="@+id/TV8Top" />
+
+                <TextView
+                    android:id="@+id/tv_return_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="0"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="@+id/IV8Right1"
+                    app:layout_constraintStart_toStartOf="@+id/IV8Leftcount"
+                    app:layout_constraintTop_toTopOf="@+id/TV7Top" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV15Right_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".855" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV15Bottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".56" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV15Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Leftcount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".925" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Right1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".98" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV8Bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55" />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:rotationY="@integer/mirror_flip"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV8Bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/IV8Right"
+                    app:layout_constraintStart_toStartOf="@+id/IV8Left"
+                    app:layout_constraintTop_toTopOf="@+id/IV8Top" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top1_bad"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".65"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom_bad"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".78"
+            />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_damage_loadout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="@+id/Top4"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom4"
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Left_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Right_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Top_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Bottom_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/good"
+                    app:layout_constraintTop_toTopOf="@+id/IV3Top_bad"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom_bad"
+                    app:layout_constraintStart_toStartOf="@+id/IV3Left_bad"
+                    app:layout_constraintEnd_toEndOf="@+id/IV3Right_bad"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Top_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".26"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Left_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Right_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left_bad"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top_bad"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/good_return"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV4Top_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom_bad"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left_bad"
+                    app:layout_constraintEnd_toEndOf="@+id/TV3Right_bad"
+                    app:layout_constraintTop_toTopOf="@+id/TV4Top_bad"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/GR_desc"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_goodreturn_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="0"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right_bad1"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Left_bad1"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top_bad" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV15goodRight_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".855" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV15goodBottom_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".559" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV15goodTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45" />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Left_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Left_bad1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".925"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right_bad1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".98"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Top_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Bottom_bad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55"
+                    />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="8dp"
+                    android:adjustViewBounds="true"
+                    android:rotationY="@integer/mirror_flip"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV4Bottom_bad"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right_bad"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Left_bad"
+                    app:layout_constraintTop_toTopOf="@+id/IV4Top_bad" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Top2_bad"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".80"
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/Bottom1_bad"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".93"
+            />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_badreturn_loadout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="@+id/Top1_bad"
+            app:layout_constraintBottom_toBottomOf="@+id/Bottom_bad"
+            app:layout_constraintStart_toStartOf="@+id/Left"
+            app:layout_constraintEnd_toEndOf="@+id/Right"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Left_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".06"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Right_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".19"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Top_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".30"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV3Bottom_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".70"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/bad"
+                    app:layout_constraintTop_toTopOf="@+id/IV3Top_badret"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom_badret"
+                    app:layout_constraintStart_toStartOf="@+id/IV3Left_badret"
+                    app:layout_constraintEnd_toEndOf="@+id/IV3Right_badret"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Top_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".26"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Left_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".25"
+                    />
+
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV3Right_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".85"
+                    />
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left_badret"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top_badret"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="@string/Bad_Return"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV4Top_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".47"
+                    />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV3Bottom_badret"
+                    app:layout_constraintStart_toStartOf="@+id/TV3Left_badret"
+                    app:layout_constraintEnd_toEndOf="@+id/TV3Right_badret"
+                    app:layout_constraintTop_toTopOf="@+id/TV4Top_badret"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_8sdp"
+                    android:text="@string/BR_desc"
+                    />
+                <TextView
+                    android:id="@+id/tv_badreturn_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Left_badretcount"
+                    app:layout_constraintTop_toTopOf="@+id/TV3Top_badret"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right_badret1"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:text="0"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/TV1Rightbad_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".8551"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV22Bottombad_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".551"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Left_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".91"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Left_badretcount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".925"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".96"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Right_badret1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".98"
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Top_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".45"
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/IV4Bottom_badret"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".55"
+                    />
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:rotationY="@integer/mirror_flip"
+                    android:src="@drawable/rightarrow_b"
+                    app:layout_constraintTop_toTopOf="@+id/IV4Top_badret"
+                    app:layout_constraintBottom_toBottomOf="@+id/IV4Bottom_badret"
+                    app:layout_constraintStart_toStartOf="@+id/IV4Left_badret"
+                    app:layout_constraintEnd_toEndOf="@+id/IV4Right_badret"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

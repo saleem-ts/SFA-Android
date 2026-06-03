@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="5dp"
+    android:paddingTop="5dp"
+    >
+
+    <!-- Blue Dot -->
+    <View
+        android:id="@+id/viewDot"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/dot_blue" />
+
+    <!-- Date + SR Number -->
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/viewDot"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:text="12 Feb 2025 â€¢ SR_RTL1812_00014-1"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/inter_bold"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+
+    <!-- Complaint Details -->
+    <TextView
+        android:id="@+id/tvDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvHeader"
+        android:layout_toEndOf="@id/viewDot"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="1dp"
+        android:text="Complaint Title: Power Cable Broken â€¢ Complaint Type: Electrical Issues â€¢ Asset: AP-360_Double Door Cooler"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/grey_three"
+        android:fontFamily="@font/inter_medium" />
+
+    <!-- Status Chip -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvDetails"
+        android:layout_toEndOf="@id/viewDot"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="5dp"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:text="Status: Resolved"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="12sp"
+        android:textColor="#444444"
+        android:background="@drawable/bg_status_chip" />
+
+</RelativeLayout>

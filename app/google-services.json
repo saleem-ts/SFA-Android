@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1069447186120",
+    "project_id": "sfa-product-9a2ce",
+    "storage_bucket": "sfa-product-9a2ce.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1069447186120:android:f246894773bf5b407787fd",
+        "android_client_info": {
+          "package_name": "com.product.sfa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnoau9neImfWmDtAkqi167dE2Dy5CjGN4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

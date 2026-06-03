@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:paddingStart="@dimen/_10sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:id="@+id/rl_parent_van_good_stk_adapter"
+    android:background="@drawable/bg_item_container">
+    <!-- ================= LEFT SECTION ================= -->
+    <RelativeLayout
+        android:id="@+id/rl_left_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@id/view_divider"
+        android:paddingEnd="12dp">
+
+        <!-- Product Code -->
+        <TextView
+            android:id="@+id/tv_product_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LPRM5W"
+            android:textColor="#422193"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/roboto_medium"/>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/tv_name_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Martin's Potato Rolls 3.5&quot;"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="#434343"
+            android:fontFamily="@font/roboto_regular"
+            android:layout_below="@id/tv_product_code"
+            android:layout_marginTop="4dp"/>
+        <!-- Tag (Batch / Serial) -->
+        <TextView
+            android:id="@+id/tv_batch"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/item_list_batch_pill"
+            android:paddingBottom="@dimen/_2sdp"
+            android:paddingTop="@dimen/_1sdp"
+            android:paddingStart="@dimen/_3sdp"
+            android:paddingEnd="@dimen/_3sdp"
+            android:textAlignment="center"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="@string/batch"
+            android:textSize="@dimen/_8sdp"
+            android:layout_toEndOf="@+id/tv_product_code"
+            android:textColor="#B68541"
+            android:fontFamily="@font/segoe_ui_regular"/>
+
+        <TextView
+            android:id="@+id/tv_serial"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/item_list_serial_pill"
+            android:paddingBottom="@dimen/_2sdp"
+            android:paddingTop="@dimen/_2sdp"
+            android:paddingStart="@dimen/_3sdp"
+            android:paddingEnd="@dimen/_3sdp"
+            android:textAlignment="center"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="@string/Serial"
+            android:textSize="@dimen/_8sdp"
+            android:layout_toEndOf="@+id/tv_product_code"
+            android:textColor="#8141B6"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:visibility="gone"/>
+    </RelativeLayout>
+
+    <!-- ================= RIGHT QTY SECTION ================= -->
+    <LinearLayout
+        android:id="@+id/rl_qty_section"
+        android:layout_width="90dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignTop="@id/rl_left_section"
+        android:layout_alignBottom="@id/rl_left_section"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_qty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_green_badge"
+            android:gravity="center"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_3sdp"
+            android:text="100 Pieces"
+            android:textAlignment="center"
+            android:textColor="#27AE60"
+            android:fontFamily="@font/inter_medium"
+            android:textSize="@dimen/_8sdp" />
+
+    </LinearLayout>
+
+    <!-- ================= DIVIDER ================= -->
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_toStartOf="@id/rl_qty_section"
+        android:layout_alignTop="@id/rl_left_section"
+        android:layout_alignBottom="@id/rl_left_section"
+        android:background="#E6E8EC"/>
+
+
+
+</RelativeLayout>

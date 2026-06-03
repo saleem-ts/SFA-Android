@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dl_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/white"
+    tools:context=".merchandising.ItemPricing.AddItemPricingActivity">
+
+    <RelativeLayout
+
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/abl_add_item_pricing"
+            layout="@layout/container_app_bar_layout" />
+        <View
+            android:id="@+id/view_middle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true" />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_spinner1"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_alignEnd="@+id/view_middle"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            app:cardCornerRadius="5dp"
+            android:layout_below="@+id/abl_add_item_pricing"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            >
+
+            <Spinner
+                android:id="@+id/sp_categories"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="1dp">
+            </Spinner>
+        </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_spinner2"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_alignStart="@+id/view_middle"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            app:cardCornerRadius="5dp"
+            android:layout_below="@+id/abl_add_item_pricing"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            >
+
+            <Spinner
+                android:id="@+id/sp_sub_categories"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="1dp">
+            </Spinner>
+        </androidx.cardview.widget.CardView>
+
+        <RelativeLayout
+            android:id="@+id/rel_spinner_itempricing_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/cv_spinner1"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@color/transparent">
+
+            <ImageView
+                android:id="@+id/iv_filter"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_below="@+id/iv_filter_status_dcd"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginEnd="@dimen/_7sdp"
+                android:src="@drawable/filter"
+                android:visibility="gone"
+                tools:ignore="ContentDescription" />
+
+            <ImageView
+                android:id="@+id/iv_filter_status_dcd"
+                android:layout_width="@dimen/_5sdp"
+                android:layout_height="@dimen/_5sdp"
+                android:layout_alignEnd="@+id/iv_filter"
+                android:layout_marginEnd="5dp"
+                android:src="@drawable/greendot"
+                android:visibility="gone"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_filter_customer_inventory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/iv_filter"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_9sdp"
+                android:text="@string/filter"
+                android:visibility="gone"
+                android:textSize="@dimen/_6sdp" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cv_spinner5"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="1dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="1dp"
+                android:layout_marginBottom="1dp"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp"
+                app:cardCornerRadius="5dp"
+                android:background="@drawable/bg_card_border"
+                android:elevation="0dp"
+                >
+
+                <Spinner
+                    android:id="@+id/sp_additem_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_5sdp" />
+
+
+            </androidx.cardview.widget.CardView>
+        </RelativeLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_search"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_below="@+id/rel_spinner_itempricing_parent"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            app:cardCornerRadius="5dp"
+            android:background="@drawable/bg_card_border"
+            android:elevation="0dp"
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_search"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:src="@drawable/search"
+                    tools:ignore="ContentDescription" />
+
+                <EditText
+                    android:id="@+id/et_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginEnd="40dp"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:hint="@string/search"
+                    android:inputType="text"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="1dp"
+                    android:textSize="@dimen/_9sdp" />
+
+                <RelativeLayout
+                    android:id="@+id/rel_clear_search_item_list"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true">
+
+                    <ImageView
+                        android:id="@+id/iv_clear"
+                        android:layout_width="@dimen/_13sdp"
+                        android:layout_height="@dimen/_13sdp"
+                        android:layout_centerInParent="true"
+                        android:adjustViewBounds="true"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/clear"
+                        tools:ignore="ContentDescription" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/tv_nodata_item_pricing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/cv_search"
+            android:layout_marginTop="@dimen/_130sdp"
+            android:gravity="center_horizontal"
+            android:text="@string/No_item_found"
+            android:textSize="@dimen/_15sdp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_items"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/rl_done_layout"
+            android:layout_below="@+id/cv_search"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="5dp"
+            android:orientation="vertical" />
+
+        <RelativeLayout
+            android:id="@+id/rl_done_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal">
+
+            <!--            <RelativeLayout-->
+            <!--                android:id="@+id/rl_submit"-->
+            <!--                android:layout_width="wrap_content"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:layout_alignParentEnd="true"-->
+            <!--                android:layout_marginStart="@dimen/_5sdp"-->
+            <!--                android:layout_marginTop="@dimen/_10sdp"-->
+            <!--                android:layout_marginEnd="@dimen/_10sdp"-->
+            <!--                android:layout_marginBottom="@dimen/_10sdp"-->
+            <!--                android:layout_toEndOf="@+id/vw_seperation_ar"-->
+            <!--                android:background="@drawable/button_blue"-->
+            <!--                android:padding="@dimen/_10sdp">-->
+
+            <!--                <ImageView-->
+            <!--                    android:layout_width="wrap_content"-->
+            <!--                    android:layout_height="wrap_content"-->
+            <!--                    android:layout_alignParentStart="true"-->
+            <!--                    android:layout_centerInParent="true"-->
+            <!--                    android:layout_marginTop="5dp"-->
+            <!--                    android:layout_marginEnd="2dp"-->
+            <!--                    android:src="@drawable/tickmark_white"-->
+            <!--                    tools:ignore="ContentDescription" />-->
+
+            <!--                <TextView-->
+            <!--                    android:id="@+id/tv_done"-->
+            <!--                    android:layout_width="wrap_content"-->
+            <!--                    android:layout_height="wrap_content"-->
+            <!--                    android:layout_centerInParent="true"-->
+            <!--                    android:fontFamily="@font/segoe_ui_regular"-->
+            <!--                    android:text="@string/done"-->
+            <!--                    android:textColor="@color/white_one"-->
+            <!--                    android:textSize="16sp" />-->
+            <!--            </RelativeLayout>-->
+
+            <View
+                android:id="@+id/vw_seperation_ar"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:layout_centerHorizontal="true" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cv_btn_done_add_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:padding="@dimen/_10sdp"
+                app:cardBackgroundColor="@color/blue_3"
+                app:cardCornerRadius="@dimen/_5sdp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/iv_share_complaint"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_centerVertical="true"
+                        android:padding="@dimen/_2sdp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/tickmark_white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_toEndOf="@+id/iv_share_complaint"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center_vertical"
+                        android:text="@string/done"
+                        android:textColor="@color/white" />
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/background">
+
+        <include
+            android:id="@+id/item_list_filter"
+            layout="@layout/filter" />
+
+    </RelativeLayout>
+</androidx.drawerlayout.widget.DrawerLayout>

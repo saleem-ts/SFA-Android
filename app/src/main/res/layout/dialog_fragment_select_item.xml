@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center"
+    android:paddingTop="@dimen/_25sdp"
+    android:paddingBottom="@dimen/_25sdp"
+    tools:context=".merchandising.messagebroadcasting.SelectItemDialogFragment">
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        app:cardCornerRadius="10dp"
+
+        >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/ll_top"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_above="@+id/rel_bottom_button"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_search1"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    >
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+
+                        >
+
+                        <ImageView
+                            android:id="@+id/iv_search1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="15dp"
+                            android:src="@drawable/search"
+                            tools:ignore="ContentDescription" />
+
+                        <EditText
+                            android:id="@+id/et_search_item"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentBottom="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="30dp"
+                            android:layout_marginEnd="40dp"
+                            android:background="@color/transparent"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:hint="@string/search"
+                            android:paddingStart="12dp"
+                            android:textSize="12dp" />
+
+                        <ImageView
+                            android:id="@+id/iv_clear_item"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="20dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/clear"
+                            android:visibility="invisible" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_select_item"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="10dp"
+                    android:orientation="vertical" />
+
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/rel_bottom_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+
+                >
+
+                <Button
+                    android:id="@+id/btn_alert_cancel"
+                    android:layout_width="100dp"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:layout_toStartOf="@+id/btn_select"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="normal"
+                    android:padding="@dimen/_2sdp" />
+
+                <Button
+                    android:id="@+id/btn_select"
+                    android:layout_width="100dp"
+                    android:layout_height="34dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/button_green"
+                    android:elevation="5dp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/select"
+                    android:textAllCaps="false"
+                    android:textColor="#fff"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="normal"
+                    android:padding="@dimen/_2sdp"
+                    />
+
+            </RelativeLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

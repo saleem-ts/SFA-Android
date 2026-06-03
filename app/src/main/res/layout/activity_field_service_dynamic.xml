@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:context=".fieldservice.FieldServiceActivity"
+    android:background="@color/white">
+    <include
+        android:id="@+id/abl_new_service"
+        layout="@layout/container_app_bar_layout" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_below="@+id/abl_new_service"
+        android:id="@+id/rv_dynamic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+
+/>
+</RelativeLayout>

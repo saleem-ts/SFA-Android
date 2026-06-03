@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_6sdp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="#FFFFFF"
+    android:id="@+id/rl_parent"
+    >
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:id="@+id/rl_parent_load_in_batch"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_item_rounded_vanstock"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_25sdp"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingStart="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_6sdp"
+        >
+        <ImageView
+            android:id="@+id/ivStatus"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:src="@drawable/ellipse_442"
+            />
+        <TextView
+            android:id="@+id/tv_serial_code_vanstock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@+id/ivStatus"
+            android:text="LI000697321"
+            android:textColor="#434343"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+</LinearLayout>

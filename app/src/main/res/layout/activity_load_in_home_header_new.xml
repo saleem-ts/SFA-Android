@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_customer_operations_home"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    tools:context=".customer.newCustomerList.NewCustomerListActivity">
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_search"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        app:cardElevation="0dp"
+        app:cardCornerRadius="@dimen/_2sdp"
+        app:cardUseCompatPadding="true">
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_border"
+
+            >
+
+            <ImageView
+                android:id="@+id/iv_search"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:src="@drawable/search_new"
+
+                tools:ignore="ContentDescription" />
+
+            <EditText
+                android:id="@+id/tv_search"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentBottom="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_toStartOf="@+id/rl_clear"
+                android:layout_toEndOf="@+id/iv_search"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:hint="@string/Search_here"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_6sdp"
+                android:textSize="@dimen/_9sdp"
+                android:textAlignment="viewStart"
+                />
+            <RelativeLayout
+                android:id="@+id/rl_clear"
+                android:layout_width="@dimen/_13sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:layout_centerVertical="true"
+                android:visibility="gone"
+                >
+
+                <ImageView
+                    android:id="@+id/iv_clear"
+                    android:layout_width="@dimen/_13sdp"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_centerVertical="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/clearsearch"
+                    tools:ignore="ContentDescription" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        app:tabBackground="@drawable/tab_background_loadin"
+        app:tabTextColor="@color/grey_four"
+        app:tabSelectedTextColor="@color/white_one"
+        app:tabIndicatorHeight="0dp"
+        app:tabIndicatorFullWidth="true"
+        app:tabTextAppearance="@style/CustomTabTextAppearance"
+        android:layout_below="@+id/cv_search"
+        app:tabRippleColor="@null"
+        app:tabIndicator="@null">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tab1"
+            android:text="@string/pre_invoiced_orders"
+            android:textAllCaps="false"/>
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tab2"
+            android:text="@string/ready_to_loadin"
+            android:textAllCaps="false"/>
+
+    </com.google.android.material.tabs.TabLayout>
+
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/vpager"
+        android:layout_below="@id/tabLayout1"/>
+<!--    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout-->
+<!--        android:id="@+id/sr_refresh_layout"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginTop="@dimen/_7sdp"-->
+<!--        android:layout_marginStart="@dimen/_7sdp"-->
+<!--        android:layout_marginEnd="@dimen/_6sdp"-->
+<!--        android:layout_below="@+id/tablayout1"-->
+<!--        >-->
+
+
+<!--        <androidx.core.widget.NestedScrollView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_below="@+id/sr_refresh_layout"-->
+<!--            android:orientation="vertical">-->
+<!--            <RelativeLayout-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content">-->
+<!--    <RelativeLayout-->
+<!--        android:id="@+id/rl_download_order"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="@dimen/_35sdp"-->
+<!--        android:layout_marginStart="@dimen/_12sdp"-->
+<!--        android:layout_marginEnd="@dimen/_12sdp"-->
+<!--        android:background="@drawable/text_blue_bg"-->
+<!--        android:gravity="center"-->
+
+<!--        >-->
+
+
+<!--        <TextView-->
+<!--            android:id="@+id/tv_download_order_label"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignParentStart="true"-->
+<!--            android:layout_marginStart="@dimen/_9sdp"-->
+<!--            android:fontFamily="@font/inter_medium"-->
+<!--            android:text="@string/download_all_preinvoiced_orders"-->
+<!--            android:textColor="@color/black4"-->
+<!--            />-->
+<!--        <ImageView-->
+<!--            android:layout_width="@dimen/_18sdp"-->
+<!--            android:layout_height="@dimen/_18sdp"-->
+<!--            android:src="@drawable/calendar2"-->
+<!--            android:layout_marginStart="@dimen/_5sdp"-->
+<!--            app:tint="#B17B36"-->
+<!--            android:layout_toEndOf="@+id/tv_download_order_label"/>-->
+
+<!--    </RelativeLayout>-->
+
+<!--    <androidx.recyclerview.widget.RecyclerView-->
+<!--        android:id="@+id/rv_pre_orders_list_loadin"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginStart="@dimen/_7sdp"-->
+<!--        android:layout_marginTop="@dimen/_6sdp"-->
+<!--        android:layout_marginEnd="@dimen/_6sdp"-->
+<!--        android:layout_marginBottom="@dimen/_3sdp"-->
+<!--        android:layout_below="@+id/rl_download_order"-->
+<!--        android:orientation="vertical">-->
+<!--    </androidx.recyclerview.widget.RecyclerView>-->
+<!--    <androidx.recyclerview.widget.RecyclerView-->
+<!--        android:id="@+id/rv_customers"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginStart="@dimen/_7sdp"-->
+<!--        android:layout_marginTop="@dimen/_6sdp"-->
+<!--        android:layout_marginEnd="@dimen/_6sdp"-->
+<!--        android:layout_marginBottom="@dimen/_3sdp"-->
+<!--        android:orientation="vertical">-->
+<!--    </androidx.recyclerview.widget.RecyclerView>-->
+<!--    <TextView-->
+<!--        android:id="@+id/tv_nodata_loadin_home"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="@dimen/_70sdp"-->
+<!--        android:text="@string/no_data_available"-->
+<!--        android:textAlignment="center"-->
+<!--        android:textSize="@dimen/_15sdp"-->
+<!--        android:visibility="gone"-->
+<!--        android:gravity="center" />-->
+<!--            </RelativeLayout>-->
+<!--        </androidx.core.widget.NestedScrollView>-->
+<!--    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>-->
+
+</RelativeLayout>

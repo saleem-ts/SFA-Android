@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_outstanding_report"
+    android:background="@drawable/kpi_boarders_bg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tv_label_target_goal_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="#000000"
+        android:textSize="@dimen/_12sdp"
+        android:text="@string/outstanding"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="RelativeOverlap" />
+
+    <RelativeLayout
+        android:id="@+id/rl_expanded_target_details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tv_view_target_goal_report"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_3sdp"
+            android:layout_toStartOf="@+id/tv_arrow"
+            android:fontFamily="@font/inter_medium"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingBottom="@dimen/_5sdp"
+            android:text="@string/View_invoices"
+            android:textColor="#246AC5"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="RelativeOverlap" />
+
+        <ImageView
+            android:id="@+id/tv_arrow"
+            android:layout_width="@dimen/_8sdp"
+            android:layout_height="@dimen/_8sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:src="@drawable/arrow"
+            android:rotationY="@integer/mirror_flip"
+            tools:ignore="RelativeOverlap" />
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/rl_sales_report_parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_expanded_target_details"
+        >
+
+        <RelativeLayout
+            android:id="@+id/rl_delivery_report_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:ignore="UselessParent">
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:orientation="vertical">
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_5sdp"
+
+                    >
+
+                    <View
+                        android:id="@+id/view_middle_graph_layout"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_centerHorizontal="true" />
+
+
+                    <com.github.mikephil.charting.charts.PieChart
+                        android:id="@+id/pie_load_report"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_150sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_toStartOf="@id/view_middle_graph_layout" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:layout_toEndOf="@+id/view_middle_graph_layout">
+
+                        <LinearLayout
+                            android:id="@+id/li_total_invoice_summary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/li_total_invoice_summaryy"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:layout_marginBottom="@dimen/_12sdp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_total_load_title_1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/inter_bold"
+                                    android:text="@string/Total_Outstanding"
+
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="14sp"
+                                    tools:ignore="RelativeOverlap" />
+
+                                <TextView
+                                    android:id="@+id/tv_outstanding_total_invoice_value"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/inter_bold"
+                                    android:textAlignment="viewStart"
+                                    android:text="12/15000.00"
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="16sp"
+                                    tools:ignore="RelativeOverlap" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/ll_outstanding_sales"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="@dimen/_12sdp"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="35dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/rounded_green_due"
+                                    android:elevation="0dp" />
+
+                                <TextView
+                                    android:id="@+id/tv_delivery_title_1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/segoe_ui_regular"
+                                    android:text="@string/Due"
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="11sp"
+                                    tools:ignore="RelativeOverlap" />
+
+                                <TextView
+                                    android:id="@+id/tv_outstanding_due_value"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/inter_bold"
+                                    android:textAlignment="viewEnd"
+                                    android:layout_marginTop="@dimen/_3sdp"
+                                    android:text="8/500.00"
+                                    android:layout_marginEnd="@dimen/_10sdp"
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="14sp"
+                                    tools:ignore="RelativeOverlap" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/ll_outstanding_overdue"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="@dimen/_12sdp"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="35dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/rounded_pink"
+                                    android:elevation="0dp" />
+
+                                <TextView
+                                    android:id="@+id/tv_delivery_title_2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/segoe_ui_regular"
+                                    android:text="@string/Overdue"
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="11sp"
+                                    tools:ignore="RelativeOverlap" />
+
+                                <TextView
+                                    android:id="@+id/tv_outstanding_overdue_value"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/transparent"
+                                    android:fontFamily="@font/inter_bold"
+                                    android:textAlignment="viewEnd"
+                                    android:layout_marginTop="@dimen/_3sdp"
+                                    android:text="4/500.00"
+                                    android:layout_marginEnd="@dimen/_10sdp"
+                                    android:textColor="@color/grey_four"
+                                    android:textSize="14sp"
+                                    tools:ignore="RelativeOverlap" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </RelativeLayout>
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+
+
+</RelativeLayout>

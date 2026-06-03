@@ -1,0 +1,604 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_cash_customer_invoice"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_cash_customer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.25" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.75"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.10"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.90"
+
+            />
+
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_card_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_card_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_card_start"
+            app:layout_constraintTop_toTopOf="@+id/gl_card_top">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/tv_customer_cash_customer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="@string/cash_customer"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_total_cash_customer"
+                    android:layout_width="@dimen/_75sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_customer_cash_customer"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/total"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp" />
+
+                <TextView
+                    android:id="@+id/tv_total_amount_coln_cash_customer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_customer_cash_customer"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_toEndOf="@+id/tv_total_cash_customer"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="start"
+                    android:text=": "
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_four"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_total_amount_cash_customer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_customer_cash_customer"
+                    android:layout_marginStart="@dimen/_1sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_toEndOf="@+id/tv_total_amount_coln_cash_customer"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="start"
+                    android:text="AED 0.00"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_amount_cash_customer"
+                    android:layout_width="@dimen/_75sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_total_cash_customer"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/amount_paid"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_total_cash_customer"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="-7dp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:layout_toEndOf="@+id/tv_amount_cash_customer"
+                    app:cardCornerRadius="5dp">
+                    <!-- numberDecimal -->
+
+
+                    <EditText
+                        android:id="@+id/et_amount_paid_cash_invoice"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:background="@color/white_one"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:hint="0.00 "
+                        android:imeOptions="actionDone"
+                        android:inputType="numberSigned"
+                        android:maxLines="1"
+                        android:paddingStart="@dimen/_5sdp"
+                        android:textColor="@color/grey_four"></EditText>
+
+                    <requestFocus />
+
+                    <TextView
+                        android:id="@+id/tv_amount_paid_cash_invoice"
+                        android:layout_width="@dimen/_100sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:background="@color/white_one"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center_vertical"
+                        android:imeOptions="actionDone"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:paddingStart="@dimen/_4sdp"
+                        android:text="0.00"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_12sdp"
+                        android:textStyle="bold" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/tv_balane_amount_cash_customer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:text="@string/bal_amount"
+                    android:gravity="center"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_four"
+                    android:layout_below="@+id/cv_amount"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    />
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_balance_amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="5dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_toEndOf="@+id/tv_amount_cash_customer"
+                    android:layout_below="@+id/cv_amount"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    >
+                    <!-- numberDecimal -->
+
+
+                    <EditText
+                        android:id="@+id/et_balance_amount_cash_customer"
+                        android:text="0.00"
+                        android:maxLines="1"
+                        android:enabled="false"
+                        android:layout_width="@dimen/_130sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:imeOptions="actionDone"
+                        android:inputType="numberSigned"
+                        android:paddingStart="@dimen/_4sdp"
+                        android:textColor="@color/grey_four"
+                        android:background="@color/white_one"
+                        android:textSize="@dimen/_12sdp"
+                        >
+                    </EditText>
+
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/tv_payment_type"
+                    android:layout_width="@dimen/_75sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/cv_balance_amount"
+                    android:layout_marginStart="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Payment_Type"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp" />
+
+                <TextView
+                    android:id="@+id/tv_payment_type_coln_cash_customer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/cv_balance_amount"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_toEndOf="@+id/tv_payment_type"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="start"
+                    android:text=": "
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_four"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_payment_type_cash_customer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/cv_balance_amount"
+                    android:layout_marginStart="@dimen/_1sdp"
+                    android:layout_marginBottom="@dimen/_20sdp"
+                    android:layout_toEndOf="@+id/tv_payment_type_coln_cash_customer"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="start"
+                    android:text="POS"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="bold" />
+
+                <RelativeLayout
+                    android:id="@+id/rl_receipt_Cash_Customer_invoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_below="@+id/tv_payment_type_cash_customer"
+                    android:layout_marginBottom="@dimen/_10sdp">
+
+                    <TextView
+                        android:id="@+id/tv_receipt"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Receipt_1"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp" />
+
+                    <ImageView
+                        android:id="@+id/iv_add_receipt_Cash_customer_fragment"
+                        android:layout_width="@dimen/_45sdp"
+                        android:layout_height="@dimen/_45sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_toEndOf="@+id/tv_receipt"
+                        android:orientation="vertical"
+                        android:scaleType="fitXY"
+                        android:visibility="gone"
+                        android:src="@drawable/addimage"
+                        />
+                    <ImageView
+                        android:id="@+id/iv_delete_cash_customer_invoice"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginStart="@dimen/_45sdp"
+                        android:scaleType="fitXY"
+                        android:layout_toEndOf="@+id/tv_receipt"
+                        android:rotationY="@integer/mirror_flip"
+                        android:src="@drawable/remove3"
+                        android:visibility="gone"
+                        />
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/iv_add_receipt_2_Cash_customer_fragment"-->
+                    <!--                        android:layout_width="@dimen/_45sdp"-->
+                    <!--                        android:layout_height="@dimen/_45sdp"-->
+                    <!--                        android:layout_centerVertical="true"-->
+                    <!--                        android:layout_marginStart="@dimen/_5sdp"-->
+                    <!--                        android:layout_toEndOf="@+id/iv_add_receipt_Cash_customer_fragment"-->
+                    <!--                        android:orientation="vertical"-->
+                    <!--                        android:scaleType="fitXY"-->
+                    <!--                        android:visibility="gone"-->
+                    <!--                        android:src="@drawable/addimage"-->
+                    <!--                        />-->
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/iv_delete_2_cash_customer_invoice"-->
+                    <!--                        android:layout_width="@dimen/_25sdp"-->
+                    <!--                        android:layout_height="@dimen/_25sdp"-->
+                    <!--                        android:layout_marginStart="@dimen/_45sdp"-->
+                    <!--                        android:scaleType="fitXY"-->
+                    <!--                        android:layout_toEndOf="@+id/iv_add_receipt_Cash_customer_fragment"-->
+                    <!--                        android:rotationY="@integer/mirror_flip"-->
+                    <!--                        android:src="@drawable/remove3"-->
+                    <!--                        android:visibility="gone"-->
+                    <!--                        />-->
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cv_receipt_cash_invoice_fragment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/_30sdp"
+                        android:layout_toEndOf="@+id/tv_receipt"
+                        android:elevation="@dimen/_20sdp"
+                        app:cardCornerRadius="5dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_25sdp">
+
+                            <ImageView
+                                android:id="@+id/iv_attach"
+                                android:layout_width="@dimen/_10sdp"
+                                android:layout_height="@dimen/_10sdp"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/attach1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/_10sdp"
+                                android:layout_toEndOf="@+id/iv_attach"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:gravity="center_vertical"
+                                android:text="@string/Attach_Receipt_1"
+                                android:textColor="@color/grey_three"
+                                android:textSize="@dimen/_9sdp" />
+
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+                    <!--                    <androidx.cardview.widget.CardView-->
+                    <!--                        android:id="@+id/cv_receipt_2_cash_invoice_fragment"-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_centerVertical="true"-->
+                    <!--                        android:layout_marginStart="@dimen/_10sdp"-->
+                    <!--                        android:layout_marginTop="@dimen/_5sdp"-->
+                    <!--                        android:layout_marginEnd="@dimen/_30sdp"-->
+                    <!--                        android:layout_toEndOf="@+id/tv_receipt"-->
+                    <!--                        android:elevation="@dimen/_20sdp"-->
+                    <!--                        app:cardCornerRadius="5dp"-->
+                    <!--                        android:layout_below="@+id/cv_receipt_cash_invoice_fragment">-->
+
+                    <!--                        <RelativeLayout-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="@dimen/_25sdp">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/iv_attach_2"-->
+                    <!--                                android:layout_width="@dimen/_10sdp"-->
+                    <!--                                android:layout_height="@dimen/_10sdp"-->
+                    <!--                                android:layout_centerVertical="true"-->
+                    <!--                                android:layout_marginStart="@dimen/_8sdp"-->
+                    <!--                                android:scaleType="fitCenter"-->
+                    <!--                                android:src="@drawable/attach1" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="match_parent"-->
+                    <!--                                android:layout_marginStart="@dimen/_10sdp"-->
+                    <!--                                android:layout_toEndOf="@+id/iv_attach_2"-->
+                    <!--                                android:fontFamily="@font/segoe_ui_regular"-->
+                    <!--                                android:gravity="center_vertical"-->
+                    <!--                                android:text="@string/Attach_Receipt_2"-->
+                    <!--                                android:textColor="@color/grey_three"-->
+                    <!--                                android:textSize="@dimen/_9sdp" />-->
+
+                    <!--                        </RelativeLayout>-->
+                    <!--                    </androidx.cardview.widget.CardView>-->
+
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_receipt_2_Cash_Customer_invoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_below="@+id/rl_receipt_Cash_Customer_invoice"
+                    android:layout_marginBottom="@dimen/_10sdp">
+
+                    <TextView
+                        android:id="@+id/tv_receipt2"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Receipt_2"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp" />
+
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/iv_add_receipt_Cash_customer_fragment"-->
+                    <!--                        android:layout_width="@dimen/_45sdp"-->
+                    <!--                        android:layout_height="@dimen/_45sdp"-->
+                    <!--                        android:layout_centerVertical="true"-->
+                    <!--                        android:layout_marginStart="@dimen/_15sdp"-->
+                    <!--                        android:layout_toEndOf="@+id/tv_receipt"-->
+                    <!--                        android:orientation="vertical"-->
+                    <!--                        android:scaleType="fitXY"-->
+                    <!--                        android:visibility="gone"-->
+                    <!--                        android:src="@drawable/addimage"-->
+                    <!--                        />-->
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/iv_delete_cash_customer_invoice"-->
+                    <!--                        android:layout_width="@dimen/_25sdp"-->
+                    <!--                        android:layout_height="@dimen/_25sdp"-->
+                    <!--                        android:layout_marginStart="@dimen/_45sdp"-->
+                    <!--                        android:scaleType="fitXY"-->
+                    <!--                        android:layout_toEndOf="@+id/tv_receipt"-->
+                    <!--                        android:rotationY="@integer/mirror_flip"-->
+                    <!--                        android:src="@drawable/remove3"-->
+                    <!--                        android:visibility="gone"-->
+                    <!--                        />-->
+                    <ImageView
+                        android:id="@+id/iv_add_receipt2_Cash_customer_fragment"
+                        android:layout_width="@dimen/_45sdp"
+                        android:layout_height="@dimen/_45sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_toEndOf="@+id/tv_receipt2"
+                        android:orientation="vertical"
+                        android:scaleType="fitXY"
+                        android:visibility="gone"
+                        android:src="@drawable/addimage"
+                        />
+                    <ImageView
+                        android:id="@+id/iv_delete2_cash_customer_invoice"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginStart="@dimen/_45sdp"
+                        android:scaleType="fitXY"
+                        android:layout_toEndOf="@+id/tv_receipt2"
+                        android:rotationY="@integer/mirror_flip"
+                        android:src="@drawable/remove3"
+                        android:visibility="gone"
+                        />
+
+
+                    <!--                    <androidx.cardview.widget.CardView-->
+                    <!--                        android:id="@+id/cv_receipt_cash_invoice_fragment"-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_marginStart="@dimen/_10sdp"-->
+                    <!--                        android:layout_marginTop="@dimen/_2sdp"-->
+
+                    <!--                        android:layout_marginEnd="@dimen/_30sdp"-->
+                    <!--                        android:layout_toEndOf="@+id/tv_receipt"-->
+                    <!--                        android:elevation="@dimen/_20sdp"-->
+                    <!--                        app:cardCornerRadius="5dp">-->
+
+                    <!--                        <RelativeLayout-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="@dimen/_25sdp">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/iv_attach"-->
+                    <!--                                android:layout_width="@dimen/_10sdp"-->
+                    <!--                                android:layout_height="@dimen/_10sdp"-->
+                    <!--                                android:layout_centerVertical="true"-->
+                    <!--                                android:layout_marginStart="@dimen/_8sdp"-->
+                    <!--                                android:scaleType="fitCenter"-->
+                    <!--                                android:src="@drawable/attach1" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="match_parent"-->
+                    <!--                                android:layout_marginStart="@dimen/_10sdp"-->
+                    <!--                                android:layout_toEndOf="@+id/iv_attach"-->
+                    <!--                                android:fontFamily="@font/segoe_ui_regular"-->
+                    <!--                                android:gravity="center_vertical"-->
+                    <!--                                android:text="@string/Attach_Receipt_1"-->
+                    <!--                                android:textColor="@color/grey_three"-->
+                    <!--                                android:textSize="@dimen/_9sdp" />-->
+
+                    <!--                        </RelativeLayout>-->
+                    <!--                    </androidx.cardview.widget.CardView>-->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cv_receipt2_cash_invoice_fragment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginEnd="@dimen/_30sdp"
+                        android:layout_toEndOf="@+id/tv_receipt2"
+                        android:elevation="@dimen/_20sdp"
+                        app:cardCornerRadius="5dp"
+                        >
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_25sdp">
+
+                            <ImageView
+                                android:id="@+id/iv_attach2"
+                                android:layout_width="@dimen/_10sdp"
+                                android:layout_height="@dimen/_10sdp"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/attach1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="@dimen/_10sdp"
+                                android:layout_toEndOf="@+id/iv_attach2"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:gravity="center_vertical"
+                                android:text="@string/Attach_Receipt_2"
+                                android:textColor="@color/grey_three"
+                                android:textSize="@dimen/_9sdp" />
+
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_receipt_2_Cash_Customer_invoice"
+                    android:layout_centerHorizontal="true"
+                    android:layoutDirection="ltr"
+                    android:layout_marginBottom="@dimen/_15sdp">
+
+                    <Button
+                        android:id="@+id/btn_cancel_cash_customer"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/cancel"
+                        android:textAllCaps="false"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_11sdp"
+                        android:layoutDirection="ltr"
+                        android:textStyle="normal" />
+
+                    <Button
+                        android:id="@+id/btn_confirm_cash_customer"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_toEndOf="@+id/btn_cancel_cash_customer"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:layoutDirection="ltr"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/confirm"
+                        android:textAllCaps="false"
+                        android:textColor="#fff"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal" />
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>

@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginBottom="@dimen/_15sdp"
+    android:background="@color/background"
+    tools:context=".KPIs.OutstandingKpi.OustandingDOActivity">
+
+    <include
+
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+    <View
+        android:id="@+id/view_middle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_spinner_customers"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="5dp"
+        android:layout_below="@+id/abl_customer_selection"
+        >
+
+        <Spinner
+            android:id="@+id/sp_customers"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="1dp"
+
+            >
+        </Spinner>
+
+        <TextView
+            android:id="@+id/tv_select_customer"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text=""
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/grey_three"
+            android:gravity="center"
+            android:layout_marginStart="@dimen/_10sdp"
+
+            />
+
+
+    </androidx.cardview.widget.CardView>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_spinner_subCat"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="5dp"
+        android:layout_alignEnd="@+id/view_middle"
+        android:layout_alignParentStart="true"
+        android:layout_below="@+id/cv_spinner_customers"
+        >
+
+        <Spinner
+            android:id="@+id/sp_sub_categories"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="1dp"
+
+            >
+        </Spinner>
+
+        <TextView
+            android:id="@+id/tv_select_part_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text=""
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/grey_three"
+            android:gravity="center"
+            android:layout_marginStart="@dimen/_10sdp"
+
+            />
+
+
+    </androidx.cardview.widget.CardView>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_spinner_customer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_toEndOf="@+id/view_middle"
+        android:layout_below="@+id/cv_spinner_customers"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="5dp"
+
+        >
+
+        <Spinner
+            android:id="@+id/sp_customer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="1dp"
+
+            >
+        </Spinner>
+    </androidx.cardview.widget.CardView>
+    <Button
+        android:id="@+id/btn_proceed_sales"
+        android:layout_width="@dimen/_80sdp"
+        android:layout_height="@dimen/_25sdp"
+        android:layout_below="@+id/cv_spinner_customer"
+        android:background="@drawable/button_round_green"
+        android:textColor="@color/white"
+        android:text="@string/proceed"
+        android:gravity="center"
+        android:textSize="@dimen/_11sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_alignParentEnd="true"
+        android:textStyle="normal"
+        android:textAllCaps="false"
+        android:padding="@dimen/_2sdp"
+        />
+    <RelativeLayout
+        android:id="@+id/rl_invoice_sales_job_home"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_below="@+id/btn_proceed_sales"
+        android:layout_marginEnd="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tv_In_Range"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Total"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+
+
+<!--        <TextView-->
+<!--            android:id="@+id/tv_In_Range_count"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignParentEnd="true"-->
+<!--            android:layout_marginStart="@dimen/_5sdp"-->
+<!--            android:layout_marginTop="@dimen/_5sdp"-->
+<!--            android:fontFamily="@font/segoe_ui_regular"-->
+<!--            android:text="0"-->
+<!--            android:textColor="@color/grey_four"-->
+<!--            android:textSize="@dimen/_10sdp"-->
+<!--            android:textStyle="bold" />-->
+
+        <TextView
+            android:id="@+id/tv_nodata_In_Range"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No data available"
+            android:textAlignment="center"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/grey_four"
+            android:visibility="gone"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_below="@+id/tv_In_Range"
+            />
+
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_out_due_over"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_invoice_sales_job_home"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:orientation="vertical">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+
+
+
+
+</RelativeLayout>

@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".KPIs.incentive.IncentiveForecastActivity">
+
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+
+    <RelativeLayout
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/ll_calender"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/_10sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Month  :"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_11sdp"
+                android:visibility="gone"
+                />
+
+            <TextView
+                android:id="@+id/tv_selected_month"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/black"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textSize="@dimen/_11sdp"
+                android:textStyle="bold"
+                />
+
+            <TextView
+                android:layout_toStartOf="@+id/tv_date_time"
+                android:id="@+id/tv_lastSynced"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Last synced time : "
+                android:layout_marginStart="@dimen/_98sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_8sdp"/>
+            <TextView
+                android:layout_alignParentEnd="true"
+                android:id="@+id/tv_date_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_9sdp"/>
+
+        </RelativeLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/header"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_below="@+id/ll_calender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:backgroundTint="#e9e9e9"
+            android:padding="16dp"
+            app:cardCornerRadius="12dp"
+            android:elevation="2dp">
+
+            <RelativeLayout
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <View
+                    android:id="@+id/view_middle"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true" />
+
+                <TextView
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:id="@+id/tv_Route"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Route"
+                    android:textSize="@dimen/_7sdp"/>
+                <TextView
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_toEndOf="@+id/tv_Exp_sale"
+                    android:id="@+id/tv_div3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_toEndOf="@+id/tv_div3"
+                    android:id="@+id/tv_Route_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_9sdp"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:layout_toEndOf="@+id/view_middle"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:id="@+id/tv_rt_wrkingDays"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Route Working Days"
+                    android:textSize="@dimen/_7sdp" />
+                <TextView
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_toEndOf="@+id/tv_IncentiveElgAmt"
+                    android:id="@+id/tv_div4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:layout_toEndOf="@+id/tv_div4"
+                    android:id="@+id/tv_rt_wrkingDays_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:layout_below="@+id/tv_Route"
+                    android:id="@+id/tv_worked_days"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Worked Days"
+                    android:textSize="@dimen/_7sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_Exp_sale"
+                    android:layout_below="@+id/tv_Route"
+                    android:id="@+id/tv_div2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_div2"
+                    android:layout_below="@+id/tv_Route"
+                    android:id="@+id/tv_worked_days_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:id="@+id/tv_incentive_cut_off"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_below="@+id/tv_Route"
+                    android:layout_marginStart="10dp"
+                    android:layout_toEndOf="@+id/view_middle"
+                    android:text="Incentive Cut-Off"
+                    android:textSize="@dimen/_7sdp" />
+                <TextView
+                    android:layout_below="@+id/tv_Route"
+                    android:layout_toEndOf="@+id/tv_IncentiveElgAmt"
+                    android:id="@+id/tv_div5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_below="@+id/tv_Route"
+                    android:layout_toEndOf="@+id/tv_div5"
+                    android:id="@+id/tv_incentive_cut_off_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:layout_below="@+id/tv_incentive_cut_off"
+                    android:layout_toEndOf="@+id/view_middle"
+                    android:id="@+id/tv_total_salesday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Sales / Day"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:textSize="@dimen/_7sdp" />
+                <TextView
+                    android:layout_below="@+id/tv_incentive_cut_off"
+                    android:layout_toEndOf="@+id/tv_IncentiveElgAmt"
+                    android:id="@+id/tv_div6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_div6"
+                    android:layout_below="@+id/tv_incentive_cut_off"
+                    android:id="@+id/tv_total_salesday_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:layout_below="@+id/tv_total_salesday"
+                    android:layout_toEndOf="@+id/view_middle"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:id="@+id/tv_IncentiveElgAmt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Incentive Eligible Amount"
+                    android:textSize="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_14sdp"/>
+                <TextView
+                    android:layout_below="@+id/tv_total_salesday"
+                    android:layout_toEndOf="@+id/tv_IncentiveElgAmt"
+                    android:id="@+id/tv_div7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_div7"
+                    android:layout_below="@+id/tv_total_salesday"
+                    android:id="@+id/tv_IncentiveElgAmt_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:layout_below="@+id/tv_worked_days"
+                    android:id="@+id/tv_totSales"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Sales"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:textSize="@dimen/_7sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_Exp_sale"
+                    android:layout_below="@+id/tv_worked_days"
+                    android:id="@+id/tv_div1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_div1"
+                    android:layout_below="@+id/tv_worked_days"
+                    android:id="@+id/tv_totSales_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" "
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_below="@+id/tv_totSales"
+                    android:id="@+id/tv_Exp_sale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Exp. Sales by month end"
+                    android:textSize="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_14sdp"/>
+                <TextView
+                    android:layout_toEndOf="@+id/tv_Exp_sale"
+                    android:layout_below="@+id/tv_totSales"
+                    android:id="@+id/tv_div"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" : "
+                    android:textSize="@dimen/_9sdp" />
+                <TextView
+                    android:layout_toEndOf="@+id/tv_div"
+                    android:layout_below="@+id/tv_totSales"
+                    android:id="@+id/tv_Exp_sale_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/_9sdp"
+                    />
+
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <RelativeLayout
+            android:id="@+id/rl_invoice_sales_job_home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_below="@+id/header"
+            android:layout_marginEnd="@dimen/_10sdp">
+
+            <TextView
+                android:id="@+id/tv_In_Range"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/Incentive_Levels"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tv_In_Range_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text=""
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_nodata_In_Range"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No data available"
+                android:textAlignment="center"
+                android:textSize="@dimen/_10sdp"
+                android:textColor="@color/grey_four"
+                android:visibility="gone"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_below="@+id/tv_In_Range"
+                />
+
+        </RelativeLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_Items"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_invoice_sales_job_home"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:orientation="vertical">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:fitsSystemWindows="true"
+    android:id="@+id/rl_customer_activity_adapter"
+    android:background="@color/white"
+    >
+
+    <include
+        android:id="@+id/customer_Activity_app_bar"
+        layout="@layout/container_app_bar_layout" />
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:id="@+id/rl_chchk_points_customer_activity"
+        android:layout_below="@+id/customer_Activity_app_bar">
+
+        <TextView
+            android:id="@+id/tv_make_space_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="1) Make Space"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_completed_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Completed"
+            android:textColor="@color/green_one"
+            android:textSize="@dimen/_12sdp" />
+        <TextView
+            android:id="@+id/tv_Pending_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Pending"
+            android:visibility="gone"
+            android:textColor="@color/orange_one"
+            android:textSize="@dimen/_10sdp"
+            />
+
+        <TextView
+            android:id="@+id/tv_Desc_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_make_space_customer_activity"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="It is the moment all product managers savor. Nothing is quite like the exhilaratio"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tv_type_text_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_Desc_customer_activity"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Type"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_9sdp" />
+        <TextView
+            android:id="@+id/tv_type_text_sep_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@+id/tv_type_text_customer_activity"
+            android:layout_below="@+id/tv_Desc_customer_activity"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text=":"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_9sdp" />
+
+        <TextView
+            android:id="@+id/tv_type_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_Desc_customer_activity"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_toEndOf="@+id/tv_type_text_sep_customer_activity"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="10-2-22"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_9sdp" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_below="@+id/tv_Desc_customer_activity"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true">
+
+            <TextView
+                android:id="@+id/tv_due_date_text_customer_activity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_Desc_customer_activity"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/Due_Datee"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_9sdp" />
+            <TextView
+                android:id="@+id/tv_due_date_sep_customer_activity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@+id/tv_type_text_customer_activity"
+                android:layout_below="@+id/tv_Desc_customer_activity"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text=":"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_9sdp" />
+            <TextView
+                android:id="@+id/tv_due_date_customer_activity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@+id/tv_type_text_customer_activity"
+                android:layout_below="@+id/tv_Desc_customer_activity"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="10-2-22"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_9sdp" />
+        </LinearLayout>
+    </RelativeLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:id="@+id/rl_attach_img"
+        android:layout_below="@+id/rl_chchk_points_customer_activity">
+
+        <TextView
+            android:id="@+id/tv_attach_img_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_below="@+id/iv_image_planogram"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Attach_Image"
+            android:textColor="@color/grey_two"
+            android:textSize="@dimen/_9sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_Reference_img_customer_activity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Reference_Image"
+            android:textColor="@color/grey_two"
+            android:textSize="@dimen/_9sdp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/iv_image_planogram"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_below="@+id/tv_Reference_img_customer_activity"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="10dp"
+            android:orientation="vertical" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_image_customer_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_attach_img_customer_activity"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:orientation="vertical">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_Remark_customer_activity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_attach_img"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Remark_if_any"
+        android:textColor="@color/grey_two"
+        android:textSize="@dimen/_9sdp"
+        android:textStyle="bold" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_edit"
+        android:layout_width="match_parent"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_Remark_customer_activity"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:cardCornerRadius="@dimen/_5sdp"
+        android:background="@drawable/bg_card_border"
+        android:elevation="0dp">
+
+        <EditText
+            android:id="@+id/et_notes_capture"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_70sdp"
+            android:background="@color/transparent"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:gravity="top|start"
+            android:includeFontPadding="false"
+            android:maxLength="120"
+            android:padding="@dimen/_7sdp"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:paddingBottom="@dimen/_5sdp"
+            android:hint="@string/type_here"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            tools:ignore="Autofill,LabelFor,TextFields"
+            android:textAlignment="viewStart"
+
+            />
+    </androidx.cardview.widget.CardView>
+
+    <RelativeLayout
+        android:id="@+id/rl_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+
+
+        <Button
+            android:id="@+id/btn_confirm_Customer_Activity"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@drawable/button_green"
+            android:elevation="5dp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:padding="@dimen/_2sdp"
+            android:text="@string/confirm"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="normal" />
+    </RelativeLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_below="@+id/rl_button"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_height="@dimen/_1sdp"
+        android:background="@color/grey_one" />
+</RelativeLayout>

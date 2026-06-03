@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center"
+    android:id="@+id/rel_emp_code_parent_layout"
+    tools:context=".inventory.EmployeeCodeFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.3" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.7"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.13"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.87"
+
+            />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_card_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_card_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_card_start"
+            app:layout_constraintTop_toTopOf="@+id/gl_card_top">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/tv_employee_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textAlignment="viewStart"
+                    android:text="@string/employee_code"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp" />
+<RelativeLayout
+                    android:id="@+id/cv_sp_emp_code_frag"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/tv_employee_code"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:elevation="5dp"
+    android:background="@drawable/button_comment"
+
+    >
+
+
+                    <Spinner
+                        android:id="@+id/sp_employee_Code"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="5dp" />
+
+</RelativeLayout>
+
+
+                <TextView
+                    android:id="@+id/tv_password_employee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/cv_sp_emp_code_frag"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textAlignment="viewStart"
+                    android:text="@string/password"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp" />
+
+                <EditText
+                    android:id="@+id/et_password_employee"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/tv_password_employee"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@drawable/button_comment"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textAlignment="viewStart"
+                    android:hint="@string/password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:maxLines="1"
+                    android:paddingVertical="@dimen/_5sdp"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp" />
+
+
+                <ImageView
+                    android:id="@+id/iv_pass_show_setlmnt"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_alignEnd="@+id/et_password_employee"
+                    android:layout_alignTop="@+id/et_password_employee"
+                    android:layout_alignBottom="@+id/et_password_employee"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:scaleType="centerInside"
+                    android:padding="@dimen/_2sdp"
+                    android:src="@drawable/hide"/>
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/et_password_employee"
+                    android:layout_centerHorizontal="true"
+                    android:layoutDirection="ltr"
+                    >
+
+                    <Button
+                        android:id="@+id/btn_cancel_employee"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/cancel"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal"
+                        android:textAllCaps="false"
+                        android:layoutDirection="ltr"/>
+
+                    <Button
+                        android:id="@+id/btn_confirm_employee"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:layout_toEndOf="@+id/btn_cancel_employee"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/confirm"
+                        android:textColor="#fff"
+                        android:textSize="@dimen/_11sdp"
+                        android:textAllCaps="false"
+                        android:textStyle="normal"
+                        android:layoutDirection="ltr"/>
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>

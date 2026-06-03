@@ -1,0 +1,580 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+   >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/new_container_app_bar_layout" />
+    <RelativeLayout
+        android:id="@+id/rl_customer_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/abl_customer_selection"
+        android:paddingTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tvCustomerCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A029004"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/blue1"
+            android:fontFamily="@font/inter_medium" />
+
+        <ImageView
+            android:id="@+id/iv_menu"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:src="@drawable/more"
+            android:padding="6dp"
+            android:layout_alignParentRight="true"
+            android:background="@drawable/bg_more_rounded"
+            />
+
+        <TextView
+            android:id="@+id/tvCustomerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Denesik, Marquardt and Hodkiewicz"
+            android:textSize="@dimen/_11sdp"
+            android:textColor="#000000"
+            android:layout_below="@id/tvCustomerCode"
+            android:fontFamily="@font/inter_semibold"
+            />
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/tag_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvCustomerName"
+            android:layout_marginTop="12dp"
+            app:flexWrap="wrap"
+            app:justifyContent="flex_start">
+
+            <TextView
+                android:id="@+id/tag_credit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Credit"
+                android:textColor="#3DA45A"
+                android:textSize="@dimen/_8sdp"
+                android:background="@drawable/bg_green_pill"
+                android:fontFamily="@font/inter_medium"/>
+
+            <TextView
+                android:id="@+id/tag_planned"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Planned"
+                android:textColor="#3DA45A"
+                android:textSize="@dimen/_8sdp"
+                android:background="@drawable/bg_green_pill"
+                android:fontFamily="@font/inter_medium"/>
+
+            <TextView
+                android:id="@+id/tag_seq"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Seq No. 3"
+                android:textColor="#3DA45A"
+                android:textSize="@dimen/_8sdp"
+                android:background="@drawable/bg_green_pill"
+                android:fontFamily="@font/inter_medium"/>
+
+            <TextView
+                android:id="@+id/tag_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="5Km"
+                android:textColor="#3DA45A"
+                android:textSize="@dimen/_8sdp"
+                android:background="@drawable/bg_green_pill"
+                android:fontFamily="@font/inter_medium"/>
+
+            <TextView
+                android:id="@+id/tag_DelnoteInvtype"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="@string/invoice1"
+                android:textColor="#3DA45A"
+                android:textSize="@dimen/_8sdp"
+                android:visibility="gone"
+                android:background="@drawable/bg_green_pill"
+                android:fontFamily="@font/inter_medium"/>
+
+        </com.google.android.flexbox.FlexboxLayout>
+
+    </RelativeLayout>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/sr_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_customer_header"
+        >
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_customer_header"
+        >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="@dimen/_10sdp"
+
+        >
+
+    <LinearLayout
+        android:visibility="visible"
+
+        android:id="@+id/ll_last_visit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/rl_customer_header"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        >
+
+
+        <include
+            android:id="@+id/last_visit_customer_widget"
+            layout="@layout/last_visit_customer_detail_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+    </LinearLayout>
+<LinearLayout
+        android:visibility="visible"
+        android:id="@+id/ll_action_customers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/ll_last_visit"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        >
+        <include
+            android:id="@+id/action_customers_details"
+            layout="@layout/actions_customer_destails_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/ll_outstanding_customers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/ll_action_customers"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        >
+
+        <include
+            android:id="@+id/outstanding_customer_detail"
+            layout="@layout/outstanding_customer_detail_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/ll_order_quotation_customers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/ll_action_customers"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        >
+
+        <include
+            android:id="@+id/order_quotation_customer_detail"
+            layout="@layout/quotation_converted_customer_page"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"/>
+    </LinearLayout>
+    <LinearLayout
+        android:visibility="gone"
+        android:id="@+id/ll_assigned_survey_task_completed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:layout_below="@+id/ll_action_customers">
+
+
+        <include
+            android:id="@+id/assigned_survey_widget"
+            layout="@layout/assigned_survey_customer_page"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility="gone"
+            />
+
+
+        <View
+            android:id="@+id/view_middle5"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:visibility="visible"/>
+
+
+        <include
+            android:id="@+id/task_completed_widget"
+            layout="@layout/customer_task_completed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_weight="1"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_dispatched_order_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_below="@+id/ll_action_customers"
+        >
+
+        <include
+            android:id="@+id/dispatched_order_home_layout"
+            layout="@layout/dispatched_orders_customer_page"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility="gone"/>
+        <View
+            android:id="@+id/view_middle6"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:visibility="visible"/>
+
+        <include
+            android:visibility="gone"
+            android:id="@+id/pending_delivery_order_widget"
+            android:layout_height="wrap_content"
+            layout="@layout/delivery_pending_order_customer_page"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            />
+    </LinearLayout>
+
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/ll_category_oos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@+id/ll_outstanding_customers"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+        >
+
+            <include
+                android:id="@+id/category_oos_layout"
+                layout="@layout/category_oos_layout_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/ll_customer_survey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@+id/ll_category_oos"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+
+            <include
+                android:id="@+id/customer_survey_layout"
+                layout="@layout/survey_design_customer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_documentexpires_mustsell"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_below="@+id/ll_last_visit"
+            >
+
+            <include
+                android:id="@+id/document_expires"
+                layout="@layout/document_expires_customer_details"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:visibility="gone"
+                />
+            <View
+                android:id="@+id/view_middle7"
+                android:layout_width="12dp"
+                android:layout_height="match_parent"
+                android:visibility="visible"/>
+
+            <include
+
+                android:id="@+id/mustsell_cus_detail"
+                android:layout_height="wrap_content"
+                layout="@layout/mustsell_customer_detail_layout"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:visibility="gone"
+                />
+        </LinearLayout>
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/ll_promotions_salesforecast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_below="@+id/ll_documentexpires_mustsell"
+            >
+
+
+            <include
+                android:id="@+id/active_promotions"
+                layout="@layout/promotion_customer_details_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                />
+                <View
+                    android:id="@+id/view_middle10"
+                    android:layout_width="12dp"
+                    android:layout_height="match_parent"
+                    android:visibility="visible"/>
+
+                <include
+                    android:id="@+id/sales_forcasting_customer_detail"
+                android:layout_height="wrap_content"
+                layout="@layout/sales_forcasting_customer_detail_layout"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/rl_collection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/ll_documentexpires_mustsell"
+            android:layout_marginStart="@dimen/_10sdp"
+             android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+            <include
+                android:id="@+id/ar_collection"
+                layout="@layout/customer_collections" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_manifest_customers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@+id/rl_collection"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:visibility="gone"
+            >
+
+            <include
+                android:id="@+id/manifest_customer_detail"
+                layout="@layout/manifest_summary_customer_page"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:visibility="gone"
+                />
+        </LinearLayout>
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/rl_performance_chart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_summary"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            >
+            <include
+                android:id="@+id/customer_performance"
+                layout="@layout/customer_performance" />
+        </RelativeLayout>
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/rl_upsell"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_performance_chart"
+            >
+            <include
+                android:id="@+id/upsell_layout"
+                layout="@layout/upsell_layout" />
+        </RelativeLayout>
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/rl_schedule_return_design"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/ll_action_customers"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+            <include
+                android:id="@+id/schedule_return"
+                layout="@layout/customer_returns_scheduled" />
+        </LinearLayout>
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/rl_scheduled_sj"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/ll_action_customers"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+            <include
+                android:id="@+id/scheduled_sj"
+                layout="@layout/scheduled_service_job_customerdetail" />
+        </LinearLayout>
+        <LinearLayout
+
+            android:visibility="gone"
+            android:id="@+id/rl_asset_return"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_below="@+id/rl_scheduled_sj"
+            >
+
+            <include
+                android:id="@+id/asset_installed"
+                layout="@layout/asset_installed_customer_details_layout"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"/>
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                 />
+
+            <include
+                android:id="@+id/asset_request"
+                layout="@layout/asset_requests_customer_details"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"/>
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                 />
+
+            <include
+                android:id="@+id/returns_pending"
+                layout="@layout/returns_pending_customer_details"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"/>
+
+        </LinearLayout>
+        <LinearLayout
+            android:visibility="gone"
+            android:id="@+id/rl_previous_service_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_asset_return"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            >
+            <include
+                android:id="@+id/prev_service_his"
+                layout="@layout/previous_service_history_cus_detail" />
+        </LinearLayout>
+
+
+
+
+
+
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+</RelativeLayout>

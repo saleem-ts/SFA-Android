@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center">
+
+    <!-- CARD CONTAINER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ================= HEADER ================= -->
+        <LinearLayout
+            android:id="@+id/ll_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="20dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="6dp"
+        android:background="@drawable/bg_card_header_curved">
+
+        <!-- Cancel -->
+        <LinearLayout
+            android:id="@+id/ll_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/close_circle_svgrepo_com" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel"
+                android:textColor="#F64343"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:gravity="center_vertical"
+                android:fontFamily="@font/poppins_medium"
+                android:textSize="@dimen/_10sdp" />
+        </LinearLayout>
+
+        <!-- Employee Code Label -->
+        <TextView
+            android:id="@+id/tv_employee_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Employee Code (Load In)"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="#484848" />
+
+        <!-- Employee Spinner -->
+        <RelativeLayout
+            android:id="@+id/rl_employee_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:background="@drawable/bg_input_fieldnew">
+
+            <Spinner
+                android:id="@+id/sp_employee_Code"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_2sdp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/down_arrow_dropdown" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <!-- ================= BODY ================= -->
+    <LinearLayout
+        android:id="@+id/ll_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:background="@drawable/bg_card_body_straight">
+
+        <!-- Password Label Row -->
+        <RelativeLayout
+            android:id="@+id/rl_password_employee"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:layout_marginTop="4dp"> <!-- slight adjust -->
+
+            <ImageView
+                android:id="@+id/iv_pwd"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/password1" />
+
+            <TextView
+                android:id="@+id/tv_password_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_toEndOf="@id/iv_pwd"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/password"
+                android:textColor="#484848"
+                android:textSize="@dimen/_10sdp" />
+        </RelativeLayout>
+
+        <!-- Password Input -->
+        <RelativeLayout
+            android:id="@+id/rl_password"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_35sdp"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="@dimen/_27sdp"
+            android:background="@drawable/bg_input_fieldnew">
+
+            <EditText
+                android:id="@+id/et_password_employee"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:hint="@string/password"
+                android:inputType="textPassword"
+                android:paddingEnd="35dp"
+                android:textSize="@dimen/_10sdp"
+                tools:ignore="Autofill" />
+
+            <ImageView
+                android:id="@+id/iv_pass_show_emp"
+                android:layout_width="@dimen/_23sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="6dp"
+                android:src="@drawable/pwdhide_nw" />
+        </RelativeLayout>
+
+        <!-- Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:gravity="center_vertical">
+
+            <!-- Cancel -->
+            <TextView
+                android:id="@+id/btn_back"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:text="@string/Cancel"
+                android:fontFamily="@font/inter_semibold"
+                android:textColor="#484848"
+                android:textSize="@dimen/_11sdp"
+                android:gravity="center"
+                android:padding="0dp"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:background="@drawable/bg_button_cancel"/>
+
+            <!-- Space -->
+            <View
+                android:layout_width="14dp"
+                android:layout_height="match_parent"/>
+
+            <!-- Confirm -->
+            <Button
+                android:id="@+id/btn_confirm_employee"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_blue"
+                android:text="@string/confirm"
+                android:fontFamily="@font/inter_semibold"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:elevation="0dp"
+                android:stateListAnimator="@null"
+                android:minHeight="0dp"
+                android:padding="0dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
+
+    </RelativeLayout>

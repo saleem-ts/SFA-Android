@@ -1,0 +1,283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fieldservice.servicerequest.closedrequest.ClosedRequestActivity">
+
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+    <View
+        android:id="@+id/view_middle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true" />
+    <RelativeLayout
+        android:id="@+id/rl_asset_type_previous_service"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_below="@+id/abl_customer_selection">
+
+        <TextView
+            android:id="@+id/asset_serial_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:textAlignment="viewStart"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:textColor="@color/grey_three"
+            android:text="@string/asset_serial_no"/>
+
+
+        <TextView
+            android:id="@+id/tv_asset_serial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/asset_serial_text"
+            android:layout_alignParentStart="true"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="dsgs"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:id="@+id/tv_asset"
+            android:layout_below="@+id/tv_asset_serial"
+            android:textAlignment="viewStart"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="@color/grey_three"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text="@string/asset_type"/>
+
+        <TextView
+            android:id="@+id/tv_assetname"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_asset"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="lg4337 Star Direct Cool"
+            android:textAlignment="viewStart"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="bold"/>
+
+<!--        <TextView-->
+<!--            android:id="@+id/asset_serial_text"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignParentStart="true"-->
+<!--            android:textAlignment="viewStart"-->
+<!--            android:fontFamily="@font/segoe_ui_regular"-->
+<!--            android:textSize="@dimen/_10sdp"-->
+<!--            android:textColor="@color/grey_three"-->
+<!--            android:text="@string/Asset"/>-->
+
+
+<!--        <TextView-->
+<!--            android:id="@+id/tv_asset_serial"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_below="@+id/asset_serial_text"-->
+<!--            android:layout_alignParentStart="true"-->
+<!--            android:fontFamily="@font/segoe_ui_regular"-->
+<!--            android:text="dsgs"-->
+<!--            android:textColor="@color/grey_four"-->
+<!--            android:textSize="@dimen/_11sdp"-->
+<!--            android:textStyle="bold" />-->
+
+    </RelativeLayout>
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_start_date"
+        android:layout_width="@dimen/_110sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_below="@+id/rl_asset_type_previous_service"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        app:cardCornerRadius="5dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/tv_start_date_invoice_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:hint="@string/from_date"
+                android:textColor="@color/grey_two"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/_9sdp" />
+            <ImageView
+                android:id="@+id/iv_start_date_invoice_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:src="@drawable/ic_calendar" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_end_date"
+        android:layout_width="@dimen/_110sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_below="@+id/rl_asset_type_previous_service"
+        android:layout_toEndOf="@+id/cv_start_date"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="5dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/tv_end_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:hint="@string/to_date"
+                android:textColor="@color/grey_two"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/_9sdp" />
+            <ImageView
+                android:id="@+id/iv_start_date_invoice_header1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:src="@drawable/ic_calendar" />
+
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_btn_add_retail_price"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_below="@+id/rl_asset_type_previous_service"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        android:elevation="@dimen/_8sdp"
+        app:cardCornerRadius="@dimen/_4sdp"
+        app:cardBackgroundColor="@color/blue_one">
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:rotationY="@integer/mirror_flip"
+                android:src="@drawable/rightarrow_w"/>
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+           <ImageView
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:layout_centerInParent="true"
+               android:src="@drawable/rightarrow_w"/>
+        </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/rl_newCollection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_below="@+id/cv_start_date">
+        <TextView
+            android:id="@+id/tv_service_request"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Service_Requests"
+            android:textColor="@color/grey_four"
+            android:textStyle="bold"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:textSize="@dimen/_9sdp"
+            android:fontFamily="@font/segoe_ui_regular"/>
+        <TextView
+            android:id="@+id/tv_service_request_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:layout_alignParentEnd="true"
+            android:textColor="@color/grey_four"
+            android:textStyle="bold"
+            android:textSize="@dimen/_9sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            />
+    </RelativeLayout>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_items"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_newCollection"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_3sdp"
+        android:orientation="vertical">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+    <TextView
+        android:id="@+id/tv_no_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_centerInParent="true"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/No_data_available"
+        android:gravity="center_horizontal"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+</RelativeLayout>

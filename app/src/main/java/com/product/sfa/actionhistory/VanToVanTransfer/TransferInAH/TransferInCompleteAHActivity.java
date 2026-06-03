@@ -1,0 +1,715 @@
+package com.product.sfa.actionhistory.VanToVanTransfer.TransferInAH;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
+
+import com.product.sfa.FilterActivity;
+import com.product.sfa.R;
+import com.product.sfa.actionhistory.VanToVanTransfer.batch.TransferInAHBatchActivity;
+import com.product.sfa.actionhistory.VanToVanTransfer.serial.TransferInAHSerialActivity;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.Serial.TransferInSerialActivity;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.TRINBatch.BatchListner;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.TRINBatch.TRINBatchArrayList;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.TempTrIntBatchTableAdapter;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.TransferInCompleteAHAdapter;
+import com.product.sfa.inventory.VanToVanTransfer.TransferIn.VanTransferDataModel;
+import com.product.sfa.utils.CheckNetworkStatus;
+import com.product.sfa.utils.DismissKeyboard;
+import com.product.sfa.utils.LogFile;
+import com.product.sfa.utils.ProgressBar;
+import com.product.sfa.utils.customalertdialog.CustomAlertDialog;
+import com.product.sfa.utils.multilanguage.AppCompact;
+import com.product.sfa.utils.multilanguage.LanguageManager;
+import com.product.sfa.utils.spinner.SpinnerAdapter;
+import com.product.sfa.utils.spinner.SpinnerDataModel;
+import com.product.sfa.utils.sqlite.adapter.FilterDataModel;
+import com.product.sfa.utils.sqlite.adapter.FilterTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.StockTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.TransferInDetailTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.TransferInHeaderTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.CategoryTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.ItemsUOMTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.RouteItemsSelUOMTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.RouteItemsTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.SubCategoryTableAdapter;
+import com.product.sfa.utils.sqlite.model.CategoryDataModel;
+import com.product.sfa.utils.sqlite.model.SubCategoryDataModel;
+import com.product.sfa.utils.volley.Constants;
+import com.product.sfa.utils.volley.CustomVolleyRequest;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.product.sfa.utils.MyApplication.URLNEW;
+import static com.product.sfa.utils.volley.Constants.vanToVanTransferCompletedDetailNwTag;
+
+public class TransferInCompleteAHActivity extends AppCompact implements  CustomAlertDialog.OnAlertButtonClickListeners,CustomVolleyRequest.OnCustomVolleyRequestCallBack, BatchListner {
+
+    TextView tvAppBarTitle, tvRoute,tv_head,tvNoData,tvDate,tvCode;
+    EditText etSearch;
+    ImageView ivClear,ivFilter,ivDot;
+    View inventView;
+    RecyclerView rvItems;
+    RelativeLayout rl_Back;
+    TransferInCompleteAHAdapter transferInCompleteAdapter;
+    Button btnComplete;
+    //private ArrayList<VanTransferDataModel> TransferInDetailList = new ArrayList<>();
+    private ArrayList<VanTransferDataModel> TrInDetailCmpltList = new ArrayList<>();
+    private ArrayList<TRINBatchArrayList> batchArray = new ArrayList<>();
+
+    private LogFile logFile;
+    String TransferCode,route,Status,date,routeName;
+    ProgressBar progressBar;
+    RelativeLayout rlButton;
+    int pkey;
+
+    Handler handler = new Handler();
+
+    LanguageManager languageManager;
+    private Spinner categorySpinner, subCatSpinner;
+    SpinnerAdapter categoryAdapter, subCatAdapter;
+    private ArrayList<SpinnerDataModel> categoryList;
+    private ArrayList<SpinnerDataModel> subCatList;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        try{
+            super.onCreate(savedInstanceState);
+            StockTableAdapter.init(this);
+            TransferInDetailTableAdapter.init(this);
+            TransferInHeaderTableAdapter.init(this);
+            RouteItemsSelUOMTableAdapter.init(this);
+            FilterTableAdapter.init(this);
+            CategoryTableAdapter.init(this);
+            SubCategoryTableAdapter.init(this);
+            ItemsUOMTableAdapter.init(this);
+            RouteItemsTableAdapter.init(this);
+            TempTrIntBatchTableAdapter.init(this);
+            setContentView(R.layout.activity_transfer_in_complete);
+            getIntentValues();
+            cast();
+            initValuesToViews();
+            listners();
+            initItemsRecyclerView();
+            getItemDetailData();
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+    @Override
+    public void onResume() {
+        super.onResume();
+    }
+    public void onBackPressed()
+    {
+        FilterTableAdapter.clearAllFiltersForPage("TrInCmplt");
+        {
+            finish();
+        }
+    }
+    private void getIntentValues() {
+        TransferCode = getIntent().getStringExtra("TransferCode");
+        route = getIntent().getStringExtra("route");
+        Status = getIntent().getStringExtra("Status");
+        date = getIntent().getStringExtra("date");
+        routeName = getIntent().getStringExtra("routeName");
+    }
+
+    private void cast() {
+
+        inventView =findViewById(R.id.abl_customer_selection);
+        tvAppBarTitle=inventView.findViewById(R.id.tv_activity_title);
+        rl_Back=inventView.findViewById(R.id.rl_back);
+        rvItems=findViewById(R.id.rv_items_transfer_in_detail_activity);
+        tvRoute=findViewById(R.id.sp_select_item_return);
+        btnComplete = findViewById(R.id.btn_confirm_transfer_out_activity);
+        rlButton = findViewById(R.id.rl_button_transfer_out_activity);
+        etSearch = findViewById(R.id.et_search_transfer_out_activity);
+        ivClear = findViewById(R.id.iv_clear_transfer_out_activity);
+        ivFilter = findViewById(R.id.iv_filter_Transfer_out_Activity);
+        ivDot = findViewById(R.id.iv_greendot_transfer_out_activity);
+        languageManager = new LanguageManager(this);
+        new DismissKeyboard(this, findViewById(R.id.rl_transfer_in_detail_activity));
+        tvNoData = findViewById(R.id.tv_nodata_transfer_out_activity);
+        tv_head = findViewById(R.id.tv_currstock);
+        progressBar = new ProgressBar(this);
+        categorySpinner = findViewById(R.id.sp_categories);
+        subCatSpinner = findViewById(R.id.sp_sub_categories);
+        tvDate=findViewById(R.id.tv_date);
+        tvCode=findViewById(R.id.tv_code);
+
+    }
+
+    private void initValuesToViews() {
+
+        tvAppBarTitle.setText(getResources().getString(R.string.Ah_Trasfer_In));
+        tvRoute.setText(route);
+        tvRoute.setText(getResources().getString(R.string.FromRoute)+" : "+route+ " ( " +routeName+" ) ");
+        tvDate.setText(date);
+        tvCode.setText(TransferCode);
+
+        if(Status.equals("RM") || Status.equals("SJ") || Status.equals("RC") ){
+            if(Status.equals("RC") ){
+                tv_head.setText(R.string.Tran_In_Qty);
+            }
+            rlButton.setVisibility(View.GONE);
+        }
+
+
+    }
+    private void getItemDetailData() {
+//        ArrayList<VanTransferDataModel> list = new ArrayList<>();
+//        list.addAll(TransferInDetailTableAdapter.getAllTransferInDetailData(TransferCode));
+//        for(int i=0;i< list.size();i++)
+//        {
+//
+//            VanTransferDataModel model = new VanTransferDataModel();
+//            model.setItemID(list.get(i).getItemCode());
+//            model.setItemCode(RouteItemsTableAdapter.getSingleItemCode(list.get(i).getItemCode()));
+//            if (languageManager.getLang().equals("en")) {
+//                model.setItemName(RouteItemsTableAdapter.getSingleItemName(list.get(i).getItemCode()));
+//            }else {
+//                model.setItemName(RouteItemsTableAdapter.getSingleArabicItemName(list.get(i).getItemCode()));
+//            }
+//            model.setCatId(RouteItemsTableAdapter.getCatIdByPrdId(list.get(i).getItemCode()));
+//            model.setSubCatId(RouteItemsTableAdapter.getSubCatIdByPrdId(list.get(i).getItemCode()));
+//            model.setHUOM(list.get(i).getHUOM());
+//            model.setHUOMName(ItemsUOMTableAdapter.getSingleUomName(list.get(i).getHUOM()));
+//            if (list.get(i).getHQty().equals("")){
+//                model.setHQty("0");
+//            }else{
+//                model.setHQty(list.get(i).getHQty());
+//            }
+//            model.setLUOM(list.get(i).getLUOM());
+//            model.setLUOMName(ItemsUOMTableAdapter.getSingleUomName(list.get(i).getLUOM()));
+//            if (list.get(i).getLQty().equals("")){
+//                model.setLQty("0");
+//            }
+//            else{
+//                model.setLQty(list.get(i).getLQty());
+//            }
+//
+//                model.setAdjQty(list.get(i).getAdjQty());
+//
+//                model.setLAdjQty(list.get(i).getLAdjQty());
+//
+//            model.setIndex(i);
+//            //model.setTransferCode(headID);  "ItemID" ,0
+//            //
+//            TrInDetailCmpltList.add(model);
+//        }
+//        transferInCompleteAdapter.notifyDataSetChanged();
+//        setCategorySpinner();
+        try{
+            CheckNetworkStatus status = new CheckNetworkStatus(getApplicationContext());
+            if (status.isConnected() != null) {
+                progressBar.setCancelable(false);
+                progressBar.show();
+                new CustomVolleyRequest.Builder()
+                        .with(this)
+                        .setUrl(URLNEW + Constants.vanToVanTransferCompletedDetailNwPHP)
+                        .setTag(vanToVanTransferCompletedDetailNwTag)
+                        .setListener(this)
+                        .setKeys(Constants.vanToVanTransferCompletedDetailNwKeys)
+                        .setValues(new String[]{ TransferCode , getString(R.string.datakey)})
+                        .setSupplementary(null)
+                        .setLogfile(true)
+                        .start();
+    //        }
+            }else {
+                showAlertDialog(getResources().getString(R.string.alert),getResources().getString(R.string.No_internet_connection),
+                        getResources().getString(R.string.ok),"","",null);
+            }
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+
+
+    private void listners() {
+        try{
+            rl_Back.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    FilterTableAdapter.clearAllFiltersForPage("TrInCmplt");
+                    finish();
+                }
+            });
+            btnComplete.setOnClickListener(view -> {
+                showAlertDialog(getResources().getString(R.string.alert),  getResources().getString(R.string.Do_you_want_to_complete), getResources().getString(R.string.yes), getResources().getString(R.string.no), "Complete", null);
+            });
+
+            etSearch.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                }
+
+                @Override
+                public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                    if (etSearch.getText().length() > 0) {
+                        ivClear.setVisibility(View.VISIBLE);
+                    } else {
+                        ivClear.setVisibility(View.INVISIBLE);
+                    }
+                }
+
+                @Override
+                public void afterTextChanged(Editable editable) {
+                    transferInCompleteAdapter.updateList(filter(editable.toString().toLowerCase()));
+                    if (etSearch.getText().length() > 0) {
+                        ivClear.setVisibility(View.VISIBLE);
+                    } else {
+                        ivClear.setVisibility(View.INVISIBLE);
+                    }
+                }
+
+            });
+            ivClear.setOnClickListener(view -> {
+                etSearch.setText("");
+            });
+
+            ivFilter.setOnClickListener(v -> {
+                //dl_filter.openDrawer(GravityCompat.END);
+                Intent intent = new Intent(this, FilterActivity.class);
+                intent.putExtra("fromPage", "TrInCmplt");
+                intent.putExtra("customer_id", "0");
+                intent.putExtra("transaction_id", "0");
+                startActivity(intent);
+
+            });
+
+            categorySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    setsubCatSpinner();
+
+                    spinnerFilter(categoryList.get(position).getId(), "");
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+
+                }
+            });
+
+            subCatSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    spinnerFilter(categoryList.get(categorySpinner.getSelectedItemPosition()).getId(), subCatList.get(position).getId());
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+
+                }
+            });
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+
+    }
+
+    private void setCategorySpinner() {
+        try{
+            categoryList = new ArrayList<>();
+            ArrayList<CategoryDataModel> cateList = CategoryTableAdapter.getAllCategoryItems();
+            SpinnerDataModel dataModel = new SpinnerDataModel();
+            dataModel.setId("0");
+            dataModel.setName(getResources().getString(R.string.all_category));
+            categoryList.add(dataModel);
+            for (int i = 0; i < cateList.size(); i++) {
+                SpinnerDataModel data = new SpinnerDataModel();
+                data.setId(cateList.get(i).getId());
+                if (languageManager.getLang().equals("en")) {
+                    data.setName(cateList.get(i).getName());
+                } else if (languageManager.getLang().equals("ar")) {
+                    data.setName(cateList.get(i).getCatArabicName());
+                }
+                categoryList.add(data);
+            }
+
+            categoryAdapter = new SpinnerAdapter(TransferInCompleteAHActivity.this, categoryList);
+            categorySpinner.setAdapter(categoryAdapter);
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+
+    }
+
+    private void setsubCatSpinner() {
+        try{
+            subCatList = new ArrayList<>();
+            ArrayList<SubCategoryDataModel> subCateList = SubCategoryTableAdapter.getAllSubCatWithCatID(categoryList.get(categorySpinner.getSelectedItemPosition()).getId());
+            SpinnerDataModel dataModel = new SpinnerDataModel();
+            dataModel.setId("0");
+            dataModel.setName(getResources().getString(R.string.all_Subcategory));
+            subCatList.add(dataModel);
+            for (int i = 0; i < subCateList.size(); i++) {
+                SpinnerDataModel data = new SpinnerDataModel();
+                data.setId(subCateList.get(i).getId());
+                if (languageManager.getLang().equals("en")) {
+                    data.setName(subCateList.get(i).getName());
+                } else if (languageManager.getLang().equals("ar")) {
+                    data.setName(subCateList.get(i).getSubArabicName());
+                }
+                subCatList.add(data);
+            }
+
+            subCatAdapter = new SpinnerAdapter(TransferInCompleteAHActivity.this, subCatList);
+            subCatSpinner.setAdapter(subCatAdapter);
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(getResources().getString(R.string.alert), fullMessage, getResources().getString(R.string.ok), "", "","");
+        }
+    }
+
+    private void spinnerFilter(String catId, String subCatId) {
+        ArrayList<VanTransferDataModel> list = new ArrayList<>();
+        for (int i = 0; i < TrInDetailCmpltList.size(); i++) {
+            VanTransferDataModel model = TrInDetailCmpltList.get(i);
+            if (catId.equals("0") && (subCatId.equals("") || subCatId.equals("0"))) {
+                list.add(model);
+            }else if(!(catId.equals("0")) && (subCatId.equals("") || subCatId.equals("0"))){
+                if (catId.equals(model.getCatId())) {
+                    list.add(model);
+                }
+            } else if (!(catId.equals("") && (subCatId.equals("") || subCatId.equals("0")))) {
+                if (catId.equals(model.getCatId()) && subCatId.equals(model.getSubCatId())) {
+                    list.add(model);
+                }
+            }
+        }
+        transferInCompleteAdapter.updateList(list);
+        if (progressBar.isShowing()) {
+            progressBar.dismiss();
+        }
+        if (list.size() == 0) {
+            tvNoData.setVisibility(View.VISIBLE);
+        } else {
+            tvNoData.setVisibility(View.GONE);
+        }
+    }
+
+
+    private void filteredData() {
+
+        if (FilterTableAdapter.getAllFiltersForPage("TrInCmplt", getString(R.string.flt_type_cat)).size() > 0 ||
+                FilterTableAdapter.getAllFiltersForPage("TrInCmplt", getString(R.string.flt_type_subcat)).size() > 0) {
+            ArrayList<VanTransferDataModel> list = new ArrayList<>();
+            for (int i = 0; i < TrInDetailCmpltList.size(); i++) {
+                VanTransferDataModel model = TrInDetailCmpltList.get(i);
+                if (isCategoryExists(model.getCatId()) && isSubCategoryExists(model.getSubCatId())) {
+                    list.add(model);
+                }
+            }
+            transferInCompleteAdapter.updateList(list);
+            if (progressBar.isShowing()) {
+                progressBar.dismiss();
+            }
+            if (list.size() == 0) {
+               // tvNoData.setVisibility(View.VISIBLE);
+            } else {
+                //tvNoData.setVisibility(View.GONE);
+            }
+            ivDot.setVisibility(View.VISIBLE);
+        }
+        else {
+            transferInCompleteAdapter.updateList(TrInDetailCmpltList);
+            if (progressBar.isShowing()) {
+                progressBar.dismiss();
+            }
+            if(TrInDetailCmpltList.size() == 0){
+                //  tvNoData.setVisibility(View.VISIBLE);
+            }else{
+                tvNoData.setVisibility(View.GONE);
+            }
+            //  ivDot.setVisibility(View.INVISIBLE);
+
+        }
+
+    }
+
+    private Boolean isCategoryExists(String catID) {
+
+        ArrayList<FilterDataModel> filterCatData = FilterTableAdapter.getAllFiltersForPage("TrInCmplt", getString(R.string.flt_type_cat));
+        for (int i = 0; i < filterCatData.size(); i++) {
+            if (filterCatData.get(i).getFltID().equals(catID)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private Boolean isSubCategoryExists(String subCatID) {
+        ArrayList<FilterDataModel> filterSubCatData = FilterTableAdapter.getAllFiltersForPage("TrInCmplt", getString(R.string.flt_type_subcat));
+        for (int i = 0; i < filterSubCatData.size(); i++) {
+            if (filterSubCatData.get(i).getFltID().equals(subCatID)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public ArrayList<VanTransferDataModel> filter(String searchKey) {
+        ArrayList<VanTransferDataModel> list = new ArrayList<>();
+        for (int i = 0; i < TrInDetailCmpltList.size(); i++) {
+            VanTransferDataModel model = TrInDetailCmpltList.get(i);
+            if (model.getItemName().toLowerCase().contains(searchKey) || model.getItemID().toLowerCase().contains(searchKey)) {
+                list.add(model);
+            }
+        }
+        return list;
+    }
+
+    private void showAlertDialog(String title, String description, String positiveBtn, String negativeBtn, String tag, Object supplementaryValues) {
+        new CustomAlertDialog.Builder()
+                .with(this)
+                .setTitle(title)
+                .setDescription(description)
+                .setPositiveButtonText(positiveBtn)
+                .setNegativeButtonText(negativeBtn)
+                .setSupplementValues(supplementaryValues)
+                .setTag(tag)
+                .setListener(this)
+                .isCancelable(false)
+                .show();
+    }
+
+    private void initItemsRecyclerView() {
+
+        rvItems= findViewById(R.id.rv_items_transfer_in_detail_activity);
+        SimpleItemAnimator itemAnimator = (SimpleItemAnimator) rvItems.getItemAnimator();
+        itemAnimator.setSupportsChangeAnimations(false);
+        setCustomerLayoutManager();
+        transferInCompleteAdapter= new TransferInCompleteAHAdapter( this, TrInDetailCmpltList,Status);
+        // transferInCompleteAdapter= new TransferInDetailAdapter( this, TrInDetailLIst);
+        rvItems.setAdapter( transferInCompleteAdapter);
+
+    }
+    private void setCustomerLayoutManager() {
+        rvItems.setLayoutManager(
+                new LinearLayoutManager(
+                        this,
+                        LinearLayoutManager.VERTICAL,
+                        false
+                )
+        );
+    }
+    @Override
+    public void onBatchClick(int index) {
+        if (RouteItemsTableAdapter.getSpec(TrInDetailCmpltList.get(index).getItemID()).equals("Y")) {
+            Intent intent = new Intent(this, TransferInAHBatchActivity.class);
+            intent.putExtra("page", "addNew");
+            intent.putExtra("ItemCode", TrInDetailCmpltList.get(index).getItemCode());
+            intent.putExtra("ItemID", TrInDetailCmpltList.get(index).getItemID());
+            intent.putExtra("ItemName", TrInDetailCmpltList.get(index).getItemName());
+            intent.putExtra("currHQty", TrInDetailCmpltList.get(index).getHQty());
+            intent.putExtra("currLQty", TrInDetailCmpltList.get(index).getLQty());
+            intent.putExtra("currHUom", TrInDetailCmpltList.get(index).getHUOM());
+            intent.putExtra("currLUom", TrInDetailCmpltList.get(index).getLUOM());
+            intent.putExtra("confirmHqty", TrInDetailCmpltList.get(index).getCsQty());
+            intent.putExtra("confirmLQty", TrInDetailCmpltList.get(index).getPcQty());
+            intent.putExtra("confirmHUom", TrInDetailCmpltList.get(index).getConfirmHUomId());
+            intent.putExtra("confirmLUom", TrInDetailCmpltList.get(index).getConfirmLUomId());
+            intent.putExtra("index", String.valueOf(index));
+            intent.putExtra("transferID", "");
+            intent.putExtra("transDate", "");
+            intent.putExtra("transStatus", Status);
+            intent.putExtra("routeName", "");
+            //  startActivity(intent);
+
+            startActivityForResult(intent, 1);
+        }
+        if (RouteItemsTableAdapter.getSpec(TrInDetailCmpltList.get(index).getItemID()).equals("S")) {
+            Intent intent = new Intent(this, TransferInAHSerialActivity.class);
+            intent.putExtra("page", "addNew");
+
+            intent.putExtra("ItemCode", TrInDetailCmpltList.get(index).getItemCode());
+            intent.putExtra("ItemID", TrInDetailCmpltList.get(index).getItemID());
+            intent.putExtra("ItemName", TrInDetailCmpltList.get(index).getItemName());
+            intent.putExtra("currHQty", TrInDetailCmpltList.get(index).getHQty());
+            intent.putExtra("currLQty", TrInDetailCmpltList.get(index).getLQty());
+            intent.putExtra("currHUom", TrInDetailCmpltList.get(index).getHUOM());
+            intent.putExtra("currLUom", TrInDetailCmpltList.get(index).getLUOM());
+            intent.putExtra("confirmHqty", TrInDetailCmpltList.get(index).getCsQty());
+            intent.putExtra("confirmLQty", TrInDetailCmpltList.get(index).getPcQty());
+            intent.putExtra("confirmHUom", TrInDetailCmpltList.get(index).getConfirmHUomId());
+            intent.putExtra("confirmLUom", TrInDetailCmpltList.get(index).getConfirmLUomId());
+            intent.putExtra("index", String.valueOf(index));
+            intent.putExtra("transferID", "");
+            intent.putExtra("transDate", "");
+            intent.putExtra("transStatus", Status);
+            intent.putExtra("routeName", "");
+            intent.putExtra("frompage", "complete");
+            //  startActivity(intent);
+
+            startActivityForResult(intent, 1);
+        }
+    }
+
+    @Override
+    public void updateTotalDecimal() {
+
+    }
+
+
+
+
+
+    @Override
+    public void onAlertPositiveButtonClicked(Object tag, Object supplementaryValues) {
+
+
+    }
+
+    @Override
+    public void onAlertNegativeButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+
+
+    @Override
+    public void onVolleySuccessEventListener(String response, String[] keys, String[] values, Object tag, Object supplementary, String url) {
+        switch (String.valueOf(tag)) {
+            case vanToVanTransferCompletedDetailNwTag: {
+                try {
+                    if (response.contains(Constants.JSON_NO_DATA)) {
+                        if (progressBar.isShowing() && !isFinishing()) {
+                            progressBar.dismiss();
+                        }
+                        if (logFile != null) {
+                            logFile.generateHeadLineLog(vanToVanTransferCompletedDetailNwTag);
+                            logFile.generateKeyValueLog("Response", response);
+                        }
+                        break;
+                    }
+
+                    tvNoData.setVisibility(View.GONE);
+                    if (progressBar.isShowing() && !isFinishing()) {
+                        progressBar.dismiss();
+                    }
+
+                    String[][] res = CustomVolleyRequest.returnResponse(
+                            response,
+                            Constants.vanToVanTransferCompletedDetailNwJson,
+                            Constants.JSON_ARRAY_RESULT
+                    );
+
+                    if (res.length > 0) {
+                        List<VanTransferDataModel> transferDataList = new ArrayList<>();
+                        List<TRINBatchArrayList> batchDataList = new ArrayList<>();
+
+                        for (String[] item : res) {
+                            VanTransferDataModel model = new VanTransferDataModel();
+                            model.setItemID(item[0]);
+                            model.setItemCode(RouteItemsTableAdapter.getSingleItemCode(item[0]));
+                            model.setItemName(languageManager.getLang().equals("en")
+                                    ? RouteItemsTableAdapter.getSingleItemName(item[0])
+                                    : RouteItemsTableAdapter.getSingleArabicItemName(item[0])
+                            );
+                            model.setCatId(RouteItemsTableAdapter.getCatIdByPrdId(item[0]));
+                            model.setSubCatId(RouteItemsTableAdapter.getSubCatIdByPrdId(item[0]));
+                            model.setHUOM(item[1]);
+                            model.setHUOMName(ItemsUOMTableAdapter.getSingleUomName(item[1]));
+                            model.setHQty(item[2].isEmpty() ? "0" : item[2]);
+                            model.setLUOM(item[3]);
+                            model.setLUOMName(ItemsUOMTableAdapter.getSingleUomName(item[3]));
+                            model.setLQty(item[4].isEmpty() ? "0" : item[4]);
+                            model.setCsQty(item[6].isEmpty() ? "0" : item[6]);
+                            model.setConfirmHUOM(item[6].isEmpty() ? "-" : ItemsUOMTableAdapter.getSingleUomName(item[5]));
+                            model.setConfirmHUomId(item[5].isEmpty() ? "0" : item[5]);
+                            model.setPcQty(item[8].isEmpty() ? "0" : item[8]);
+                            model.setConfirmLUOM(item[8].isEmpty() ? "-" : ItemsUOMTableAdapter.getSingleUomName(item[7]));
+                            model.setConfirmLUomId(item[7].isEmpty() ? "0" : item[7]);
+                            model.setAdjQty(item[9].isEmpty() ? "0" : item[9]);
+                            model.setAdjHUOM(item[9].isEmpty() ? "-" : ItemsUOMTableAdapter.getSingleUomName(item[12]));
+                            model.setLAdjQty(item[10].isEmpty() ? "0" : item[10]);
+                            model.setAdjLUOM(item[10].isEmpty() ? "-" : ItemsUOMTableAdapter.getSingleUomName(item[13]));
+                            model.setIndex(transferDataList.size());
+                            transferDataList.add(model);
+
+                            if (!item[11].isEmpty()) {
+                                String batchJson = "{\"VanToVanBatch\":" + item[11] + "}";
+                                String[][] batchRes = CustomVolleyRequest.returnResponse(
+                                        batchJson,
+                                        Constants.vanToVanTransferCompletedDetailBatchNwJson,
+                                        Constants.JSON_ARRAY_BATCH_DETAIL_VAN
+                                );
+
+                                for (String[] batchItem : batchRes) {
+                                    TRINBatchArrayList batch = new TRINBatchArrayList();
+                                    batch.setDln_id(TransferCode);
+                                    batch.setItemId(batchItem[6]);
+                                    batch.setBatchId(batchItem[7]);
+                                    batch.setBatchNumber(batchItem[0]);
+                                    batch.setBatch_Date(batchItem[1]);
+                                    batch.setBatch_Uom(batchItem[2]);
+                                    batch.setSysQty(batchItem[3]);
+                                    batch.setChecked("Y");
+                                    batch.setAdjQty(batchItem[4].isEmpty() ? "0" : batchItem[4]);
+                                    batch.setLiQty(batchItem[5].isEmpty() || batchItem[5].equals("0") ? batchItem[3] : batchItem[5]);
+                                    batchDataList.add(batch);
+                                }
+                            }
+                        }
+
+                        TrInDetailCmpltList.addAll(transferDataList);
+                        batchArray.addAll(batchDataList);
+                        TempTrIntBatchTableAdapter.insertAllBatchData(batchArray);
+                        transferInCompleteAdapter.notifyDataSetChanged();
+                        setCategorySpinner();
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    if (logFile != null) {
+                        logFile.generateHeadLineLog("van to van transfer batch details php : " + Constants.vanToVanTransferCompletedDetailNwPHP);
+                        logFile.generateKeyValueLog("response", response);
+                        logFile.generateKeyValueLog("exception", e.toString());
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    @Override
+    public void onVolleyErrorEventListener(String errorMessage, String[] keys, String[] values, Object tag, Object supplementary, String url) {
+
+    }
+}

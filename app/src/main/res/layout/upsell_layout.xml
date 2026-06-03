@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/upsellHead"
+    android:layout_margin="@dimen/_10sdp"
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:background="@drawable/bg_card_border">
+
+        <RelativeLayout
+            android:id="@+id/upsellHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/_5sdp"
+            android:paddingEnd="@dimen/_5sdp"
+            android:paddingBottom="@dimen/_12sdp">
+
+            <!-- 1) UPSELL (top-left small label) -->
+            <TextView
+                android:id="@+id/tvUpsell"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/upsell"
+                android:textSize="@dimen/_10sdp"
+                android:includeFontPadding="false"
+                android:textColor="#6B7280"
+                 android:fontFamily="@font/inter_bold"/>
+
+            <!-- 2) Opportunities today (main title, below UPSELL) -->
+            <TextView
+                android:id="@+id/tvOpportunities"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvUpsell"
+                android:layout_alignParentStart="true"
+                android:text="@string/opportunities_today"
+                android:textSize="@dimen/_12sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/inter_bold"
+                android:textColor="#000000"/>
+
+            <!-- 3) Based on last 90 days (right side aligned with the main title line) -->
+            <TextView
+                android:id="@+id/tvBasedOn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="@string/based_90_days"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:textSize="@dimen/_10sdp"
+                android:includeFontPadding="false"
+                android:textColor="#9CA3AF"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+        </RelativeLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvUpsell"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_below="@+id/upsellHeader"
+
+            />
+
+
+
+
+
+    </RelativeLayout>
+</RelativeLayout>

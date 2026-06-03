@@ -1,0 +1,4 @@
+package com.product.sfa.merchandising.schedulereturnrequest.CompletedRequests.ScheduleReturnRequestWOInvoiceDetail;
+
+public class ScheduledReturnRequestWOIVMultipleUomAdapter {
+}

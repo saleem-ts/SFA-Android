@@ -1,0 +1,303 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/kpi_boarders_bg">
+
+    <TextView
+        android:id="@+id/tv_label_time_duration_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:fontFamily="@font/inter_medium"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="#000000"
+        android:text="@string/time_duration" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_label_time_duration_report"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/li_duration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:orientation="vertical"
+            tools:ignore="UselessParent">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RelativeLayout
+                    android:id="@+id/rl_total_time_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_alignParentStart="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_4sdp">
+
+                    <LinearLayout
+                        android:id="@+id/li_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="12dp"
+                        android:background="@color/transparent"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_total_time_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/total_time_duration"
+                            android:textColor="@color/grey_four"
+                            android:textSize="12sp"
+                            tools:ignore="RelativeOverlap" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:background="@color/transparent"
+                            android:layoutDirection="ltr"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_total_time_hr_value"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="0"
+                                android:textColor="@color/grey_four"
+                                android:textSize="15sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="@string/hrs"
+                                android:visibility="gone"
+                                android:textColor="@color/grey_four"
+                                android:textSize="15sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:visibility="gone"
+                                android:id="@+id/tv_total_time_min_value"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="00"
+                                android:textColor="@color/grey_four"
+                                android:textSize="15sp"
+                                tools:ignore="RelativeOverlap" />
+
+                            <TextView
+                                android:visibility="gone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="@string/mins"
+                                android:textColor="@color/grey_four"
+                                android:textSize="15sp"
+                                tools:ignore="RelativeOverlap" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/ll_view_timeline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/transparent"
+                        android:layoutDirection="ltr"
+                        android:layout_alignParentEnd="true"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/tv_timeline"
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_marginTop="@dimen/_20sdp"
+                            android:rotationY="@integer/mirror_flip"
+                            android:src="@drawable/timeline"
+                            android:layout_marginEnd="@dimen/_minus5sdp"
+                            tools:ignore="RelativeOverlap" />
+                        <TextView
+                            android:id="@+id/tv_view_target_goal_report"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_3sdp"
+                            android:layout_toStartOf="@+id/tv_arrow"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:paddingStart="@dimen/_10sdp"
+                            android:paddingBottom="@dimen/_16sdp"
+                            android:text="@string/View_Timeline"
+                            android:textColor="#246AC5"
+                            android:layout_marginTop="@dimen/_22sdp"
+                            android:textSize="@dimen/_8sdp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="RelativeOverlap" />
+
+                        <ImageView
+                            android:id="@+id/tv_arrow"
+                            android:layout_width="@dimen/_8sdp"
+                            android:layout_height="@dimen/_8sdp"
+                            android:layout_marginTop="@dimen/_25sdp"
+                            android:rotationY="@integer/mirror_flip"
+                            android:src="@drawable/expand_arrow"
+                            tools:ignore="RelativeOverlap" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/li_timeline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/transparent"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                       >
+
+                        <ImageView
+                            android:id="@+id/iv_view_timeline"
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/timeline"
+                            android:textColor="@color/grey_four" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/View_Timeline"
+                            android:textColor="@color/blue"
+                            android:textSize="12sp"
+                            tools:ignore="RelativeOverlap" />
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0.05dp"
+                android:background="@color/grey_one" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp">
+
+                <View
+                    android:id="@+id/view_ar_middle1"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true" />
+
+                <RelativeLayout
+                    android:id="@+id/rl_start_day_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_gravity="center_vertical"
+
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:layout_toStartOf="@+id/view_ar_middle1">
+
+
+                    <TextView
+                        android:id="@+id/tv_start_day_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/start_day"
+                        android:textColor="@color/grey_four"
+                        android:textSize="12sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <TextView
+                        android:id="@+id/tv_start_day_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_start_day_title"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginStart="12dp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="0:00 AM"
+                        android:textColor="@color/grey_four"
+                        android:textSize="15sp"
+                        tools:ignore="RelativeOverlap" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_customer_spend_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toEndOf="@+id/view_ar_middle1"
+                    android:paddingBottom="@dimen/_8sdp">
+
+                    <TextView
+                        android:id="@+id/tv_customer_spend_time_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="end"
+                        android:text="@string/spend_with_customer"
+                        android:textColor="@color/grey_four"
+                        android:textSize="12sp"
+                        tools:ignore="RelativeOverlap" />
+
+                    <TextView
+                        android:id="@+id/tv_spend_time_customer_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_customer_spend_time_title"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginStart="12dp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="0hrs"
+                        android:textColor="@color/grey_four"
+                        android:textSize="15sp"
+                        tools:ignore="RelativeOverlap" />
+
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_sales_quotation"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_12sdp"
+    android:layout_marginStart="@dimen/_12sdp"
+    android:layout_marginBottom="@dimen/_5sdp"
+    >
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_salesorder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardUseCompatPadding="false">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_border"
+            >
+            <RelativeLayout
+                android:id="@+id/rl_salesorder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:layout_alignParentStart="true"
+                >
+                <RelativeLayout
+                    android:id="@+id/rl_image"
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    >
+                    <ImageView
+                        android:id="@+id/iv_slaeorder"
+                        android:layout_width="@dimen/_19sdp"
+                        android:layout_height="@dimen/_19sdp"
+                        android:src="@drawable/actionhistory"
+                        android:layout_centerVertical="true"
+                        android:layout_centerHorizontal="true"
+                        />
+                </RelativeLayout>
+                <TextView
+                    android:id="@+id/tv_salesorder_amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_3sdp"
+                    android:layout_toEndOf="@+id/rl_image"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/black1"
+                    android:text="6,000.00"
+                    android:textSize="@dimen/_14sdp" />
+                <TextView
+                    android:id="@+id/tv_salesorder_be_collected_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:padding="@dimen/_1sdp"
+                    android:text="@string/Sales_Order_Conversion"
+                    android:textColor="@color/black2"
+                    android:layout_below="@+id/tv_salesorder_amount"
+                    android:textSize="@dimen/_10sdp" />
+            </RelativeLayout>
+            <!-- Right: Quotation Section -->
+            <RelativeLayout
+                android:id="@+id/rl_quotation"
+                android:visibility="visible"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                >
+
+                <TextView
+                    android:id="@+id/tv_quotation_ratio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="1/6"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_centerHorizontal="true"
+                    />
+
+                <!-- Custom styled ProgressBar -->
+
+                <ProgressBar
+                    android:visibility="gone"
+                    android:layout_centerHorizontal="true"
+                    android:id="@+id/pb_quotation_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="80dp"
+                    android:layout_height="6dp"
+                    android:layout_below="@id/tv_quotation_ratio"
+                    android:layout_alignStart="@id/tv_quotation_ratio"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:progress="30"
+                    android:max="100"
+                    android:progressDrawable="@drawable/progress_quotation_bar" />
+
+
+                <TextView
+                    android:id="@+id/tv_quotation_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_below="@id/pb_quotation_progress"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/quotation_converted"
+                    android:textColor="@color/black2"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:textSize="@dimen/_10sdp" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

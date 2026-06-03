@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+
+    >
+    <RelativeLayout
+        android:id="@+id/rl_must_sell_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:background="@drawable/bg_card_border">
+
+        <TextView
+            android:id="@+id/tv_must_sell_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Must_sell"
+            android:textSize="12dp"
+            android:textColor="#9AA0A6"
+            android:fontFamily="@font/inter_medium"
+            />
+
+        <!-- Big text -->
+        <TextView
+            android:id="@+id/tv_must_sell_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2 SKUs"
+            android:textSize="16dp"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold"
+            android:layout_below="@id/tv_must_sell_title"
+            android:layout_marginTop="2dp" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/tv_must_sell_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="High margin"
+            android:textSize="@dimen/_8sdp"
+            android:textColor="#9AA0A6"
+            android:fontFamily="@font/inter_medium"
+            android:layout_below="@id/tv_must_sell_count"
+             />
+
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

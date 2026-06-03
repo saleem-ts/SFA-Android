@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include
+
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"
+        />
+
+    <TextView
+        android:id="@+id/tv_label_survey_report"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:fontFamily="@font/inter_bold"
+        android:text="@string/Survey"
+        android:visibility="gone"
+        tools:ignore="RelativeOverlap" />
+    <View
+        android:id="@+id/divider_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
+        android:background="@color/grey_light"
+        android:layout_below="@+id/abl_customer_selection"
+        />
+
+    <LinearLayout
+        android:id="@+id/ll_total_surveys"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/divider_bottom"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:orientation="vertical">
+
+
+        <RelativeLayout
+            android:id="@+id/rl_survey"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+            tools:ignore="UselessParent">
+
+            <ImageView
+                android:id="@+id/iv_order_item1"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:src="@drawable/survey"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_order_item1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:textSize="@dimen/_10sdp"
+                android:layout_toEndOf="@+id/iv_order_item1"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/Total_Surveys"
+                android:textColor="@color/grey_four"
+                tools:ignore="RelativeOverlap" />
+
+            <TextView
+                android:id="@+id/tv_survey_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:background="@color/transparent"
+                android:fontFamily="@font/inter_bold"
+                android:text="0"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                android:layout_toLeftOf="@+id/iv_total_survey_detail_button"
+                tools:ignore="RelativeOverlap" />
+            <ImageView
+                android:id="@+id/iv_total_survey_detail_button"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:padding="@dimen/_3sdp"
+                android:rotationY="@integer/mirror_flip"
+                android:src="@drawable/expand_arrow" />
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/ll_customer_requests_survey_report"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ll_total_surveys"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:orientation="vertical">
+
+
+        <RelativeLayout
+            android:id="@+id/rl_customer_requests_survey_report"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:background="@drawable/rectangle_rounded_corner_10dp_shadow"
+            tools:ignore="UselessParent">
+
+            <ImageView
+                android:id="@+id/iv_customer_requests_survey_report"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:src="@drawable/request"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_customer_requests_survey_report"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:textSize="@dimen/_10sdp"
+                android:layout_toEndOf="@+id/iv_customer_requests_survey_report"
+                android:background="@color/transparent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/cus_requests"
+                android:textColor="@color/grey_four"
+                tools:ignore="RelativeOverlap" />
+
+            <TextView
+                android:id="@+id/tv_count_customer_requests_survey_report"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:background="@color/transparent"
+                android:fontFamily="@font/inter_bold"
+                android:text="0"
+                android:layout_toLeftOf="@+id/iv_customer_request_detail_button"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                tools:ignore="RelativeOverlap" />
+
+            <ImageView
+                android:id="@+id/iv_customer_request_detail_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:padding="@dimen/_3sdp"
+                android:rotationY="@integer/mirror_flip"
+                android:src="@drawable/expand_arrow" />
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+
+</RelativeLayout>

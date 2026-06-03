@@ -1,0 +1,59 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="10dp"
+        android:background="@drawable/bg_card_border"
+       >
+
+        <!-- Horizontal container for dot + title -->
+        <LinearLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <View
+                android:id="@+id/dot_green"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/green_dot"/>
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Asset_requests"
+                android:textSize="@dimen/_8sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginStart="6dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/inter_bold"
+            android:layout_below="@id/headerLayout"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/_5sdp"/>
+
+        <TextView
+            android:id="@+id/tv_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 to deliver today"
+            android:textSize="@dimen/_8sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_below="@id/tv_count"
+            android:layout_marginTop="@dimen/_5sdp"/>
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:background="@drawable/bg_card_border"
+        android:id="@+id/rl_document_expires">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tv_document_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/document_expiry"
+            android:textSize="12dp"
+            android:textColor="#9AA0A6"
+            android:fontFamily="@font/inter_medium" />
+
+        <!-- Big text -->
+        <TextView
+            android:id="@+id/tv_days"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="in 0 days"
+            android:textSize="16dp"
+            android:textColor="#000000"
+            android:fontFamily="@font/inter_bold"
+            android:layout_below="@id/tv_document_title"
+            android:layout_marginTop="1dp" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/tv_document_cta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/renew_expiry"
+            android:textSize="12dp"
+            android:textColor="#A46E40"
+            android:fontFamily="@font/inter_medium"
+            android:layout_below="@id/tv_days"
+             />
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

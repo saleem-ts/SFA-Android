@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:id="@+id/rl_font_activity_parent">
+    <include
+        android:id="@+id/appbar"
+        layout="@layout/container_app_bar_layout"/>
+
+    <RelativeLayout
+        android:id="@+id/rl_font_activity"
+        android:layout_below="@id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp">
+        <RelativeLayout
+            android:id="@+id/rl_font_types"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+
+            <RelativeLayout
+                android:id="@+id/rl_font_types_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_25sdp">
+
+                <TextView
+                    android:id="@+id/tv_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/Route_code"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+
+                    />
+
+                <TextView
+                    android:id="@+id/tv_route_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_code"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:text=""
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_12sdp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/divider1_font_activity"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_below="@+id/rl_font_types_medium"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:background="@color/grey_light"
+                android:visibility="invisible"/>
+            <RelativeLayout
+                android:layout_marginTop="@dimen/_15sdp"
+                android:id="@+id/rl_font_type_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/divider1_font_activity"
+                >
+
+                <RelativeLayout
+                    android:id="@+id/rl_font_type_large_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_25sdp">
+
+                    <TextView
+                        android:id="@+id/tv_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Route_Name"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp"
+
+                        />
+
+                    <TextView
+                        android:id="@+id/tv_route_Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_name"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp" />
+
+
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_marginTop="@dimen/_15sdp"
+                android:id="@+id/divider2_Font_activity"
+                android:layout_below="@+id/rl_font_type_large"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/grey_light"
+                android:visibility="invisible"
+                />
+            <RelativeLayout
+                android:layout_marginTop="@dimen/_15sdp"
+                android:id="@+id/rl_font_qty_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/divider2_Font_activity"
+                >
+
+                <RelativeLayout
+                    android:id="@+id/rl_font_qty_large_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_25sdp">
+
+                    <TextView
+                        android:id="@+id/tv_type"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Route_Type"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp"
+
+                        />
+
+                    <TextView
+                        android:id="@+id/tv_route_type"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_type"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp" />
+
+
+                </RelativeLayout>
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_marginTop="@dimen/_15sdp"
+                android:id="@+id/divider5_Font_activity"
+                android:layout_below="@+id/rl_font_qty_large"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/grey_light"
+                android:visibility="invisible"
+                />
+            <RelativeLayout
+                android:layout_marginTop="@dimen/_15sdp"
+                android:id="@+id/rl_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/divider5_Font_activity"
+                >
+
+                <RelativeLayout
+                    android:id="@+id/rl_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_25sdp">
+
+                    <TextView
+                        android:id="@+id/tv_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Start_day_time"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp"
+
+                        />
+
+                    <TextView
+                        android:id="@+id/tv_start_day_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_date"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text=""
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp" />
+
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

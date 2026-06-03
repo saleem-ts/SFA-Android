@@ -1,0 +1,326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_parent_view_to_be_collected_fragment"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_7sdp"
+    android:layout_marginEnd="@dimen/_7sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp"
+    >
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_cardMonthlySales"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        >
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_border">
+            <RelativeLayout
+                android:id="@+id/rl_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/monthly_sales_target"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textColor="@color/black_one"
+                    android:textSize="@dimen/_13sdp"/>
+
+                <ImageView
+                    android:id="@+id/ivToggle"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:src="@drawable/ic_expand"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="Toggle"/>
+            </RelativeLayout>
+            <LinearLayout
+                android:id="@+id/expandedLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp"
+                >
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <RelativeLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:gravity="center"
+                        >
+                        <TextView
+                            android:id="@+id/tv_month_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_15sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textColor="@color/black3"
+                            android:text="@string/Month"
+                            android:textSize="@dimen/_8sdp" />
+
+                        <TextView
+                            android:id="@+id/tv_month_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_month_label"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:fontFamily="@font/inter_semibold"
+                            android:textColor="@color/black4"
+                            android:text=""
+                            android:textSize="@dimen/_9sdp" />
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:layout_width="@dimen/_185sdp"
+                        android:layout_height="@dimen/_45sdp"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/target_working_days_background"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        >
+                        <TextView
+                            android:id="@+id/tv_working_days_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_9sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textColor="@color/black3"
+                            android:text="@string/Working_Days"
+                            android:gravity="center"
+                            android:textSize="@dimen/_8sdp" />
+                        <TextView
+                            android:id="@+id/tv_total_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toEndOf="@+id/tv_working_days_label"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:layout_marginStart="@dimen/_40sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textColor="@color/grey_new"
+                            android:text="@string/Total"
+                            android:textSize="@dimen/_8sdp" />
+                        <TextView
+                            android:id="@+id/tv_total_days_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toEndOf="@+id/tv_working_days_label"
+                            android:layout_below="@+id/tv_total_label"
+                            android:layout_marginStart="@dimen/_44sdp"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:layout_marginBottom="@dimen/_8sdp"
+                            android:fontFamily="@font/inter_semibold"
+                            android:textColor="@color/black4"
+                            android:text="0"
+                            android:textSize="@dimen/_9sdp"
+                            android:layout_marginEnd="10dp"/>
+                        <TextView
+                            android:id="@+id/tv_completed_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toEndOf="@+id/tv_total_label"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:layout_marginStart="@dimen/_25sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textColor="@color/grey_new"
+                            android:text="@string/Completed"
+                            android:textSize="@dimen/_8sdp" />
+                        <TextView
+                            android:id="@+id/tv_completed_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toEndOf="@+id/tv_total_label"
+                            android:layout_below="@+id/tv_completed_label"
+                            android:layout_marginStart="@dimen/_40sdp"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:layout_marginBottom="@dimen/_8sdp"
+                            android:fontFamily="@font/inter_semibold"
+                            android:textColor="@color/black4"
+                            android:text="0"
+                            android:textSize="@dimen/_9sdp"
+                            android:layout_marginEnd="12dp"/>
+                    </RelativeLayout>
+                </LinearLayout>
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    >
+
+                    <ProgressBar
+                        android:id="@+id/progressMonthlySales"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:progress="0"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_target_sales"
+                         />
+
+                    <TextView
+                        android:id="@+id/tv_monthly_sales_Progress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textColor="@color/white_one"
+                        android:textSize="10sp"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                </FrameLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:weightSum="3">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="0.9"
+                        android:orientation="vertical"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_4sdp"
+                        >
+                        <TextView
+                            android:id="@+id/tv_target_amount_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:fontFamily="@font/inter_bold"
+                            android:textColor="@color/black5"
+                            android:text="0.00"
+                            android:textSize="@dimen/_12sdp" />
+
+                        <TextView
+                            android:id="@+id/tv_target_amount_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColor="@color/black6"
+                            android:text="@string/target"
+                            android:textSize="@dimen/_7sdp" />
+                    </LinearLayout>
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#BDBDBD"
+                        android:layout_marginVertical="@dimen/_1sdp" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="0.9"
+                        android:orientation="vertical"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_4sdp"
+                        android:layout_marginEnd="@dimen/_4sdp"
+                        >
+                        <TextView
+                            android:id="@+id/tv_achieved_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:fontFamily="@font/inter_bold"
+                            android:textColor="@color/black5"
+                            android:text="0.00"
+                            android:textSize="@dimen/_12sdp" />
+
+                        <TextView
+                            android:id="@+id/tv_achieved_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColor="@color/black6"
+                            android:text="@string/Achieved"
+                            android:textSize="@dimen/_7sdp" />
+                    </LinearLayout>
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#BDBDBD"
+                        android:layout_marginVertical="@dimen/_1sdp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1.2"
+                        android:orientation="vertical"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_4sdp"
+                        android:layout_marginEnd="@dimen/_4sdp"
+                        >
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            >
+
+                            <TextView
+                                android:id="@+id/tv_monthly_gap_value"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/_2sdp"
+                                android:fontFamily="@font/inter_bold"
+                                android:textColor="@color/black5"
+                                android:text="0.00"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:id="@+id/tv_monthly_gap_percent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/button_montly_percentage"
+                                android:paddingHorizontal="@dimen/_4sdp"
+                                android:paddingVertical="@dimen/_2sdp"
+                                android:text="0%"
+                                android:textSize="@dimen/_5sdp"
+                                android:textColor="@color/orange2"
+                                android:fontFamily="@font/inter_semibold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_monthly_gap_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColor="@color/black6"
+                            android:text="@string/monthly_gap"
+                            android:textSize="@dimen/_7sdp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>
+

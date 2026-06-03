@@ -1,0 +1,315 @@
+package com.product.sfa.merchandisingothers.outofstk.outofstockdetail;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import com.balsikandar.crashreporter.CrashReporter;
+import com.balsikandar.crashreporter.utils.CrashUtil;
+import com.squareup.picasso.Picasso;
+import com.product.sfa.R;
+import com.product.sfa.login.LoginSharedPref;
+import com.product.sfa.startdayenddayprocess.StartEndDayProcessSharedPref;
+import com.product.sfa.utils.CheckNetworkStatus;
+import com.product.sfa.utils.Variables;
+import com.product.sfa.utils.multilanguage.AppCompact;
+import com.product.sfa.utils.multilanguage.LanguageManager;
+import com.product.sfa.utils.sqlite.adapter.CustomerVisitStatusTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.BrandTableAdapter;
+import com.product.sfa.utils.sqlite.model.merchandisingdatamodel.InnerLocDataModel;
+import com.product.sfa.utils.sqlite.adapter.master.merchandising.InnerLocationsTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.mechandising.OutOfStockHeaderTableAdapter;
+import com.product.sfa.utils.sqlite.model.merchandisingdatamodel.OutOfStockPricingHeaderDataModel;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import java.util.ArrayList;
+
+public class OutOfStockDetailActivity extends AppCompact {
+    private ArrayList<OutOfStockDetailArrayList> item_list = new ArrayList<>();
+    private ArrayList<OutOfStockDetailArrayList> item_list_Access = new ArrayList<>();
+    private ArrayList<InnerLocDataModel> inner_loc_list = new ArrayList<>();
+    RecyclerView rvItems,rvItemsAccess;
+    View inventView;
+    RelativeLayout rl1,rlBack;
+    ImageView ivBack,ivBrandImg;
+    TextView tvAppBarTitle,tvBrandName,tvAccessCount,tvOtherLocation;
+    String brandName,cusID,transactionId,brdImg,flag,accessPoint,fromPage,brdId;
+    long pKey = 0;
+    LanguageManager languageManager;
+
+
+    String[] AccessPoint = {"P123556324","P456725884"};
+    String[] Location = {"M1235145","S1456758866"};
+
+
+    private  OutOfStockDetailAdapter OutOfStockDetailAdapters,OutOfStockDetailAccessAdapter;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        InnerLocationsTableAdapter.init(this);
+        OutOfStockHeaderTableAdapter.init(this);
+        BrandTableAdapter.init(this);
+        CustomerVisitStatusTableAdapter.init(this);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_out_of_stock_detail);
+        getIntentValues();
+        cast();
+        initValuesToViews();
+        initItemsRecylerView();
+//        InsertHeaderData();
+        getItemData();
+        getItemDataAccess();
+        listener();
+        if(StartEndDayProcessSharedPref.getCrashReport().equals("Y")) {
+            CrashReporter.initialize(this, CrashUtil.getDefaultPath());
+        }
+
+    }
+    @Override
+    public void onBackPressed() {
+        finish();
+    }
+
+    private void InsertHeaderData() {
+        String brandId;
+        if(languageManager.getLang().equals("en")) {
+            brandId = BrandTableAdapter.getBrandIDFromName(brandName);
+        }else {
+            brandId = BrandTableAdapter.getBrandIDFromNameArabic(brandName);
+        }
+//        String ucpID = CustomerVisitStatusTableAdapter.getUCPID(transactionId);
+        Log.d("dcp",StartEndDayProcessSharedPref.getUdpId());
+        OutOfStockPricingHeaderDataModel chmodel = new OutOfStockPricingHeaderDataModel();
+        chmodel.setTransactionID(transactionId);
+        chmodel.setCusId(cusID);
+        chmodel.setUsrId(LoginSharedPref.getUsrId());
+        chmodel.setBrandId(brandId);
+        chmodel.setBrandName(brandName);
+        chmodel.setDphId(StartEndDayProcessSharedPref.getUdpId());
+//        chmodel.setUcpId(ucpID);
+        chmodel.setRotId(LoginSharedPref.getRouteId());
+        CheckNetworkStatus status = new CheckNetworkStatus(this);
+        if (status.isConnected() != null) {
+            chmodel.setMode(Variables.ONLINE);
+        } else {
+            chmodel.setMode(Variables.OFFLINE);
+        }
+
+       pKey =  OutOfStockHeaderTableAdapter.insertOutOfStockHeader(chmodel);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        initItemsRecylerView();
+        getItemData();
+//        InsertHeaderData();
+    }
+
+    private void getIntentValues() {
+        if (getIntent().hasExtra("brandName")) {
+            brandName = getIntent().getStringExtra("brandName");
+            cusID = getIntent().getStringExtra("customer_id");
+            transactionId = getIntent().getStringExtra("transaction_id");
+            brdImg = getIntent().getStringExtra("brdImage");
+            fromPage = getIntent().getStringExtra("fromPage");
+            brdId = getIntent().getStringExtra("brdId");
+//            flag = getIntent().getStringExtra("flag");
+//            accessPoint = getIntent().getStringExtra("access_point");
+        } else {
+            throw new RuntimeException(getResources().getString(R.string.No_customerID_has_been_send_via_intent));
+        }
+    }
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        brandName = savedInstanceState.getString("brandName");
+        cusID= savedInstanceState.getString("customer_id");
+        transactionId= savedInstanceState.getString("transaction_id");
+        brdImg= savedInstanceState.getString("brdImage");
+        fromPage= savedInstanceState.getString("fromPage");
+        brdId= savedInstanceState.getString("brdId");
+//        flag = savedInstanceState.getString("flag");
+//        accessPoint = savedInstanceState.getString("access_point");
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("brandName", brandName);
+        outState.putString("customer_id", cusID);
+        outState.putString("transaction_id", transactionId);
+        outState.putString("brdImage", brdImg);
+        outState.putString("fromPage", fromPage);
+        outState.putString("brdId", brdId);
+//        outState.putString("flag", flag);
+//        outState.putString("access_point", accessPoint);
+
+    }
+
+    private void cast() {
+        inventView =findViewById(R.id.abl_customer_selection);
+        rl1=inventView.findViewById(R.id.rl_title);
+        tvAppBarTitle=inventView.findViewById(R.id.tv_activity_title);
+        ivBack=inventView.findViewById(R.id.iv_back);
+        rlBack=inventView.findViewById(R.id.rl_back);
+        tvBrandName=findViewById(R.id.tv_brand_name);
+        ivBrandImg=findViewById(R.id.iv_Brand_image_out_of_stock_detail);
+        tvAccessCount=findViewById(R.id.tv_access_point);
+        tvOtherLocation=findViewById(R.id.tv_other_location);
+        languageManager = new LanguageManager(this);
+    }
+
+    private void listener() {
+        rlBack.setOnClickListener(view -> {
+            finish();
+        });
+    }
+
+    private void initValuesToViews() {
+        Log.d("brand",brandName);
+            tvBrandName.setText(brandName);
+
+        Picasso.get().load(brdImg).into(ivBrandImg);
+        if(fromPage.equals("ah") || fromPage.equals("ahHome")) {
+            tvAppBarTitle.setText(getResources().getString(R.string.AH_Out_Of_Stock));
+        }
+        else {
+            tvAppBarTitle.setText(getResources().getString(R.string.Out_Of_Stock));
+        }
+    }
+
+//    private void cast() {
+//
+//        inventView =findViewById(R.id.abl_customer_selection);
+//        rl1=inventView.findViewById(R.id.rl_title);
+//        tvTitle=inventView.findViewById(R.id.tv_activity_title);
+//        ivBack=inventView.findViewById(R.id.iv_back);
+//    }
+
+    private void getItemData() {
+        item_list.clear();
+        if(fromPage.equals("ahHome")) {
+            if (languageManager.getLang().equals("en")) {
+                inner_loc_list = InnerLocationsTableAdapter.getAllLocation("AP");
+            } else {
+                inner_loc_list = InnerLocationsTableAdapter.getAllLocationArabic("AP");
+            }
+                for (int i = 0; i < inner_loc_list.size(); i++) {
+                OutOfStockDetailArrayList model = new OutOfStockDetailArrayList();
+                model.setAccessPoint(inner_loc_list.get(i).getInlName());
+//                cusID = item_list.get(i).getCusId();
+//                transactionId = item_list.get(i).getTransactionId();
+                model.setCusId("");
+                model.setTransactionId("");
+                model.setBrandName(brandName);
+                model.setBrdImage(brdImg);
+                model.setHeaderKey(String.valueOf(pKey));
+                item_list.add(model);
+            }
+            OutOfStockDetailAdapters.notifyDataSetChanged(); //notify to the adapater
+            tvAccessCount.setText(String.valueOf(inner_loc_list.size()));
+        }
+        else{
+            if (languageManager.getLang().equals("en")) {
+                inner_loc_list = InnerLocationsTableAdapter.getAllLocation("AP");
+            } else {
+                inner_loc_list = InnerLocationsTableAdapter.getAllLocationArabic("AP");
+            }
+            for (int i = 0; i < inner_loc_list.size(); i++) {
+                OutOfStockDetailArrayList model = new OutOfStockDetailArrayList();
+                model.setAccessPoint(inner_loc_list.get(i).getInlName());
+                model.setCusId(cusID);
+                model.setTransactionId(transactionId);
+                model.setBrandName(brandName);
+                model.setBrdImage(brdImg);
+                model.setHeaderKey(String.valueOf(pKey));
+                item_list.add(model);
+            }
+            OutOfStockDetailAdapters.notifyDataSetChanged(); //notify to the adapater
+            tvAccessCount.setText(String.valueOf(inner_loc_list.size()));
+        }
+    }
+
+ private void getItemDataAccess() {
+     if(fromPage.equals("ahHome")) {
+         if (languageManager.getLang().equals("en")) {
+             inner_loc_list = InnerLocationsTableAdapter.getAllLocation("OL");
+         } else {
+             inner_loc_list = InnerLocationsTableAdapter.getAllLocationArabic("OL");
+         }
+         for (int i = 0; i < inner_loc_list.size(); i++) {
+             OutOfStockDetailArrayList model = new OutOfStockDetailArrayList();
+             model.setAccessPoint(inner_loc_list.get(i).getInlName());
+//             cusID = item_list.get(i).getCusId();
+//             transactionId = item_list.get(i).getTransactionId();
+             model.setCusId("");
+             model.setTransactionId("");
+             model.setBrandName(brandName);
+             model.setBrdImage(brdImg);
+             model.setHeaderKey(String.valueOf(pKey));
+
+             item_list_Access.add(model);
+         }
+         OutOfStockDetailAccessAdapter.notifyDataSetChanged();
+
+         tvOtherLocation.setText(String.valueOf(inner_loc_list.size()));
+     }
+     else{
+         if (languageManager.getLang().equals("en")) {
+             inner_loc_list = InnerLocationsTableAdapter.getAllLocation("OL");
+         } else {
+             inner_loc_list = InnerLocationsTableAdapter.getAllLocationArabic("OL");
+         }
+         for (int i = 0; i < inner_loc_list.size(); i++) {
+             OutOfStockDetailArrayList model = new OutOfStockDetailArrayList();
+             model.setAccessPoint(inner_loc_list.get(i).getInlName());
+             model.setCusId(cusID);
+             model.setTransactionId(transactionId);
+             model.setBrandName(brandName);
+             model.setBrdImage(brdImg);
+             model.setHeaderKey(String.valueOf(pKey));
+
+             item_list_Access.add(model);
+         }
+         OutOfStockDetailAccessAdapter.notifyDataSetChanged();
+
+         tvOtherLocation.setText(String.valueOf(inner_loc_list.size()));
+     }
+    }
+
+    private void initItemsRecylerView() {
+        rvItems= findViewById(R.id.rv_items_outofstk_detail);
+        rvItems.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false));
+        OutOfStockDetailAdapters= new OutOfStockDetailAdapter( this,item_list,fromPage,brdId);
+        rvItems.setAdapter(OutOfStockDetailAdapters);
+
+        rvItemsAccess= findViewById(R.id.rv_items2);
+        rvItemsAccess.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false));
+        OutOfStockDetailAccessAdapter= new OutOfStockDetailAdapter( this,item_list_Access,fromPage,brdId);
+        rvItemsAccess.setAdapter(OutOfStockDetailAccessAdapter);
+    }
+
+    private void setCustomerLayoutManager() {
+        rvItems.setLayoutManager(
+                new LinearLayoutManager(
+                        this,
+                        LinearLayoutManager.VERTICAL,
+                        false
+                )
+        );
+        rvItemsAccess.setLayoutManager(
+                new LinearLayoutManager(
+                        this,
+                        LinearLayoutManager.VERTICAL,
+                        false
+                )
+        );
+    }
+}

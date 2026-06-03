@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/const_login_parent"
+    android:background="@drawable/bg_login"
+    tools:context=".login.LoginActivity"
+    >
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_logo_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.15"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_logo_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".25"
+
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_logo_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.28"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_logo_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.72"
+
+        />
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        app:layout_constraintHorizontal_bias="0.473"
+        app:layout_constraintEnd_toEndOf="@id/gl_logo_right"
+        app:layout_constraintStart_toStartOf="@id/gl_logo_left"
+        app:layout_constraintTop_toTopOf="@+id/gl_logo_top"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_logo_bottom"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/sfa_logo_login"
+        />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_log_in_heading_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.36"
+
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_log_in_heading_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.42"
+
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_sign_in_label_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".37"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_sign_in_label_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".40"
+        />
+
+    <TextView
+        android:id="@+id/tv_sign_in_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.10"
+        android:textSize="@dimen/_12sdp"
+        android:text="@string/login"
+        android:fontFamily="@font/porter_bold"
+        android:textColor="@color/login_color"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/gl_sign_in_label_top"
+        app:layout_constraintTop_toBottomOf="@+id/gl_sign_in_label_bottom"
+
+        />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_sign_in_section_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.219"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_user_name_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.42"
+
+        />
+    <EditText
+        android:id="@+id/et_username"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/user_edit_text"
+        android:hint="@string/username"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:includeFontPadding="false"
+        android:inputType="textEmailAddress"
+        android:padding="@dimen/_10sdp"
+        android:textSize="@dimen/_11sdp"
+        android:maxLines="1"
+        android:textColor="@color/black_one"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_mobile_number_value_bottom"
+        app:layout_constraintEnd_toEndOf="@+id/gl_sign_in_section_end"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintTop_toTopOf="@+id/gl_user_name_top"
+        app:layout_constraintStart_toStartOf="@+id/gl_sign_in_section_start"
+        tools:ignore="Autofill" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_mobile_number_value_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.49"
+
+        />
+
+    <RelativeLayout
+        android:id="@+id/rel_one"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        app:layout_constraintTop_toBottomOf="@+id/et_username"
+        app:layout_constraintStart_toStartOf="@+id/gl_sign_in_section_start"
+        app:layout_constraintEnd_toEndOf="@+id/gl_sign_in_section_end"
+        tools:ignore="UselessLeaf"
+        android:background="@color/grey_one"
+
+        />
+
+
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/pass_edit_text"
+        android:hint="@string/password"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:includeFontPadding="false"
+        android:inputType="textPassword"
+        android:padding="@dimen/_10sdp"
+        android:textSize="@dimen/_11sdp"
+        android:maxLines="1"
+        android:textColor="@color/grey_three"
+        app:layout_constraintEnd_toEndOf="@+id/gl_sign_in_section_end"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_password_bottom"
+        app:layout_constraintTop_toBottomOf="@+id/rel_one"
+        app:layout_constraintStart_toStartOf="@+id/gl_sign_in_section_start"
+        tools:ignore="Autofill" />
+
+    <ImageView
+        android:id="@+id/iv_password_show_login"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintEnd_toEndOf="@+id/gl_sign_in_section_end"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_password_bottom"
+        app:layout_constraintTop_toBottomOf="@+id/rel_one"
+        app:layout_constraintStart_toStartOf="@+id/gl_turbosoft_right"
+        android:scaleType="centerInside"
+        android:layout_marginRight="10dp"
+        android:src="@drawable/hide"/>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_password_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".564"
+
+        />
+
+    <TextView
+        android:id="@+id/tv_sign_in_button"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/button_rounded"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center|center_horizontal"
+        android:letterSpacing="0.10"
+        android:padding="@dimen/_10sdp"
+        android:textSize="@dimen/_12sdp"
+        android:text="@string/log_in_caps"
+        android:fontFamily="@font/porter_bold"
+
+        android:textColor="@color/login_color"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/gl_sign_in_section_end"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_login_bottom"
+        app:layout_constraintStart_toStartOf="@+id/gl_sign_in_section_start"
+        app:layout_constraintTop_toTopOf="@+id/gl_password_bottom" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_login_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".641"
+
+        />
+
+    <ImageView
+        android:id="@+id/iv_logo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="true"
+        app:layout_constraintEnd_toEndOf="@id/gl_logo_right"
+        app:layout_constraintStart_toStartOf="@id/gl_logo_left"
+        app:layout_constraintTop_toTopOf="@+id/gl_turbosoft_top"
+        app:layout_constraintBottom_toBottomOf="@+id/gl_turbosoft_end"
+        app:layout_constraintVertical_bias="1.0"
+         />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_turbosoft_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".89"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_turbosoft_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".96"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_turbosoft_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".425"
+
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_turbosoft_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".69"
+
+        />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gl_sign_in_section_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.76"
+
+        />
+
+
+
+    <TextView
+        android:id="@+id/tv_version_number_login"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_marginLeft="@dimen/_6sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:textSize="@dimen/_7sdp"
+        android:text="hghdhd"
+        android:textColor="@color/black"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

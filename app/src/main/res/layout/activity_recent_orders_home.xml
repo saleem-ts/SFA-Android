@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".customer.customeroperation.collection.recentorders.RecentOrdersHomeActivity">
+    <include
+        android:id="@+id/abl_title_recent_orders_home"
+        layout="@layout/new_container_app_bar_layout" />
+    <TextView
+        android:id="@+id/tv_nodata_orders_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:text="@string/no_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        android:layout_below="@+id/abl_title_recent_orders_home"
+        android:gravity="center" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_recent_orders_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/abl_title_recent_orders_home"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_3sdp"
+                >
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+</RelativeLayout>

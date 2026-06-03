@@ -1,0 +1,988 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_ar_Collection_detail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/abl_customer_selection"
+        >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/_15sdp">
+    <TextView
+        android:id="@+id/tv_credit_limit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/credit_limit"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+    <TextView
+        android:id="@+id/tv_credit_limit_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:gravity="end"
+        android:text="0.00"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/green_1"
+        android:textDirection="ltr"
+        android:textSize="@dimen/_9sdp" />
+    <TextView
+        android:id="@+id/tv_grace_limit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_credit_limit"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/grace_limit"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+    <TextView
+        android:id="@+id/tv_grace_limit_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_credit_limit"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:gravity="end"
+        android:text="0.00"
+        android:textSize="@dimen/_9sdp"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/green_1"
+        android:textDirection="ltr"/>
+
+    <TextView
+        android:id="@+id/tv_total_cr_limit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_grace_limit"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/total_credit_limit"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+    <TextView
+        android:id="@+id/tv_total_credit_limit_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_grace_limit"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:gravity="end"
+        android:text="0.00"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/green_1"
+        android:textDirection="ltr"
+        android:textSize="@dimen/_9sdp"
+        />
+
+    <TextView
+        android:id="@+id/tv_total_outstanding"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_total_cr_limit"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Total_Outstanding"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+
+    <TextView
+        android:id="@+id/tv_total_balance_amt_ar_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_9sdp"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/red_two"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_below="@+id/tv_total_cr_limit"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+    <TextView
+        android:id="@+id/tv_Total_cheque"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_total_outstanding"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Total_Hold_Amount"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+    <TextView
+        android:id="@+id/tv_Total_cheque_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_9sdp"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/red_two"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_below="@+id/tv_total_outstanding"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+
+    <TextView
+        android:id="@+id/tv_consumed_credit_limit"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_Total_cheque"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Consumed_credit_limit"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp"
+        />
+
+    <TextView
+        android:id="@+id/tv_consumed_credit_limit_amount"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_9sdp"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/red_two"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_below="@+id/tv_Total_cheque"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+
+    <TextView
+        android:id="@+id/tv_quotation_amt_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_consumed_credit_limit"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Quotation_Amount"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp"
+        />
+
+    <TextView
+        android:id="@+id/tv_quotation_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_9sdp"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/red_two"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_below="@+id/tv_consumed_credit_limit"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+
+
+
+    <TextView
+        android:id="@+id/tv_order_amt_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_quotation_amt_label"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/Order_Amount"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp"
+        />
+
+    <TextView
+        android:id="@+id/tv_order_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_9sdp"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/red_two"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_below="@+id/tv_quotation_amt_label"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+    <TextView
+        android:id="@+id/tv_available_credit_limit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_order_amount"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/available_credit_limit"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp" />
+
+    <TextView
+        android:id="@+id/tv_available_credit_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0.00"
+        android:textDirection="ltr"
+        android:textAlignment="viewEnd"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/green_1"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_below="@+id/tv_order_amount"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="end" />
+
+    <RelativeLayout
+        android:id="@+id/rl_view_ar_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_available_credit_limit"
+        android:background="@drawable/background_viewdetails"
+        android:padding="@dimen/_3sdp"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_4sdp">
+
+        <ImageView
+            android:id="@+id/iv_info_ar_detail"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:src="@drawable/information" />
+
+        <TextView
+            android:id="@+id/tv_view_details_ar_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/iv_info_ar_detail"
+            android:layout_toEndOf="@+id/iv_info_ar_detail"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/View_Outstanding_invoices"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_7sdp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/rl_view_ar_detail_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_available_credit_limit"
+        android:background="@drawable/background_viewdetails"
+        android:padding="@dimen/_3sdp"
+        android:visibility="invisible"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_4sdp">
+
+        <ImageView
+            android:id="@+id/iv_info_ar_detail_2"
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:src="@drawable/information" />
+
+        <TextView
+            android:id="@+id/tv_view_details_ar_detail_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/iv_info_ar_detail_2"
+            android:layout_toEndOf="@+id/iv_info_ar_detail_2"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Download Latest Outstanding"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_7sdp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+    <TextView
+        android:id="@+id/tv_collection_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/collection_amt"
+        android:layout_below="@+id/rl_view_ar_detail"
+
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp"
+        android:textStyle="bold" />
+    <RelativeLayout
+        android:id="@+id/rl_select_currancy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_collection_amount"
+        android:padding="@dimen/_3sdp"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_4sdp">
+
+        <TextView
+            android:id="@+id/tv_selct_currency"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/select_currency"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp"
+            />
+
+        <RelativeLayout
+            android:id="@+id/rl_currency"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_below="@+id/tv_selct_currency"
+            android:background="@drawable/background_rectangle"
+            android:padding="@dimen/_3sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_4sdp">
+            <!--            <TextView-->
+            <!--                android:id="@+id/tv_currency_dropdown"-->
+            <!--                android:layout_width="wrap_content"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:layout_centerVertical="true"-->
+            <!--                android:layout_marginStart="@dimen/_10sdp"-->
+
+            <!--                android:layout_marginTop="@dimen/_1sdp"-->
+            <!--                android:layout_marginEnd="@dimen/_10sdp"-->
+            <!--                android:fontFamily="@font/segoe_ui_regular"-->
+            <!--                android:text="USD"-->
+            <!--                android:textColor="@color/grey_four"-->
+            <!--                android:textSize="@dimen/_9sdp"-->
+            <!--                android:textStyle="bold" />-->
+            <!--            <ImageView-->
+            <!--                android:id="@+id/iv_currency_dropdown"-->
+            <!--                android:layout_width="@dimen/_10sdp"-->
+            <!--                android:layout_height="@dimen/_10sdp"-->
+            <!--                android:layout_centerVertical="true"-->
+            <!--                android:layout_marginEnd="@dimen/_5sdp"-->
+            <!--                android:layout_marginStart="@dimen/_10sdp"-->
+            <!--                android:layout_alignParentEnd="true"-->
+
+            <!--                android:src="@drawable/dropdown1" />-->
+
+            <Spinner
+                android:id="@+id/sp_currency"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingEnd="@dimen/_5sdp"
+                />
+
+        </RelativeLayout>
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/rl_enter_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_collection_amount"
+        android:layout_toEndOf="@+id/rl_select_currancy"
+        android:padding="@dimen/_3sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_4sdp">
+
+        <TextView
+            android:id="@+id/tv_amount_ar_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Amount"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp"
+            />
+        <RelativeLayout
+            android:id="@+id/rl_amount"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_below="@+id/tv_amount_ar_detail"
+            android:background="@drawable/background_rectangle"
+            android:padding="@dimen/_3sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_4sdp">
+
+            <EditText
+                android:id="@+id/et_payable_amt_ar_detail"
+                android:layout_width="100.00dp"
+                android:layout_height="match_parent"
+                android:background="@color/white_one"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:hint="0.00"
+                android:textColor="#00ffffff"
+                android:textSize="@dimen/_12sdp"
+                android:paddingStart="@dimen/_4sdp"
+                android:layout_alignParentEnd="true"
+                android:gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/_10sdp"
+
+                android:textStyle="bold">
+            </EditText><requestFocus />
+
+            <TextView
+                android:id="@+id/amount_ar_detail"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:background="@color/white_one"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:textColor="@color/grey_four"
+                android:text="0.00"
+                android:layout_alignParentEnd="true"
+                android:textSize="@dimen/_12sdp"
+                android:paddingStart="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+
+                android:textStyle="bold"
+                android:gravity="end|center_vertical"
+
+                />
+
+
+
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+    <TextView
+        android:id='@+id/tv_equi_amt'
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_select_currancy"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_toStartOf="@+id/tv_equi_amt_value"
+        android:text="@string/EquivalentamountinAED"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp" />
+    <TextView
+        android:id='@+id/tv_equi_amt_value'
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_select_currancy"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:layout_alignParentEnd="true"
+
+        android:text="480.00"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp" />
+
+    <TextView
+        android:id='@+id/tv_select'
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_equi_amt"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/please_select_payment_option"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp" />
+
+    <RadioButton
+        android:id="@+id/rd_cash_ar_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_select"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:checked="true"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/cash"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp"
+        android:textStyle="bold" />
+
+    <RadioButton
+        android:id="@+id/rd_cheque_ar_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_select"
+        android:layout_marginStart="@dimen/_93sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_toEndOf="@+id/rd_cash_ar_detail"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/cheque"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_12sdp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:id="@+id/ll_cash_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rd_cash_ar_detail"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:orientation="vertical"
+        android:padding="@dimen/_2sdp">
+
+
+        <RadioButton
+            android:id="@+id/rbtn_hard_cash_ar_collection"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_17sdp"
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/hard_cash"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold"
+            android:layout_marginTop="@dimen/_5sdp"
+            />
+
+
+        <RadioButton
+            android:id="@+id/rbtn_pos_ar_collection"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_17sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="POS"
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:textAlignment="viewStart"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:textStyle="bold" />
+
+
+        <RadioButton
+            android:id="@+id/rbtn_online_pay_ar_collection"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_17sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            android:text="@string/online_payment"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:textStyle="bold" />
+
+
+    </LinearLayout>
+    <RelativeLayout
+        android:id="@+id/li_add_receipt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_below="@+id/ll_cash_type">
+        <TextView
+            android:id="@+id/tv_receipt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/Attachments"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp" />
+
+
+
+
+        <ImageView
+            android:id="@+id/iv_add_receipt_ar_collection"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_below="@+id/tv_receipt"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:contentDescription="@string/cheque_image"
+            android:orientation="vertical"
+            android:src="@drawable/addimage" />
+
+        <ImageView
+            android:id="@+id/iv_close_receipt1_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_receipt"
+            android:layout_marginStart="@dimen/_68sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:contentDescription="@string/remove_icon"
+            android:scaleType="fitXY"
+            android:src="@drawable/remove"
+            android:visibility="invisible" />
+
+
+
+
+        <ImageView
+            android:id="@+id/iv_add_receipt_ar_collection_2"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_below="@+id/tv_receipt"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:contentDescription="@string/cheque_image"
+            android:orientation="vertical"
+            android:src="@drawable/addimage"
+            android:layout_toEndOf="@+id/iv_close_receipt1_detail" />
+        <ImageView
+            android:id="@+id/iv_close_receipt2_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_receipt"
+            android:layout_marginStart="@dimen/_158sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:contentDescription="@string/remove_icon"
+            android:scaleType="fitXY"
+            android:src="@drawable/remove"
+            android:visibility="invisible" />
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/rl_cheque_ar_details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        android:layout_below="@+id/rd_cheque_ar_detail">
+        <TextView
+            android:id="@+id/tv_bank"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/bank"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_bank_ar_detail"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_below="@+id/tv_bank"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:layout_marginBottom="@dimen/_13sdp"
+            app:cardCornerRadius="5dp">
+
+            <Spinner
+                android:id="@+id/sp_bank"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+            </Spinner>
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:id="@+id/ll_cheque11"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/cv_bank_ar_detail"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_check_no_ar_detail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/cheque_no"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_date_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/date"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_cheque_ar_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/ll_cheque11"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:layout_marginBottom="@dimen/_13sdp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_invoice_ar_detail"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    app:cardCornerRadius="5dp">
+
+                    <EditText
+                        android:id="@+id/et_cheque_ar_Detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/transparent"
+                        android:hint="@string/enter_cheque_number"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:maxLength="15"
+                        android:padding="@dimen/_5sdp"
+                        android:textSize="@dimen/_10sdp" />
+
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_reason_ar_detail"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    app:cardCornerRadius="5dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:id="@+id/tv_cheque_date_ar_detail"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparent"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textAlignment="viewStart"
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:paddingStart="@dimen/_5sdp"
+                            android:text="@string/dd_mm_yyyy"
+                            android:paddingTop="@dimen/_4sdp"
+                            android:layout_marginStart="@dimen/_25sdp"
+                            android:textColor="@color/grey_four"
+                            android:textSize="@dimen/_10sdp" />
+
+                        <ImageView
+                            android:id="@+id/iv_date_ar_detail"
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:contentDescription="@string/calender_icon"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_calendar" />
+
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_check_image_ar_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_below="@+id/ll_cheque_ar_detail"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/cheque_image"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp" />
+
+        <ImageView
+            android:id="@+id/iv_cheque_image_ar_detail"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_below="@+id/tv_check_image_ar_detail"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:contentDescription="@string/cheque_image"
+            android:orientation="vertical"
+            android:src="@drawable/addimage" />
+
+        <ImageView
+            android:id="@+id/iv_close_ar_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_check_image_ar_detail"
+            android:layout_marginStart="@dimen/_68sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:contentDescription="@string/remove_icon"
+            android:scaleType="fitXY"
+            android:src="@drawable/remove"
+            android:visibility="invisible" />
+        <ImageView
+            android:id="@+id/iv_cheque_image_ar_detail_2"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_70sdp"
+            android:layout_below="@+id/tv_check_image_ar_detail"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:scaleType="fitXY"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:contentDescription="@string/cheque_image"
+            android:orientation="vertical"
+            android:src="@drawable/addimage"
+            android:layout_toEndOf="@+id/iv_close_ar_detail"/>
+
+        <ImageView
+            android:id="@+id/iv_close_ar_detail_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_check_image_ar_detail"
+            android:layout_marginStart="@dimen/_158sdp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:contentDescription="@string/remove_icon"
+            android:scaleType="fitXY"
+            android:src="@drawable/remove"
+            android:visibility="invisible" />
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/btn_confirm_ar_detail"
+        android:layout_width="@dimen/_80sdp"
+        android:layout_height="@dimen/_25sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_15sdp"
+        android:background="@drawable/button_green"
+        android:elevation="5dp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="@string/proceed"
+        android:textAllCaps="false"
+        android:textStyle="normal"
+        android:padding="@dimen/_2sdp"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11sdp"
+
+        />
+
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

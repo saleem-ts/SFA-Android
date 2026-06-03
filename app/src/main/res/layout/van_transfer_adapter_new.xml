@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/layout"
+    android:background="@drawable/bg_card_border"
+    android:layout_marginTop="@dimen/_5sdp">
+
+    <RelativeLayout
+        android:layout_marginTop="@dimen/_10sdp"
+        android:id="@+id/rl_Route"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <FrameLayout
+            android:layout_centerVertical="true"
+            android:id="@+id/iconContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp">
+
+            <!-- Outer circle -->
+
+            <!-- Icon -->
+            <ImageView
+                android:id="@+id/image1"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/tr_out"
+                android:tint="#EF2D2D"/>
+
+            <ImageView
+                android:id="@+id/ivArrow"
+                android:layout_width="@dimen/_8sdp"
+                android:layout_height="@dimen/_8sdp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:src="@drawable/troarrow"
+                android:tint="#EF2D2D"/>
+        </FrameLayout>
+
+        <TextView
+            android:layout_marginStart="@dimen/_5sdp"
+            android:id="@+id/tvRoute"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@+id/iconContainer"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:text="TFDB06"
+            android:textColor="#434343"
+            android:textSize="@dimen/_11sdp"
+            android:fontFamily="@font/inter_medium"
+            android:letterSpacing="0.05"
+            android:maxLines="1"
+            android:layout_marginBottom="@dimen/_3sdp"/>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_code"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_Route"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        android:fontFamily="@font/inter_semibold"
+        android:text="TRN1222433"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp" />
+    <LinearLayout
+        android:id="@+id/layout_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tv_code"
+        android:orientation="horizontal"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/iv_card_1"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/lr_clock"/>
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:text="10 Jan 2021"
+            android:textSize="@dimen/_8sdp"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:layout_marginBottom="@dimen/_1sdp"
+            android:fontFamily="@font/segoe_ui_regular"/>
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/tv_status"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_10sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:textSize="@dimen/_8sdp"
+        android:text="TRN1222433"
+        android:background="@drawable/initiated"
+        android:textStyle="bold"
+        android:paddingTop="@dimen/_2sdp"
+        android:paddingBottom="@dimen/_2sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textColor="@color/black"
+        android:layout_marginBottom="@dimen/_1sdp"/>
+
+<LinearLayout
+    android:id="@+id/tvVanInitiated"
+    android:layout_centerVertical="true"
+    android:layout_alignParentEnd="true"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_10sdp"
+    android:paddingStart="@dimen/_5sdp"
+    android:background="@drawable/initiated">
+    <ImageView
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:id="@+id/btn_final_lbx_minus"
+        android:layout_width="@dimen/_8sdp"
+        android:layout_height="@dimen/_8sdp"
+        android:src="@drawable/vaninitiated"/>
+    <TextView
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Initiated"
+        android:textColor="#EC6D2A"
+        android:textStyle="bold"
+        android:textSize="@dimen/_9sdp"
+        android:drawablePadding="@dimen/_3sdp"
+        android:gravity="center_vertical"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:paddingTop="@dimen/_2sdp"
+        android:paddingBottom="@dimen/_2sdp"
+        android:paddingStart="@dimen/_5sdp"
+        android:paddingEnd="@dimen/_10sdp"/>
+</LinearLayout>
+</RelativeLayout>

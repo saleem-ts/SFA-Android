@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_margin="@dimen/_4sdp"
+    android:padding="@dimen/_5sdp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="2dp"
+    android:gravity="center_vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_select_route"
+    >
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tv_item_code_route"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="111"
+            android:visibility="gone"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"/>
+        <TextView
+            android:id="@+id/tv_item_name_route"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Full Sleeve Shirt"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:textAlignment="viewStart"
+            android:fontFamily="@font/segoe_ui_regular"/>
+    </LinearLayout>
+</RelativeLayout>

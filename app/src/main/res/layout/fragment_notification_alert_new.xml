@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center">
+
+    <!-- POPUP CARD -->
+    <LinearLayout
+        android:layout_width="@dimen/_320sdp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card_header_curved"
+        android:padding="20dp">
+
+        <!-- Cancel Button -->
+        <LinearLayout
+            android:id="@+id/ll_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/close_circle_svgrepo_com"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Cancel"
+                android:textColor="#E53935"
+                android:layout_marginStart="6dp"
+                android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tv_alert_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/alert"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#444"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_gravity="center"/>
+
+        <TextView
+            android:id="@+id/tv_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/notification_review"
+            android:textSize="@dimen/_10sdp"
+            android:textColor="#484848"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:layout_marginBottom="@dimen/_25sdp" />
+
+
+
+        <LinearLayout
+            android:id="@+id/llButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:gravity="center">
+            <Button
+                android:id="@+id/btn_cancel_no_transaction_reason_fragment"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:text="@string/Cancel"
+                android:textColor="@color/grey_four"
+                android:background="@drawable/bg_button_cancel"                android:layout_marginEnd="8dp"
+                android:textAllCaps="false"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:textSize="16sp"
+                android:elevation="0dp"
+                android:stateListAnimator="@null"/>
+
+
+
+            <Button
+                android:id="@+id/btn_proceed_dialog"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:text="@string/proceed"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:textColor="@android:color/white"
+                android:background="@drawable/bg_alert_btn_blue"
+                android:layout_marginStart="8dp"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:elevation="0dp"
+                android:stateListAnimator="@null"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

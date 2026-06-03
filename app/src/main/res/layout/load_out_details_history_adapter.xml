@@ -1,0 +1,485 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_load_out_details_history_adapter"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/_3sdp"
+    android:background="@color/background"
+    android:orientation="vertical"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_layout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_50sdp"
+
+        >
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.15" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.55" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_plus_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.08" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_plus_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.45" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.01" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.35" />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_sysqty_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.46" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_sysqty_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.54" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty2_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.78"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty2_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.86"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_loqty_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.94"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_loqty_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.99"
+            />
+        <TextView
+            android:id="@+id/tv_item_name_good_stock_adapter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Stock"
+            android:textAlignment="viewStart"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_item_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_item_right"
+            app:layout_constraintStart_toStartOf="@+id/gl_item_left"
+            app:layout_constraintTop_toTopOf="@+id/gl_item_top" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_upc_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.63"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_upc_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.88"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_currency_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.10"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_upc_count_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.07"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_upc_count_start_col"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.06"
+            />
+        <TextView
+            android:id="@+id/tv_upc_load_in_details_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="textStart"
+            android:gravity="start"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_7sdp"
+            android:textColor="@color/grey_two"
+            android:text="UPC"
+            app:layout_constraintTop_toTopOf="@+id/gl_upc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_upc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_item_left"/>
+        <TextView
+            android:id="@+id/tv_upc_col_no_load_transfer_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="textStart"
+            android:gravity="start"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_7sdp"
+            android:textColor="@color/grey_two"
+            android:text=":"
+            app:layout_constraintTop_toTopOf="@+id/gl_upc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_upc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_upc_count_start_col"/>
+        <TextView
+            android:id="@+id/tv_upc_no_good_stock_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="textStart"
+            android:gravity="start"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_7sdp"
+            android:textColor="@color/grey_two"
+            android:text="10"
+            app:layout_constraintTop_toTopOf="@+id/gl_upc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_upc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_upc_count_start"/>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_aed_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.59"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_stk_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.34"
+            />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            android:textAlignment="textStart"
+            app:layout_constraintTop_toTopOf="@+id/gl_upc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_upc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_currency_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_stk_end"
+            android:gravity="start">
+
+            <TextView
+                android:id="@+id/cs_good_stock_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:textSize="@dimen/_7sdp"
+                android:text="@string/CS"
+                android:textColor="@color/grey_three"
+                />
+
+            <TextView
+                android:id="@+id/tv_cs_curr_stock_good_stock_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:layout_marginEnd="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="40"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_7sdp" />
+            <TextView
+                android:id="@+id/tv_currency_load_in_details_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:textSize="@dimen/_7sdp"
+                android:text="@string/PC"
+                android:textColor="@color/grey_three"
+                />
+            <TextView
+                android:id="@+id/tv_pc_curr_stock_good_stock_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:layout_marginEnd="@dimen/_3sdp"
+                android:layout_gravity="center_vertical"
+                android:textSize="@dimen/_7sdp"
+                android:text="40"
+                android:textColor="@color/grey_three"
+                />
+        </LinearLayout>
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cs_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.10"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cs_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.45"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cs_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.38"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cs_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.41"
+            />
+        <TextView
+            android:id="@+id/tv_cs_load_in_details_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cs"
+            android:textStyle="normal"
+            android:textSize="@dimen/_8sdp"
+            android:visibility="invisible"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_cs_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_cs_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_cs_start"
+            app:layout_constraintEnd_toEndOf="@id/gl_cs_end"
+
+            />
+
+
+        <TextView
+            android:id="@+id/tv_cs_end_stock_good_stock_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:padding="@dimen/_3sdp"
+            android:text="40"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_cs_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_sysqty_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_sysqty_start"
+            app:layout_constraintTop_toTopOf="@+id/gl_cs_top" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty3_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.62"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty3_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.70"
+            />
+
+        <TextView
+            android:id="@+id/tv_cs_offload_qty_good_stock_adapter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textAlignment="center"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp"
+            android:text="0"
+            app:layout_constraintTop_toTopOf="@+id/gl_plus_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_plus_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_adjqty3_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_adjqty3_end"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tv_cs_adj_qty_good_stock_adapter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textAlignment="center"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp"
+            android:text="0"
+            app:layout_constraintTop_toTopOf="@+id/gl_plus_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_plus_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_adjqty2_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_adjqty2_end"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tv_cs_bal_good_stock_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:padding="@dimen/_3sdp"
+            android:text="5"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_cs_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_loqty_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_loqty_start"
+            app:layout_constraintTop_toTopOf="@+id/gl_cs_top" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_pc_plus_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.92"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_pc_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.55"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_pc_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.95"
+            />
+
+        <TextView
+            android:id="@+id/tv_pc_end_stock_good_stock_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="12"
+            android:padding="@dimen/_3sdp"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_pc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_pc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_sysqty_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_sysqty_end"
+            />
+
+        <TextView
+            android:id="@+id/tv_pc_offload_qty_good_stock_adapter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="0"
+            android:textAlignment="center"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_pc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_pc_plus_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_adjqty3_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_adjqty3_end"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tv_pc_adj_qty_good_stock_adapter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="0"
+            android:textAlignment="center"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_pc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_pc_plus_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_adjqty2_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_adjqty2_end"
+            android:gravity="center" />
+
+
+        <TextView
+            android:id="@+id/tv_pc_bal_good_stock_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="12"
+            android:padding="@dimen/_3sdp"
+            android:textStyle="bold"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_pc_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_pc_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_loqty_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_loqty_end"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:background="@color/light_grey"
+        android:layout_below="@+id/cl_layout"
+        >
+    </View>
+
+</RelativeLayout>

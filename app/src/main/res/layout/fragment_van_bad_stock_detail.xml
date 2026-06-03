@@ -1,0 +1,960 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_parent_van_stk_bad_fragment"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_5sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginTop="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp"
+    android:padding="@dimen/_1sdp"
+
+    >
+
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/rl_van_stk_bad_stk_fragment"
+        >
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_van_stk_bad_stk_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:elevation="3dp"
+            android:layout_marginTop="@dimen/_30sdp"
+            app:cardCornerRadius="@dimen/_5sdp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/tv_item_name_van_stk_bad_stk_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_item_code_van_stk_bad_stk_fragment"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="Item Name Item Name Item Name Item Name "
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_12sdp" />
+
+
+                <TextView
+                    android:id="@+id/tv_item_code_van_stk_bad_stk_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="Item Name"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_parent_load_in_van_stk_bad_stk_fragment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_40sdp"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/rl_load_in_van_stk_bad_stk_fragment_deatils"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal">
+                    <RelativeLayout
+                        android:id="@+id/rl_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        >
+
+                        <TextView
+                            android:id="@+id/tv_van_stk_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/van_stk1"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_higher_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_higher_qty_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_7sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_higher_qty_van_stk_bad_fragment"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_qty_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_6sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_lower_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="0"
+                            android:gravity="center"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+
+                        <TextView
+                            android:id="@+id/tv_total_qty_van_stk_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_toEndOf="@+id/tv_lower_qty_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="(192 Pc)"
+                            android:textColor="@color/red_four"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rl_load_in_van_stk_bad_stk_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_below="@+id/rl_van_stk_bad_fragment">
+
+                        <TextView
+                            android:id="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/Load_In_Quantity"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_higher_load_in_van_stk_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:src="@drawable/minus"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_higher_load_in_qty_van_stk_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_7sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_load_in_van_stk_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_load_in_van_stk_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_load_in_qty_van_stk_bad_stk_fragment"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_load_in_qty_van_stk_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_lower_load_in_van_stk_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="0"
+                            android:gravity="center"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_load_in_total_qty_van_stk_bad_stk_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_load_in_van_stk_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_lower_load_in_qty_van_stk_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="(192 Pc)"
+                            android:textColor="@color/red_four"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+
+
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:id="@+id/rl_Trasnsin_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_below="@+id/rl_load_in_van_stk_bad_stk_fragment">
+
+                        <TextView
+                            android:id="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/trans_in"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_higher_transin_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_higher_transin_qty_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_7sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_transin_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_transin_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_higher_transin_qty_van_stk_bad_fragment"
+                            android:src="@drawable/plus"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_transin_qty_van_stk_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_lower_transin_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+
+                        <TextView
+                            android:id="@+id/tv_total_transin_qty_van_stk_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_transin_van_stk_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_toEndOf="@+id/tv_lower_transin_qty_van_stk_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="( PC)"
+                            android:textColor="@color/red_four"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:id="@+id/rl_inv_Excess_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_below="@+id/rl_Trasnsin_van_stk_bad_fragment">
+
+                        <TextView
+                            android:id="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/inv_excess"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_higher_inv_Excess_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_higher_qty_inv_Excess_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_marginStart="@dimen/_7sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_inv_Excess_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_inv_Excess_bad_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_higher_qty_inv_Excess_bad_fragment"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_qty_inv_Excess_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_marginStart="@dimen/_6sdp"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_toEndOf="@+id/tv_lower_inv_Excess_bad_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="0"
+                            android:gravity="center"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+
+                        <TextView
+                            android:id="@+id/tv_total_qty_inv_Excess_bad_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_inv_Excess_bad_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_toEndOf="@+id/tv_lower_qty_inv_Excess_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="(192 Pc)"
+                            android:textColor="@color/red_four"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rl_gr_qty_van_bad_stk_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/rl_inv_Excess_bad_fragment"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/GR_Qty"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_higher_gr_van_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_higher_gr_qty_van_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_7sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_gr_van_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1"
+                            android:text="0"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_gr_van_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_higher_gr_qty_van_bad_stk_fragment"
+                            android:text=""
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_lower_gr_qty_van_bad_stk_fragment"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_lower_gr_van_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="0"
+                            android:gravity="center"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/tv_total_gr_qty_van_bad_stk_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/tv_gr_van_bad_stk_fragment"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_toEndOf="@+id/tv_lower_gr_qty_van_bad_stk_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="(192 Pc)"
+                            android:textColor="@color/red_four"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_TrasnsOut_van_stk_bad_fragment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_load_in_van_stk_bad_stk_fragment_deatils">
+
+                    <TextView
+                        android:id="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/trans_out"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_higher_trasfer_out_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_higher_Transfer_out_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_higher_trasfer_out_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:text="0"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_Trasfer_out_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_higher_Transfer_out_qty_van_stk_bad_fragment"
+                        android:src="@drawable/plus"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_Transfer_out_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_lower_Trasfer_out_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+
+                    <TextView
+                        android:id="@+id/tv_total_Transfer_out_qty_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_transOut_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_toEndOf="@+id/tv_lower_Transfer_out_qty_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="( Pc)"
+                        android:textColor="@color/red_four"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_offload_van_stk_bad_fragment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_TrasnsOut_van_stk_bad_fragment">
+
+                    <TextView
+                        android:id="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/offload"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_higher_offload_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_higher_offload_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_higher_offload_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:text="0"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_offload_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_higher_offload_qty_van_stk_bad_fragment"
+                        android:src="@drawable/plus"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_offload_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_lower_offload_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="0"
+                        android:gravity="center"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+
+                    <TextView
+                        android:id="@+id/tv_total_offload_qty_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_offload_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_toEndOf="@+id/tv_lower_offload_qty_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="(192 Pc)"
+                        android:textColor="@color/red_four"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_inv_Shrt_bad_fragment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_offload_van_stk_bad_fragment">
+
+                    <TextView
+                        android:id="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/inv_shortage"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_higher_inv_Shrt_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_higher_qty_inv_Shrt_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_marginStart="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_higher_inv_Shrt_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:text="0"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_inv_Shrt_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_higher_qty_inv_Shrt_bad_fragment"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_qty_inv_Shrt_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_toEndOf="@+id/tv_lower_inv_Shrt_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="0"
+                        android:gravity="center"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+
+                    <TextView
+                        android:id="@+id/tv_total_qty_inv_Shrt_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_inv_Shrt_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_toEndOf="@+id/tv_lower_qty_inv_Shrt_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="(192 Pc)"
+                        android:textColor="@color/red_four"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_sales_van_stk_bad_fragment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_inv_Shrt_bad_fragment"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/sale_qty"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_higher_sales_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_higher_sales_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_higher_sales_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1"
+                        android:text="0"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_sales_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_higher_sales_qty_van_stk_bad_fragment"
+                        android:text=""
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_lower_sales_qty_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_lower_sales_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="0"
+                        android:gravity="center"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
+
+                    <TextView
+                        android:id="@+id/tv_total_sales_qty_van_stk_bad_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_sales_van_stk_bad_fragment"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_lower_sales_qty_van_stk_bad_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="(192 Pc)"
+                        android:textColor="@color/red_four"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/rl_button_load_in_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_sales_van_stk_bad_fragment"
+                    android:gravity="center_horizontal"
+                    >
+
+
+                    <Button
+                        android:id="@+id/btn_confirm_van_stk_bad_fragment"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_centerInParent="true"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/cancel"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal" />
+                </LinearLayout>
+
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+    </RelativeLayout>
+</RelativeLayout>

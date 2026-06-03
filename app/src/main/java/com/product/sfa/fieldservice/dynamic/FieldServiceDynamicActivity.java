@@ -1,0 +1,354 @@
+package com.product.sfa.fieldservice.dynamic;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import com.product.sfa.R;
+
+import com.product.sfa.fieldservice.assettracking.assettrackingheader.AssetTrackingHeaderActivity;
+import com.product.sfa.fieldservice.servicejob.ServiceJobHeaderActivity;
+import com.product.sfa.fieldservice.servicerequest.ServiceRequestHeaderActivity;
+
+import com.product.sfa.utils.multilanguage.AppCompact;
+import com.product.sfa.utils.multilanguage.LanguageManager;
+import com.product.sfa.utils.sqlite.adapter.ServiceJobHeaderNewTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.ServiceRequestHeaderTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.CustomerTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.master.CustomerTransactionMasterTableAdapter;
+import com.product.sfa.utils.sqlite.adapter.mechandising.CustomerCoolerUpdateTableAdapter;
+import com.product.sfa.utils.sqlite.model.CustomerDataModel;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import java.util.ArrayList;
+
+public class FieldServiceDynamicActivity extends AppCompact implements DynamicListener{
+    TextView tvActivityTitle,tvAssetTracking,tvAssetDesc,tvServiceRequest,tvServiceRequestDesc,tvServiceJob,tvServiceJobDesc;
+    View ablCustomerSelection;
+    RelativeLayout rlBack;
+    CardView cv_Asset,cv_Sr,cv_Sj;
+    ImageView ivAsset,ivSr,ivSj,iv1Arrow,iv2Arrow,iv3Arrow;
+    String customer_id, transaction_id_backup,transaction_id, fromPage, customer_code, customer_name,transaction_count,customer_arabic ;
+
+    RecyclerView rv_dynamic;
+    RecyclerView.LayoutManager layoutManager;
+    DynamicFieldServiceAdapter dynamicHomeAdaptor;
+    private ArrayList<DynamicArrayList> dynamicArrayLists = new ArrayList<>();
+    CustomerDataModel cusData;
+    LanguageManager languageManager;
+    public void setDynamicRv() {
+        rv_dynamic = findViewById(R.id.rv_dynamic);
+        layoutManager = new LinearLayoutManager(this,
+                LinearLayoutManager.VERTICAL,
+                false) {
+//            @Override
+//            public boolean checkLayoutParams(RecyclerView.LayoutParams lp) {
+//                lp.height = (getHeight() / getSpanCount()) - 40;
+//                lp.width = (getWidth() / getSpanCount()) - 30;
+//                return true;
+//            }
+        };
+        rv_dynamic.setHasFixedSize(true);
+        rv_dynamic.setLayoutManager(layoutManager);
+        dynamicHomeAdaptor = new DynamicFieldServiceAdapter(this, dynamicArrayLists);
+        rv_dynamic.setAdapter(dynamicHomeAdaptor);
+
+
+
+    }
+
+
+
+
+    private void setInitData() {
+        dynamicArrayLists.clear();
+        String[] name = {getResources().getString(R.string.asset_tracking), getResources().getString(R.string.service_request), getResources().getString(R.string.service_job)};
+        String[] id = {"1", "2", "3"};
+        int[] img = {R.drawable.asset, R.drawable.sr, R.drawable.sj};
+        String[] desc = {getResources().getString(R.string.Asset_Tracking_desc),
+                getResources().getString(R.string.Service_Requests_desc),
+                getResources().getString(R.string.Service_Job_desc)};
+        for (int i = 0; i < id.length; i++) {
+            DynamicArrayList list = new DynamicArrayList();
+            list.setDone(false);
+            list.setEnable(false);
+            list.setMand(false);
+            list.setVisible(true);
+            list.setFnName(name[i]);
+            list.setDesc(desc[i]);
+            list.setId(id[i]);
+            list.setImg(img[i]);
+            dynamicArrayLists.add(list);
+        }
+
+
+       // cusData = CustomerTableAdapter.getFieldService(customer_id);
+        //  setButtonDisable();
+       // String value =(cusData.getRcs_FSFeatures());
+       String value =CustomerTableAdapter.getFieldService(customer_id);;
+
+        String[] mand = value.split("\\s*-\\s*");
+
+
+        if (value.contains("AT")){
+            dynamicArrayLists.get(0).setEnable(false);
+            dynamicArrayLists.get(0).setVisible(false);
+        }
+        else{
+            dynamicArrayLists.get(0).setEnable(false);
+            dynamicArrayLists.get(0).setVisible(false);
+        }
+        if (value.contains("SR")){
+            dynamicArrayLists.get(1).setEnable(true);
+            dynamicArrayLists.get(1).setVisible(true);
+        }
+        else{
+            dynamicArrayLists.get(1).setEnable(false);
+            dynamicArrayLists.get(1).setVisible(false);
+        }
+
+        if (value.contains("SJ")){
+            dynamicArrayLists.get(2).setEnable(true);
+            dynamicArrayLists.get(2).setVisible(true);
+        }
+        else{
+            dynamicArrayLists.get(2).setEnable(false);
+            dynamicArrayLists.get(2).setVisible(false);
+        }
+
+        dynamicHomeAdaptor.updateList(filterByVisibility());
+        checkCompletedOperations();
+    }
+    public void checkCompletedOperations() {
+
+        float serviceJobCount = ServiceJobHeaderNewTableAdapter.getInvoiceCount(transaction_id);
+
+        if(serviceJobCount>0){
+            dynamicArrayLists.get(2).setDone(true);
+        }
+        else {
+            dynamicArrayLists.get(2).setDone(false);
+        }
+
+        float serviceReqCount =  ServiceRequestHeaderTableAdapter.getInvoiceCount(transaction_id);
+        if(serviceReqCount>0){
+            dynamicArrayLists.get(1).setDone(true);
+        }
+        else {
+            dynamicArrayLists.get(1).setDone(false);
+        }
+        float assetCount = CustomerCoolerUpdateTableAdapter.getInvoiceCount(transaction_id);
+        if(assetCount>0){
+            dynamicArrayLists.get(0).setDone(true);
+        }
+        else {
+            dynamicArrayLists.get(0).setDone(false);
+        }
+
+
+
+    }
+
+    private ArrayList<DynamicArrayList> filterByVisibility() {
+        ArrayList<DynamicArrayList> Alist = new ArrayList<>();
+        for (int i = 0; i < dynamicArrayLists.size(); i++) {
+            if (dynamicArrayLists.get(i).isVisible) {
+                Alist.add(dynamicArrayLists.get(i));
+            }
+        }
+        return Alist;
+    }
+
+
+
+    @Override
+    public void onBackPressed() {
+
+//        Intent intent = new Intent(FieldServiceDynamicActivity.this, CustomerOperationDynamicActivity.class);
+//        intent.putExtra("customer_id", customer_id);
+//        intent.putExtra("customer_code", customer_code);
+//        intent.putExtra("customer_name", customer_name);
+//        intent.putExtra("transaction_count", transaction_count);
+//        intent.putExtra("transaction_id", transaction_id);
+//        intent.putExtra("customer_arabic", customer_arabic);
+//        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    public void OnClick(String id) {
+        switch (id){
+            case "1":{
+                Intent intent = new Intent(FieldServiceDynamicActivity.this, AssetTrackingHeaderActivity.class);
+                intent.putExtra("customer_id", customer_id);
+                intent.putExtra("transaction_id", transaction_id);
+//                intent.putExtra("alreadyDone", "");
+                intent.putExtra("fromPage", "customerOperation");
+                intent.putExtra("customer_code", customer_code);
+                intent.putExtra("customer_name", customer_name);
+                intent.putExtra("transaction_count", transaction_count);
+                intent.putExtra("transaction_id", transaction_id);
+                intent.putExtra("customer_arabic", customer_arabic);
+                startActivity(intent);
+            }break;
+            case "3":{
+                Intent intent = new Intent(FieldServiceDynamicActivity.this, ServiceJobHeaderActivity.class);
+                intent.putExtra("customer_id", customer_id);
+                intent.putExtra("transaction_id", transaction_id);
+                startActivity(intent);
+            }break;
+            case "2":{
+                Intent intent = new Intent(FieldServiceDynamicActivity.this, ServiceRequestHeaderActivity.class);
+                intent.putExtra("customer_id", customer_id);
+                intent.putExtra("transaction_id", transaction_id);
+                intent.putExtra("customer_code", customer_code);
+                intent.putExtra("customer_name", customer_name);
+                intent.putExtra("transaction_count", transaction_count);
+                intent.putExtra("transaction_id", transaction_id);
+                intent.putExtra("customer_arabic", customer_arabic);
+                startActivity(intent);
+            }break;
+
+        }
+    }
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        CustomerTableAdapter.init(this);
+        ServiceJobHeaderNewTableAdapter.init(this);
+        ServiceRequestHeaderTableAdapter.init(this);
+        CustomerCoolerUpdateTableAdapter.init(this);
+        CustomerTransactionMasterTableAdapter.init(this);
+        setContentView(R.layout.activity_field_service_dynamic);
+        getIntentValues();
+        cast();
+        initValuesToViews();
+        setDynamicRv();
+        setInitData();
+        listener();
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        setInitData();
+
+    }
+    private void getIntentValues() {
+        if (getIntent().hasExtra("customer_id")) {
+            customer_id = getIntent().getStringExtra("customer_id");
+            transaction_id = getIntent().getStringExtra("transaction_id");
+            fromPage = getIntent().getStringExtra("fromPage");
+            customer_code = getIntent().getStringExtra("customer_code");
+            customer_name = getIntent().getStringExtra("customer_name");
+            transaction_count = getIntent().getStringExtra("transaction_count");
+            transaction_id_backup = getIntent().getStringExtra("transaction_id");
+            customer_arabic = getIntent().getStringExtra("customer_arabic");
+        } else {
+            throw new RuntimeException(getResources().getString(R.string.No_customerID_has_been_send_via_intent));
+        }
+
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        customer_id = savedInstanceState.getString("customer_id");
+        transaction_id = savedInstanceState.getString("transaction_id");
+        fromPage = savedInstanceState.getString("fromPage");
+
+
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("customer_id", customer_id);
+        outState.putString("transaction_id", transaction_id);
+        outState.putString("fromPage", fromPage);
+
+
+    }
+
+    private void cast(){
+        tvActivityTitle = findViewById(R.id.tv_activity_title);
+        ablCustomerSelection = findViewById(R.id.abl_customer_selection);
+        rlBack = findViewById(R.id.rl_back);
+        languageManager = new LanguageManager(this);
+//        tvAssetTracking = findViewById(R.id.tv_asset_tracking);
+//        tvAssetDesc = findViewById(R.id.tv_asset_desc);
+//        tvServiceRequest = findViewById(R.id.tv_service_request);
+//        tvServiceRequestDesc = findViewById(R.id.tv_service_request_desc);
+//        tvServiceJob = findViewById(R.id.tv_service_job);
+//        tvServiceJobDesc = findViewById(R.id.tv_service_job_desc);
+//        cv_Asset = findViewById(R.id.cv_asset);
+//        cv_Sj = findViewById(R.id.cv_sj);
+//        cv_Sr = findViewById(R.id.cv_sr);
+//        ivAsset = findViewById(R.id.iv_asset);
+//        ivSj = findViewById(R.id.iv_sj);
+//        ivSr = findViewById(R.id.iv_sr);
+//        iv1Arrow = findViewById(R.id.iv1_arrow);
+//        iv2Arrow = findViewById(R.id.iv2_arrow);
+//        iv3Arrow = findViewById(R.id.iv3_arrow);
+    }
+    private void initValuesToViews() {
+        String name;
+        if(languageManager.getLang().equals("en"))
+            name= CustomerTransactionMasterTableAdapter.getTRN_NameFromId("7");
+        else
+            name= CustomerTransactionMasterTableAdapter.getArabicTRN_NameFromId("7");
+        tvActivityTitle.setText(name);
+    }
+    private void listener() {
+        rlBack.setOnClickListener(view -> {
+//            Intent intent = new Intent(FieldServiceDynamicActivity.this, CustomerOperationDynamicActivity.class);
+//            intent.putExtra("customer_id", customer_id);
+//            intent.putExtra("customer_code", customer_code);
+//            intent.putExtra("customer_name", customer_name);
+//            intent.putExtra("transaction_count", transaction_count);
+//            intent.putExtra("transaction_id", transaction_id);
+//            intent.putExtra("customer_arabic", customer_arabic);
+//            startActivity(intent);
+            finish();
+        });
+
+//        cv_Asset.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Intent intent = new Intent(FieldServiceDynamicActivity.this, CoolersActivity.class);
+//                intent.putExtra("customer_id", customer_id);
+//                intent.putExtra("transaction_id", transaction_id);
+//                intent.putExtra("fromPage", fromPage);
+//                startActivity(intent);
+//            }
+//        });
+
+//        cv_Sj.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Intent intent = new Intent(FieldServiceDynamicActivity.this, ServiceJobHeaderActivity.class);
+//                startActivity(intent);
+//            }
+//        });
+//
+//        cv_Sr.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Intent intent = new Intent(FieldServiceDynamicActivity.this, ServiceRequestHeaderActivity.class);
+//                startActivity(intent);
+//            }
+//        });
+
+
+    }
+}

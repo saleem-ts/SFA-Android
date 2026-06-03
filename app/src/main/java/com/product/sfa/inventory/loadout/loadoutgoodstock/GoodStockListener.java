@@ -1,0 +1,8 @@
+package com.product.sfa.inventory.loadout.loadoutgoodstock;
+
+public interface GoodStockListener {
+    void OpenPopup(int pos ,int index);
+    void Confirm (String endStkHUom,String endStkLUom,String endStkHQty,String endStkLQty,String offloadHUom,
+                  String offloadLUom,String offloadHQty,String offloadLQty, String adjHUom,
+                  String adjLUom,String adjHQty,String adjLQty,String excessQty, int pos,int index);
+}

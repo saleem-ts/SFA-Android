@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="rl_app_lang" type="id" />
+    <item name="tv_total_load_kpis" type="id" />
+    <item name="home" type="id" />
+    <item name="homeAsUp" type="id" />
+</resources>

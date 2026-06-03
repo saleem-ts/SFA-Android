@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context="merchandising.customercomplaints.CustomerComplaintsListActivity">
+
+    <include
+        android:id="@+id/ab_customer_complaint_list"
+        layout="@layout/container_app_bar_layout"
+       />
+
+            <RelativeLayout
+                android:id="@+id/ll_add_new_complaint"
+                android:orientation="horizontal"
+                android:background="@color/background"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_below="@+id/ab_customer_complaint_list">
+                <!--               -->
+                <ImageView
+                    android:id="@+id/iv_add"
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitXY"
+                    android:layout_centerVertical="true"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:src="@drawable/add_plus_green"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/Add_new_complaint"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:layout_toEndOf="@+id/iv_add"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_9sdp"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/grey_four"/>
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_seperation_complaint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/ll_add_new_complaint"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                >
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:background="@color/grey_one"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_subhead_complain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/Complaints"
+                android:textAlignment="viewStart"
+                android:layout_below="@+id/ll_seperation_complaint"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginStart="@dimen/_10sdp"/>
+            <TextView
+                android:id="@+id/tv_count_complaints"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_below="@+id/ll_seperation_complaint"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_alignParentEnd="true"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+
+            <TextView
+                android:id="@+id/tv_customer_complaints_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:letterSpacing="0.03"
+                android:text="@string/customer_Complaints"
+                android:textColor="@color/black_two"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_add_new_complaint"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@+id/tv_customer_complaints_label"
+                android:layout_margin="@dimen/_5sdp"
+                android:background="@drawable/button_blue"
+                android:elevation="@dimen/_2sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:letterSpacing="0.04"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:text="@string/Add_New"
+                android:textAllCaps="false"
+                android:textSize="@dimen/_11sdp"
+                android:textStyle="normal"
+                android:visibility="gone"
+
+                />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_customer_complaints"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:layout_below="@+id/tv_subhead_complain"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:orientation="vertical"
+               />
+
+
+
+
+</RelativeLayout>

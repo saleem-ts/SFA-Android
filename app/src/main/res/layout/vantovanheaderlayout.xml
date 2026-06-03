@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_50sdp"
+    android:background="@drawable/inventory_loadin_header_background">
+    <FrameLayout
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:layout_centerVertical="true"
+        android:id="@+id/iconContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp">
+
+        <!-- Outer circle -->
+
+        <!-- Icon -->
+        <ImageView
+            android:layout_width="@dimen/_14sdp"
+            android:layout_height="@dimen/_14sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/tr_out"
+            android:tint="#EF2D2D"/>
+
+        <ImageView
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:src="@drawable/troarrow"
+            android:tint="#EF2D2D"/>
+    </FrameLayout>
+
+    <TextView
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:id="@+id/tv_Route"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@+id/iconContainer"
+        android:gravity="center_vertical"
+        android:layout_centerVertical="true"
+        android:text="TFDB06"
+        android:textStyle="bold"
+        android:textColor="#434343"
+        android:textSize="@dimen/_12sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:letterSpacing="0.05"
+        android:maxLines="1"/>
+
+</RelativeLayout>

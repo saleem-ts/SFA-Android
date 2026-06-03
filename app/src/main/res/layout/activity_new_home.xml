@@ -1,0 +1,1002 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".NewHomeActivity"
+    >
+    <LinearLayout
+        android:id="@+id/ll_homepage_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingEnd="18dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="10dp"
+        android:gravity="center_vertical">
+
+        <!-- Left side images -->
+        <ImageView
+            android:id="@+id/iv_menu_home"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:src="@drawable/menu2"
+            android:layout_marginStart="18dp"
+            android:adjustViewBounds="true"
+            />
+
+        <ImageView
+            android:layout_width="@dimen/_66sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginStart="10dp"
+
+            android:src="@drawable/digitshome"
+            android:adjustViewBounds="true"
+            />
+
+        <!-- Spacer to push right images to the end -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <!-- Right side images -->
+        <ImageView
+            android:id="@+id/iv_journey_plan"
+            android:layout_width="@dimen/_25sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:src="@drawable/journeyplan1"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:adjustViewBounds="true" />
+
+        <!--        <RelativeLayout-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_marginBottom="@dimen/_2sdp"-->
+
+        <!--            android:paddingTop="6dp">   &lt;!&ndash; creates space for the dot above &ndash;&gt;-->
+
+        <!--            <ImageView-->
+        <!--                android:id="@+id/iv_notification_home"-->
+        <!--                android:layout_width="@dimen/_18sdp"-->
+        <!--                android:layout_height="@dimen/_18sdp"-->
+        <!--                android:src="@drawable/message1"-->
+        <!--                android:adjustViewBounds="true" />-->
+
+        <!--            <ImageView-->
+        <!--                android:id="@+id/iv_blue_dot_home"-->
+        <!--                android:layout_width="10dp"-->
+        <!--                android:layout_height="10dp"-->
+        <!--                android:src="@drawable/dot"-->
+        <!--                android:visibility="visible"-->
+        <!--                android:layout_alignEnd="@id/iv_notification_home"-->
+        <!--                android:layout_marginStart="@dimen/_20sdp"-->
+        <!--                android:layout_marginTop="0dp"/>-->
+        <!--        </RelativeLayout>-->
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            >
+
+            <!-- Notification icon -->
+            <ImageView
+                android:id="@+id/iv_notification_home"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:src="@drawable/message1"
+                android:adjustViewBounds="true" />
+
+            <!-- Blue dot (top-right, above icon) -->
+            <View
+                android:id="@+id/view_blue_dot_home"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_toEndOf="@id/iv_notification_home"
+                android:layout_alignTop="@id/iv_notification_home"
+                android:layout_marginStart="1dp"
+                android:background="@drawable/bg_blue_dot"
+                android:visibility="visible" />
+
+        </RelativeLayout>
+
+
+    </LinearLayout>
+    <RelativeLayout
+        android:id="@+id/ll_startday"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:layout_below="@+id/ll_homepage_header">
+
+        <TextView
+            android:id="@+id/tv_greetingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/good_morning"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/black1"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginTop="@dimen/_5sdp"
+
+            />
+
+        <TextView
+            android:id="@+id/nameText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mohammed Azar"
+            android:textSize="@dimen/_12sdp"
+            android:textColor="@color/black_one"
+            android:fontFamily="@font/poppins_medium"
+
+            android:layout_below="@+id/tv_greetingText"/>
+        <FrameLayout
+            android:id="@+id/rl_profile_badge"
+            android:layout_width="@dimen/_105sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:paddingStart="@dimen/_10sdp"
+            android:layout_alignParentEnd="true"
+            android:layoutDirection="ltr"
+            android:textDirection="ltr"
+            >
+
+            <View
+                android:id="@+id/viewBg2"
+                android:layout_width="@dimen/_65sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:background="@drawable/golden_bg"
+                android:layout_gravity="center_vertical"
+                />
+            <ImageView
+                android:id="@+id/winnerTag"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:src="@drawable/ranking_1"
+                android:layout_gravity="start|center_vertical"
+                android:translationX="@dimen/_minus24sdp"
+                android:translationY="@dimen/_minus8sdp"
+                android:contentDescription="Winner Tag"
+                android:layout_marginStart="@dimen/_25sdp"
+                />
+
+            <TextView
+                android:id="@+id/tvpoints_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1000"
+                android:textSize="10dp"
+                android:textColor="@color/white"
+                android:layout_marginStart="45dp"
+                android:fontFamily="@font/inter_bold"
+                android:layout_gravity="start|center_vertical"
+                android:translationX="-8dp"
+                android:translationY="-8dp"/>
+            <TextView
+                android:id="@+id/tvpoints_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="points"
+                android:textSize="10dp"
+                android:textColor="@color/white"
+                android:layout_marginTop="15dp"
+                android:layout_marginStart="45dp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_gravity="start|center_vertical"
+                android:translationY="-12dp"
+                android:translationX="-10dp"/>
+
+
+            <FrameLayout
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:background="@drawable/profile_pic_bg"
+                android:padding="2dp">  <!-- gives space for golden bg to appear -->
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cardCornerRadius="@dimen/_15sdp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@android:color/transparent">
+
+                    <ImageView
+                        android:id="@+id/iv_profileImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/customer_photo" />
+                </androidx.cardview.widget.CardView>
+
+            </FrameLayout>
+            <TextView
+                android:id="@+id/tv_view_leaderboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/view_leaderboard"
+                android:textSize="@dimen/_5sdp"
+                android:textColor="@color/black1"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginTop="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:gravity="center" />
+        </FrameLayout>
+
+
+    </RelativeLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/sr_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ll_startday"
+        android:layout_above="@+id/lin_divider1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+                <RelativeLayout
+                    android:id="@+id/rl_startday"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="15dp"
+                    android:paddingBottom="15dp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+
+                    android:layout_below="@+id/ll_startday"
+                    android:background="@drawable/rectangle_blue_background">
+
+
+                    <LinearLayout
+                        android:id="@+id/leftLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_alignParentStart="true"
+                        android:gravity="start">
+                        <LinearLayout
+                            android:id="@+id/ll_today"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="start"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            >
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:src="@drawable/today_calender"
+                                android:layout_marginEnd="5dp"
+                                android:layout_marginStart="10dp"
+                                android:adjustViewBounds="true"
+                                />
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/today_date"
+                                android:textSize="10dp"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_weekday"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            android:text="Tuesday"
+                            android:textSize="12dp"
+                            android:textColor="#5D6572"
+                            android:fontFamily="@font/inter_medium"
+
+                            />
+                        <TextView
+                            android:id="@+id/tv_month_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="22 Oct 2025"
+                            android:textSize="13dp"
+                            android:layout_marginTop="@dimen/_1sdp"
+
+                            />
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/rightLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_alignParentEnd="true"
+                        android:gravity="end">
+
+                        <LinearLayout
+                            android:id="@+id/ll_route_details"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="start"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            >
+
+
+                            <TextView
+
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/Route_Details"
+                                android:textSize="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:fontFamily="@font/segoe_ui_regular"/>
+                            <ImageView
+                                android:layout_width="12.91dp"
+                                android:layout_height="13dp"
+                                android:src="@drawable/route"
+                                android:layout_marginEnd="10dp"
+                                android:adjustViewBounds="true"
+                                />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_route_code"
+                            android:text="HRC21-Horecca21"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="12dp"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            android:layout_marginEnd="10dp"
+                            android:fontFamily="@font/inter_medium"/>
+                        <TextView
+                            android:id="@+id/tv_route_type"
+                            android:text="Sales Route"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="10dp"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            android:textSize="13dp"
+                            android:textColor="@color/black"
+                            android:fontFamily="@font/inter_semibold"/>
+
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/llStartDayButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:orientation="horizontal"
+                        android:layout_below="@+id/leftLayout">
+
+                        <TextView
+                            android:id="@+id/tv_dayStart_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Day has not started yet"
+                            android:textSize="@dimen/_12sdp"
+                            android:gravity="center_vertical"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:textColor="@color/bluetext" />
+
+                        <Button
+                            android:id="@+id/btn_start_my_day"
+                            android:layout_width="@dimen/_120sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:background="@drawable/button_blue_startday"
+                            android:elevation="5dp"
+                            android:fontFamily="@font/roboto_medium"
+                            android:text="@string/start_my_day"
+                            android:textAllCaps="false"
+                            android:textColor="#FAFAFE"
+                            android:textSize="16dp"
+                            android:clickable="true"
+                            android:visibility="gone"/>
+
+
+                        <TextView
+                            android:id="@+id/tvTimer"
+                            android:layout_width="@dimen/_120sdp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="00:00:00"
+                            android:textSize="@dimen/_13sdp"
+                            android:textColor="@android:color/holo_blue_dark"
+                            android:visibility="gone"
+                            android:fontFamily="@font/inter_medium"/>
+
+                    </LinearLayout>
+
+
+                </RelativeLayout>
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/ll_no_internet_connection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_below="@+id/rl_startday"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    >
+
+
+                    <include
+                        android:id="@+id/no_internet_available_widget"
+                        layout="@layout/no_internet_available_layout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:visibility="gone"
+
+                    android:id="@+id/ll_service_job_attended"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_below="@+id/ll_no_internet_connection"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+
+
+                    <include
+                        android:id="@+id/service_jobs_attended_widget"
+                        layout="@layout/service_jobs_attended_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/ll_planned_overdue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_below="@+id/ll_service_job_attended">
+
+                    <!-- Planned Visit Section -->
+                    <include
+                        android:id="@+id/planned_visit_widget"
+                        layout="@layout/plannedvisit_home_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"/>
+
+                    <!-- Optional Divider -->
+                    <View
+                        android:id="@+id/view_middle1"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+                    <!-- Overdue Section -->
+                    <include
+                        android:id="@+id/overdue_tobe_collected_widget"
+                        layout="@layout/overdue_to_be_collected_home_pge"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"/>
+                    <include
+                        android:id="@+id/assigned_survey_home_layout"
+                        layout="@layout/assigned_survey_home_widget"
+                        android:layout_width="0dp"
+                        android:visibility="gone"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+
+                </LinearLayout>
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/ll_assets_tracked_task_completed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_below="@+id/ll_planned_overdue">
+
+
+                    <include
+                        android:id="@+id/assets_tracked_widget"
+                        layout="@layout/assets_tracked_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_75sdp"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+                        />
+
+
+                    <View
+                        android:id="@+id/view_middle5"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+
+                    <include
+                        android:id="@+id/task_completed_widget"
+                        layout="@layout/tasks_completed_widget"
+                        android:layout_width="0dp"
+                        android:visibility="gone"
+                        android:layout_height="@dimen/_75sdp"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/ll_asset_delivery_retrieve"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_below="@+id/ll_assets_tracked_task_completed"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+
+                    <include
+                        android:id="@+id/asset_delivery_widget"
+                        layout="@layout/asset_deliveries_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+                        />
+
+                    <View
+                        android:id="@+id/view_middle2"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+                    <include
+                        android:id="@+id/asset_retrieve_widget"
+                        layout="@layout/asset_retrieve_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+
+                        />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/ll_delivery_return"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_below="@+id/ll_planned_overdue"
+                    >
+
+                    <include
+                        android:id="@+id/todays_delivery_percent_widget"
+                        layout="@layout/todays_delivery_percentange_count_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+                        />
+                    <View
+                        android:id="@+id/view_middle3"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+                    <include
+                        android:id="@+id/scheduled_return_widget"
+                        layout="@layout/scheduled_return_delivery_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:visibility="gone"
+                        />
+                </LinearLayout>
+
+
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_salesorder_quotaion_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/ll_planned_overdue"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+
+                    <include
+                        android:id="@+id/salesorder_quotaion_home_layout"
+                        layout="@layout/saleorder_quotation_homewidget" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_todays_sales_target_home_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_salesorder_quotaion_home"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    >
+                    <include
+                        android:id="@+id/todays_sales_target_home_layout"
+                        layout="@layout/todays_salestarget_home_layout" />
+                </RelativeLayout>
+                <LinearLayout
+                    android:visibility="gone"
+                    android:id="@+id/ll_today_pending_delivery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_below="@+id/rl_todays_sales_target_home_layout"
+                    >
+
+                    <include
+                        android:id="@+id/todays_delivery_widget"
+                        layout="@layout/todays_deliveries_count_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                    <View
+                        android:id="@+id/view_middle4"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+                    <include
+                        android:id="@+id/pending_delivery_widget"
+                        layout="@layout/pending_deliveries_count_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_montly_target_sales_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_below="@+id/rl_todays_sales_target_home_layout"
+
+                    >
+                    <include
+                        android:id="@+id/montly_target_sales_home_layout"
+                        layout="@layout/monthly_sales_target_home_page" />
+                </RelativeLayout>
+                <LinearLayout
+                    android:id="@+id/rl_dispatched_order_home"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_below="@+id/rl_montly_target_sales_home"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+
+                    <include
+                        android:id="@+id/dispatched_order_home_layout"
+                        layout="@layout/dispactched_order_home_widget"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_85sdp"
+                        android:layout_weight="1"
+                        android:visibility="gone"/>
+                    <View
+                        android:id="@+id/view_middle6"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:visibility="visible"/>
+
+                    <include
+                        android:visibility="gone"
+                        android:id="@+id/pending_delivery_order_widget"
+                        android:layout_height="@dimen/_85sdp"
+                        layout="@layout/pending_deliveries_order_count_widget"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        />
+                </LinearLayout>
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_upcomimgcustomervisit_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_dispatched_order_home"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+                    <include
+                        android:id="@+id/upcomimgcustomer_layout"
+                        layout="@layout/upcomingvisit_home" />
+                </RelativeLayout>
+
+
+
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_assigned_survey_merch_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_marginBottom="@dimen/_5sdp"
+
+                    >
+                    <include
+                        android:id="@+id/assigned_survey_home_layout"
+                        layout="@layout/assigned_survey_home_widget" />
+                </RelativeLayout>
+
+
+            </LinearLayout>
+
+
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/lin_divider1">
+
+        <RelativeLayout
+            android:id="@+id/rl_customer_visit_floating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:visibility="gone"
+            >
+
+            <include
+                android:id="@+id/customer_visit_widget"
+                layout="@layout/customer_visit_floating_widget"
+                />
+        </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/rl_loadin_floating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/rl_customer_visit_floating"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:visibility="gone"
+
+            >
+            <include
+                android:id="@+id/loadin_floating_widget"
+                layout="@layout/load_in_floating_widget" />
+        </RelativeLayout>
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/rl_endday_floating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/lin_divider1"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:visibility="gone"
+
+        >
+        <include
+            android:id="@+id/endday_floating_widget"
+            layout="@layout/endday_floating_widget" />
+    </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/lin_divider1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/rl_footer_section"
+        >
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_1sdp"
+            android:background="@color/grey_six" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/rl_footer_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:gravity="center"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        >
+        <LinearLayout
+            android:id="@+id/ll_kpi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:src="@drawable/kpi"
+                android:adjustViewBounds="true"
+                android:gravity="center"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/all_kpis"
+                android:textSize="@dimen/_7sdp"
+                android:textColor="@color/black2"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+
+                />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_inventory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:src="@drawable/inventory_home"
+                android:adjustViewBounds="true"
+                android:gravity="center"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/inventory"
+                android:textSize="@dimen/_7sdp"
+                android:textColor="@color/black2"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+
+                />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_home"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:src="@drawable/home_new"
+                android:adjustViewBounds="true"
+                android:gravity="center"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home"
+                android:textSize="@dimen/_7sdp"
+                android:textColor="@color/orange_text"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+
+                />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_customers"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:src="@drawable/customer_home"
+                android:adjustViewBounds="true"
+                android:gravity="center"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/customers"
+                android:textSize="@dimen/_7sdp"
+                android:textColor="@color/black2"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+
+                />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_settlement"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="@dimen/_17sdp"
+                android:layout_height="@dimen/_17sdp"
+                android:src="@drawable/settle"
+                android:adjustViewBounds="true"
+                android:gravity="center"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settlement"
+                android:textSize="@dimen/_7sdp"
+                android:textColor="@color/black2"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+
+                />
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/view_middle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true" />
+
+
+</RelativeLayout>

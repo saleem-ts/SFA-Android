@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/rl_parent_override"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+   >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_confirm_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".27" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_confirm_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent=".80" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_confirm_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".12" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_confirm_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".88" />
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_ovverride"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintStart_toStartOf="@id/gl_confirm_start"
+            app:layout_constraintEnd_toEndOf="@id/gl_confirm_end"
+            app:layout_constraintTop_toTopOf="@id/gl_confirm_top"
+            app:layout_constraintBottom_toBottomOf="@id/gl_confirm_bottom">
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <TextView
+                    android:id="@+id/tv_id_override"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:gravity="center"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="124546"
+                    android:textColor="@color/grey_three"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_9sdp"
+                    />
+                <TextView
+                    android:id="@+id/tv_cus_name_overide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:gravity="center"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="JW Marriot Marquis Hotel"
+                    android:textColor="@color/grey_three"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_10sdp"
+                    android:layout_below="@+id/tv_id_override"/>
+
+                <TextView
+                    android:id="@+id/tv_overide_type"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_cus_name_overide"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="@string/Override_Type"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_10sdp"
+                   />
+                    <TextView
+                        android:id="@+id/tv_type_override"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_below="@+id/tv_overide_type"
+                        android:background="@drawable/alert_day_pwd"
+                        android:text="Barcode"
+                        android:textColor="@color/grey_three"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/_10sdp"
+                        android:textSize="@dimen/_10sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:textStyle="bold"
+                        android:textAlignment="@integer/line_speed"
+                        />
+
+                <TextView
+                    android:id="@+id/tv_key"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tv_type_override"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Key"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_10sdp" />
+
+                <TextView
+                    android:id="@+id/tv_key_override"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/tv_key"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:layout_marginEnd="@dimen/_50sdp"
+                    android:background="@drawable/alert_day_pwd"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:text="ffffffffffff"
+                    android:textAlignment="@integer/line_speed"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/btn_refresh_override"
+                    android:layout_width="@dimen/_15sdp"
+                    android:visibility="gone"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_below="@+id/tv_key"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:src="@drawable/sync_cusop" />
+
+                <ImageView
+                    android:id="@+id/iv_copy_settings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_key"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginEnd="@dimen/_25sdp"
+                    android:rotationY="@integer/mirror_flip"
+                    android:src="@drawable/copy" />
+                <TextView
+                    android:id="@+id/tv_password_overide"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_key_override"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:gravity="center"
+                    android:text="@string/password"
+                    android:textColor="@color/grey_four"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    />
+
+                <EditText
+                    android:id="@+id/et_password_override"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/tv_password_overide"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@drawable/alert_day_pwd"
+                    android:gravity="center_vertical"
+                    android:hint="@string/password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:maxLines="1"
+                    android:paddingVertical="@dimen/_5sdp"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:textAlignment="@integer/line_speed"/>
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/et_password_override"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    android:layoutDirection="ltr">
+
+                    <Button
+                        android:id="@+id/btn_cancel_override"
+                        android:layout_width="@dimen/_75sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@color/transparent"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/cancel"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal"
+                        android:textAllCaps="false"
+                        android:layoutDirection="ltr"/>
+
+                    <Button
+                        android:id="@+id/btn_confirm_override"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:layout_toEndOf="@+id/btn_cancel_override"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/confirm"
+                        android:textColor="#fff"
+                        android:textSize="@dimen/_11sdp"
+                        android:textAllCaps="false"
+                        android:textStyle="normal"
+                        android:layoutDirection="ltr"/>
+
+
+
+                </RelativeLayout>
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>
+

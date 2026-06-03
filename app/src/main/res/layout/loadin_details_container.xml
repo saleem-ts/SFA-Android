@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_transaction_details"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_3sdp"
+    android:elevation="2dp"
+    android:orientation="vertical"
+    android:padding="5dp">
+
+    <RelativeLayout
+        android:id="@+id/rl_transaction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/tv_transaction_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="TRN11124536"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_10sdp"
+                android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/tv_divider1"
+            android:text="10 jan 2021 "
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_7sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_3sdp"
+            android:textStyle="bold"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:letterSpacing="0.05"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/tv_divider1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="-"
+            android:layout_toStartOf="@+id/tv_time"
+            android:textStyle="bold"
+            android:padding="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_below="@+id/tv_transaction_id"
+            android:textSize="@dimen/_10sdp"/>
+
+        <TextView
+            android:id="@+id/tv_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:layout_alignParentEnd="true"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:text="10.30 PM"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:textStyle="bold"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_7sdp" />
+
+
+
+    </RelativeLayout>
+    </RelativeLayout>

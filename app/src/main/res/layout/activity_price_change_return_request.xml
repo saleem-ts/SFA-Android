@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white">
+    <include
+        android:id="@+id/abl_title"
+        layout="@layout/container_app_bar_layout" />
+
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/abl_title"
+        android:orientation="vertical">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RelativeLayout
+            android:id="@+id/rl_item_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tv_item_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text="14145411"
+                android:textColor="@color/blue"
+                android:textSize="@dimen/_12sdp" />
+
+
+            <TextView
+                android:id="@+id/tv_item_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_item_code"
+                android:layout_centerInParent="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:gravity="center"
+                android:text="Divella pasta 500 mg Farfalle farfalle pasta "
+                android:textColor="@color/black"
+                android:textSize="@dimen/_12sdp" />
+            </RelativeLayout>
+            <RelativeLayout
+                android:id="@+id/rl_reason_image"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_item_desc"
+                >
+                <RelativeLayout
+                    android:id="@+id/rl_reason"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp">
+                    <TextView
+                        android:id="@+id/tv_select_reason"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:elevation="@dimen/_2sdp"
+                        android:fontFamily="@font/segoe_ui_regular"                android:text="Reason"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_10sdp" />
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cv_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_35sdp"
+                        android:layout_below="@+id/tv_select_reason"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        app:cardCornerRadius="@dimen/_5sdp"
+                        android:background="@drawable/bg_card_border"
+                        android:elevation="0dp">
+                        <TextView
+                            android:id="@+id/tv_asset_names"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/white"
+                            android:gravity="center_vertical"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:paddingStart="@dimen/_10sdp"
+                            android:textColor="@color/grey_four"
+                            android:textSize="12dp" />
+                        <Spinner
+                            android:id="@+id/sp_categories"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="1dp">
+
+                        </Spinner>
+
+                    </androidx.cardview.widget.CardView>
+
+                </RelativeLayout>
+
+
+
+
+                <LinearLayout
+                    android:id="@+id/li_add_receipt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_below="@+id/rl_reason">
+
+                    <TextView
+                        android:id="@+id/tv_receipt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/attach_image_"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <ImageView
+                        android:id="@+id/iv_add_receipt_ar_collection"
+                        android:layout_width="@dimen/_70sdp"
+                        android:layout_height="@dimen/_70sdp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:scaleType="fitXY"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:contentDescription="@string/cheque_image"
+                        android:orientation="vertical"
+                        android:src="@drawable/addimage" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_price_change"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_reason_image"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_5sdp">
+                <TextView
+                    android:id="@+id/tv_item_price_update_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:text="@string/Price_Update_Range"
+                    android:textColor="@color/red_dark"
+                    android:textSize="@dimen/_8sdp" />
+
+                <LinearLayout
+                    android:id="@+id/ll_head"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_below="@+id/tv_item_price_update_desc"
+                    >
+
+                    <TextView
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="@string/UOM"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="@string/Std_Price"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="@string/return_price"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        android:layout_width="@dimen/_90sdp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="@string/price_range"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="@string/Update_Price"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_9sdp"
+                        android:textStyle="italic" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_uom_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/ll_head"
+                    android:layout_marginTop="@dimen/_10sdp" />
+
+
+            </RelativeLayout>
+
+
+
+
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+    <RelativeLayout
+        android:id="@+id/rl_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_30sdp">
+
+        <!--            <Button-->
+        <!--                android:id="@+id/btn_promo_details"-->
+        <!--                android:layout_width="@dimen/_80sdp"-->
+        <!--                android:layout_height="@dimen/_25sdp"-->
+        <!--                android:layout_alignParentStart="true"-->
+        <!--                android:layout_marginTop="@dimen/_10sdp"-->
+        <!--                android:layout_marginBottom="@dimen/_10sdp"-->
+        <!--                android:background="@drawable/button_blue2"-->
+        <!--                android:elevation="5dp"-->
+        <!--                android:fontFamily="@font/segoe_ui_regular"-->
+        <!--                android:padding="@dimen/_2sdp"-->
+        <!--                android:text="Promo.Details"-->
+        <!--                android:textAllCaps="false"-->
+        <!--                android:textColor="@color/white"-->
+        <!--                android:textSize="@dimen/_11sdp"-->
+        <!--                android:textStyle="normal" />-->
+
+        <Button
+            android:id="@+id/btn_cancel"
+            android:layout_width="@dimen/_90sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_alignParentStart="true"
+            android:background="@drawable/bg_cancel"
+            android:elevation="5dp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:padding="@dimen/_2sdp"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="normal" />
+
+        <Button
+            android:id="@+id/btn_confirm"
+            android:layout_width="@dimen/_90sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/button_green"
+            android:elevation="5dp"
+            android:padding="@dimen/_2sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="@string/confirm"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_11sdp" />
+    </RelativeLayout>
+
+</RelativeLayout>

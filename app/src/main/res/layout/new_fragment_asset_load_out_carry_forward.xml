@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_header_curved"
+    android:padding="@dimen/_20sdp">
+    <!-- Header: Cancel Button -->
+
+    <RelativeLayout
+        android:id="@+id/rl_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_5sdp">
+        <ImageView
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/close_circle_svgrepo_com"
+            android:id="@+id/iv_cancel"/>
+
+        <TextView
+            android:id="@+id/tv_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:drawableTint="#FF5252"
+            android:fontFamily="@font/inter_medium"
+            android:text="Cancel"
+            android:textColor="#FF5252"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:textSize="@dimen/_10sdp"
+            android:layout_toEndOf="@+id/iv_cancel"
+            />
+    </RelativeLayout>
+    <!-- Asset Code -->
+    <TextView
+        android:id="@+id/tv_asset_code"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ast-007"
+        android:textColor="#212121"
+        android:textSize="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_centerHorizontal="true"
+        android:fontFamily="@font/poppins_semibold"
+        android:layout_below="@+id/rl_cancel"/>
+    <TextView
+        android:id="@+id/tv_asset_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="NEW AL WAFA RTL3714 - HYPERMARKET LLC BR-2"
+        android:textColor="#555555"
+        android:textSize="@dimen/_10sdp"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:fontFamily="@font/poppins_regular"
+        android:lineSpacingExtra="2dp"
+        android:layout_below="@+id/tv_asset_code"/>
+
+    <LinearLayout
+        android:id="@id/iv_calender1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_below="@+id/tv_asset_title">
+        <TextView
+            android:id="@+id/tv_start_date_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Select_Date"
+            android:textColor="#777777"
+            android:textSize="@dimen/_9sdp"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:fontFamily="@font/inter_medium" />
+        <RelativeLayout
+            android:id="@+id/cv_start_date_new_cus"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_marginTop="10dp"
+            android:paddingHorizontal="5dp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_card_border">
+            <TextView
+                android:id="@+id/tv_startdate_trade_license"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_centerVertical="true"
+                android:text="mm/dd/yyyy"
+                android:textColor="#333333"
+                android:textSize="@dimen/_9sdp"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:fontFamily="@font/roboto_regular"
+                android:gravity="center"/>
+            <ImageView
+                android:id="@+id/iv_calender1"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@drawable/calenderassetn"
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:tint="#F64343" />
+        </RelativeLayout>
+    </LinearLayout>
+    <!-- Proceed Button -->
+    <Button
+        android:id="@+id/btn_load"
+        android:layout_width="@dimen/_150sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:text="@string/proceed"
+        android:textColor="@android:color/white"
+        android:background="@drawable/button_blue_proceed"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:textAllCaps="false"
+        android:textSize="@dimen/_10sdp"
+        android:textStyle="bold"
+        android:fontFamily="@font/inter_bold"
+        android:stateListAnimator="@null"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/iv_calender1"/>
+</RelativeLayout>

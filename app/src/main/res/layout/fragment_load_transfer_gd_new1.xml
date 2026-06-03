@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+    <RelativeLayout
+        android:id="@+id/rl_bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="5dp"
+        android:background="@drawable/nonbatch_curved"
+        android:elevation="8dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+            <!-- Cancel Button Header -->
+            <RelativeLayout
+                android:id="@+id/rl_header_cancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp">
+                <TextView
+                    android:id="@+id/tv_cancel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:drawableStart="@drawable/close_circle_svgrepo_com"
+                    android:drawableTint="#FF5252"
+                    android:drawablePadding="8dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:gravity="center"
+                    android:text="Cancel"
+                    android:textColor="#FF5252"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+            <!-- Dynamic Header Insertion Point -->
+            <include
+                android:id="@+id/layout_header_placeholder"
+                layout="@layout/batchdetailheaderlayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"/>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_card_border">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView
+                            android:id="@+id/tv_sys_qty_load_transfer_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/current_stock"
+                            android:textColor="#666666"
+                            android:textSize="@dimen/_8sdp"
+                            android:fontFamily="@font/inter_medium" />
+                        <TextView
+                            android:id="@+id/tv_total_sys_qty_load_transfer_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:background="@drawable/bluepill"
+                            android:gravity="center"
+
+                            android:padding="@dimen/_3sdp"
+                            android:text="3486 PCS"
+                            android:textColor="#3E5BB2"
+                            android:textSize="@dimen/_6sdp"
+                            android:fontFamily="@font/inter_bold" />
+                    </RelativeLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/cardboarder1"
+
+                        >
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/tv_higher_sys_qty_load_transfer_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="LBX"
+                                android:textColor="#999999"
+                                android:textSize="9sp"
+                                android:fontFamily="@font/inter_medium" />
+
+                            <TextView
+                                android:id="@+id/tv_higher_sys_qtys_load_transfer_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/inter_bold"
+                                android:text="0"
+                                android:textColor="#333333"
+                                android:textSize="@dimen/_8sdp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#ffffff"
+                            android:layout_marginHorizontal="8dp"/>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginEnd="@dimen/_5sdp">
+                            <TextView
+                                android:id="@+id/tv_lower_sys_load_transfer_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PCS"
+                                android:textColor="#999999"
+                                android:textSize="9sp"
+                                android:fontFamily="@font/inter_medium" />
+                            <TextView
+                                android:id="@+id/tv_lower_sys_qty_load_transfer_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="0"
+                                android:textColor="#333333"
+                                android:textSize="@dimen/_8sdp"
+                                android:fontFamily="@font/inter_bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp">
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_card_border">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView
+                            android:id="@+id/tv_Offload_load_Transfer_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#666666"
+                            android:textSize="@dimen/_8sdp"
+                            android:text="@string/Transfer_Quantity"
+                            android:fontFamily="@font/inter_medium" />
+                        <TextView
+                            android:id="@+id/tvOffloadTotal_load_transfer_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:background="@drawable/greenpill"
+                            android:padding="@dimen/_3sdp"
+                            android:gravity="center"
+
+                            android:text="3486 PCS"
+                            android:textColor="#46B23E"
+                            android:textSize="@dimen/_6sdp"
+                            android:fontFamily="@font/inter_bold" />
+                    </RelativeLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/cardborder"
+                        >
+                        <!-- LBX Control -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <RelativeLayout
+                                android:layout_width="@dimen/_60sdp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:layout_marginEnd="@dimen/_10sdp"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:background="@drawable/nonbatch"
+                                >
+                                <Spinner
+                                    android:id="@+id/sp_Offload_load_Transfer_fragment"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginStart="@dimen/_3sdp"
+                                    android:layout_marginEnd="@dimen/_3sdp"
+                                    android:paddingTop="@dimen/_4sdp"
+                                    android:background="@drawable/droplist_new1"
+                                    android:popupBackground="@color/background" />
+                            </RelativeLayout>
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="@dimen/_10sdp">
+                                <RelativeLayout
+                                    android:id="@+id/rl_offload_minus_higher_load_Transfer_fragment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:background="@drawable/bluebackground"
+                                    >
+                                    <ImageView
+                                        android:id="@+id/iv_minus_Offload_load_Transfer_fragment"
+                                        android:layout_width="@dimen/_15sdp"
+                                        android:layout_height="@dimen/_15sdp"
+                                        android:src="@drawable/minussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                                <EditText
+
+                                    android:id="@+id/et_Offload_load_Transfer_fragment"
+                                    android:layout_width="@dimen/_50sdp"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginHorizontal="4dp"
+                                    android:background="@drawable/edittextbg"
+                                    android:gravity="center"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:layout_marginEnd="@dimen/_5sdp"
+                                    android:inputType="numberDecimal"
+                                    android:text="0"
+                                    android:textColor="#3366FF"
+                                    android:textSize="@dimen/_8sdp"
+                                    android:fontFamily="@font/inter_bold"/>
+                                <RelativeLayout
+                                    android:id="@+id/rl_plus_offload_higher_load_transfer_gd_fragment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:background="@drawable/bluebackground"
+                                    >
+                                    <ImageView
+                                        android:id="@+id/iv_Offload_plus_load_Transfer_fragment"
+                                        android:layout_width="@dimen/_15sdp"
+                                        android:layout_height="@dimen/_15sdp"
+                                        android:src="@drawable/plussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#ffffff"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"/>
+                        <!-- PCS Control -->
+                        <LinearLayout
+                            android:id="@+id/rl_parent_offload_lower_load_Transfer_fragment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <RelativeLayout
+                                android:id="@+id/rl_sp_offload_lower_load_Transfer_fragment"
+                                android:layout_width="@dimen/_60sdp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:layout_marginEnd="@dimen/_10sdp"
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:background="@drawable/nonbatch"
+
+                                >
+                                <Spinner
+                                    android:id="@+id/sp_offload_lower_load_Transfer_fragment"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginStart="@dimen/_3sdp"
+                                    android:layout_marginEnd="@dimen/_3sdp"
+                                    android:paddingTop="@dimen/_4sdp"
+                                    android:background="@drawable/droplist_new1"
+                                    android:popupBackground="@color/background" />
+                            </RelativeLayout>
+                            <LinearLayout
+                                android:id="@+id/li_offload_lower_uom_load_Transfer_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="@dimen/_10sdp">
+                                <RelativeLayout
+                                    android:id="@+id/rl_offload_lower_minus_load_Transfer_fragment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bluebackground"
+                                    android:padding="@dimen/_2sdp"
+                                    android:clickable="true"
+
+                                    >
+                                    <ImageView
+                                        android:id="@+id/iv_minus_offload_lower_load_Transfer_frag"
+                                        android:layout_width="@dimen/_15sdp"
+                                        android:layout_height="@dimen/_15sdp"
+                                        android:src="@drawable/minussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                                <EditText
+                                    android:id="@+id/et_offload_lower_load_Transfer_fragment"
+                                    android:layout_width="@dimen/_50sdp"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginHorizontal="4dp"
+                                    android:background="@drawable/edittextbg"
+                                    android:gravity="center"
+                                    android:inputType="numberDecimal"
+                                    android:text="0"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:layout_marginEnd="@dimen/_5sdp"
+                                    android:textColor="#3366FF"
+                                    android:textSize="@dimen/_8sdp"
+                                    android:fontFamily="@font/inter_bold"
+                                    />
+                                <RelativeLayout
+                                    android:id="@+id/rl_offload_plus_lower_load_Transfer_fragment"
+
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:background="@drawable/bluebackground"
+                                    android:clickable="true"
+                                    >
+                                    <ImageView
+                                        android:id="@+id/iv_plus_lower_load_Transfer_fragment"
+                                        android:layout_width="@dimen/_15sdp"
+                                        android:layout_height="@dimen/_15sdp"
+                                        android:src="@drawable/plussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp" >
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_card_border">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView
+                            android:id="@+id/tv_bal_qty_load_transfer_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/Balance_Van_Stock"
+                            android:textColor="#666666"
+                            android:textSize="@dimen/_8sdp"
+                            android:fontFamily="@font/inter_medium" />
+                        <TextView
+                            android:id="@+id/tv_bal_total_qty_load_transfer_fragment"
+                            android:gravity="center"
+
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:background="@drawable/rosepill"
+                            android:padding="@dimen/_3sdp"
+
+                            android:text="3486 PCS"
+                            android:textColor="#B23E3E"
+                            android:textSize="@dimen/_6sdp"
+                            android:fontFamily="@font/inter_bold" />
+                    </RelativeLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/cardboarder1"
+                        >
+                        <!-- LBX Control -->
+                        <LinearLayout
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <Spinner
+                                    android:visibility="invisible"
+                                    android:id="@+id/sp_higher_bal_load_transfer_qty_fragment"
+                                    android:layout_width="7dp"
+                                    android:layout_height="@dimen/_7sdp"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:fontFamily="@font/inter_medium"
+                                    android:text="LBX"
+                                    android:textColor="#999999"
+                                    android:textSize="@dimen/_6sdp" />
+
+                                <TextView
+                                    android:id="@+id/sp_load_in_qty_fragment_text"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/inter_medium"
+                                    android:gravity="center"
+                                    android:text="LBX"
+                                    android:textColor="#999999"
+
+                                    android:textSize="9sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center">
+                                <RelativeLayout
+                                    android:id="@+id/rl_li_minus_higher_load_in_frag"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:background="@drawable/bluebackground"
+                                    android:visibility="gone"
+                                    >
+
+                                    <ImageView
+                                        android:id="@+id/btn_adj_lbx_minus"
+                                        android:layout_width="@dimen/_10sdp"
+                                        android:layout_height="@dimen/_10sdp"
+                                        android:src="@drawable/minussign"
+                                        />
+                                </RelativeLayout>
+                                <!--                                <EditText-->
+                                <!--                                    android:id="@+id/et_higher_bal_load_transfer_fragment"-->
+                                <!--                                    android:layout_width="@dimen/_50sdp"-->
+                                <!--                                    android:layout_height="@dimen/_20sdp"-->
+                                <!--                                    android:layout_marginHorizontal="4dp"-->
+                                <!--                                    android:background="@drawable/edittextbg"-->
+                                <!--                                    android:gravity="center"-->
+                                <!--                                    android:inputType="numberDecimal"-->
+                                <!--                                    android:text="48"-->
+                                <!--                                    android:layout_marginStart="@dimen/_5sdp"-->
+                                <!--                                    android:layout_marginEnd="@dimen/_5sdp"-->
+                                <!--                                    android:textColor="#3366FF"-->
+                                <!--                                    android:textSize="@dimen/_6sdp"-->
+                                <!--                                    android:fontFamily="@font/inter_bold" />-->
+                                <TextView
+                                    android:id="@+id/et_higher_bal_load_transfer_fragment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/inter_bold"
+                                    android:text="0"
+                                    android:textColor="#333333"
+                                    android:textSize="@dimen/_8sdp" />
+                                <RelativeLayout
+                                    android:id="@+id/rl_li_qty_plus_higher_load_in_frag"
+
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:background="@drawable/bluebackground"
+                                    android:visibility="gone"
+
+                                    >
+                                    <ImageView
+                                        android:id="@+id/btn_adj_lbx_plus"
+                                        android:layout_width="@dimen/_10sdp"
+                                        android:layout_height="@dimen/_10sdp"
+                                        android:src="@drawable/plussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#ffffff"
+                            android:layout_marginHorizontal="8dp"/>
+                        <!-- PCS Control -->
+                        <RelativeLayout
+                            android:layout_marginTop="@dimen/_7sdp"
+
+                            android:id="@+id/rl_parent_bal_van_stk_lower_load_transfer_fragment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:id="@+id/ll_parent_bal_van_stk_lower_load_transfer_fragment"
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <Spinner
+                                    android:visibility="invisible"
+                                    android:id="@+id/sp_lower_bal_qty_load_transfer_fragment"
+                                    android:layout_width="7dp"
+                                    android:layout_height="@dimen/_7sdp"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:fontFamily="@font/inter_medium"
+                                    android:text="LBX"
+                                    android:textColor="#999999"
+                                    android:textSize="@dimen/_6sdp" />
+                                <TextView
+
+                                    android:id="@+id/sp_load_qty_right_fragment_txt"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/inter_medium"
+                                    android:gravity="center"
+                                    android:text="PCS"
+                                    android:textColor="#999999"
+                                    android:textSize="9sp" />
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:layout_below="@+id/ll_parent_bal_van_stk_lower_load_transfer_fragment">
+                                <RelativeLayout
+
+                                    android:id="@+id/rl_li_minus_lower_load_in_frag"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:visibility="gone"
+
+                                    android:background="@drawable/bluebackground"
+                                    >
+                                    <ImageView
+                                        android:id="@+id/btn_adj_pcs_minus"
+                                        android:layout_width="@dimen/_10sdp"
+                                        android:layout_height="@dimen/_10sdp"
+                                        android:src="@drawable/minussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                                <!--                                <EditText-->
+                                <!--                                    android:id="@+id/et_lower_bal_qty_load_transfer_fragment"-->
+                                <!--                                    android:layout_width="@dimen/_50sdp"-->
+                                <!--                                    android:layout_height="@dimen/_20sdp"-->
+                                <!--                                    android:layout_marginHorizontal="4dp"-->
+                                <!--                                    android:background="@drawable/edittextbg"-->
+                                <!--                                    android:gravity="center"-->
+                                <!--                                    android:inputType="numberDecimal"-->
+                                <!--                                    android:layout_marginStart="@dimen/_5sdp"-->
+                                <!--                                    android:layout_marginEnd="@dimen/_5sdp"-->
+                                <!--                                    android:text="48"-->
+                                <!--                                    android:textColor="#3366FF"-->
+                                <!--                                    android:textSize="@dimen/_6sdp"-->
+                                <!--                                    android:fontFamily="@font/inter_bold" />-->
+                                <TextView
+                                    android:id="@+id/et_lower_bal_qty_load_transfer_fragment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="0"
+                                    android:textColor="#333333"
+                                    android:textSize="@dimen/_8sdp"
+                                    android:fontFamily="@font/inter_bold" />
+                                <RelativeLayout
+                                    android:id="@+id/rl_li_plus_lower_load_in_frag"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/_2sdp"
+                                    android:visibility="gone"
+
+                                    android:background="@drawable/bluebackground"
+                                    >
+                                    <ImageView
+                                        android:id="@+id/btn_adj_pcs_plus"
+                                        android:layout_width="@dimen/_10sdp"
+                                        android:layout_height="@dimen/_10sdp"
+                                        android:src="@drawable/plussign"
+                                        android:layout_centerInParent="true"/>
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </RelativeLayout>            <!-- Confirm Button -->
+            <TextView
+                android:id="@+id/btn_confirm_load_transfer_fragment"
+                android:layout_width="@dimen/_150sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:background="@drawable/bg_button_blue"
+                android:gravity="center"
+                android:text="Confirm"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/inter_bold"
+                android:padding="12dp"
+                android:layout_gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

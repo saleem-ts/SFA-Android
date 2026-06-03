@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.AppBarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rectangle_white_gradient"
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp"
+
+
+    >
+
+    <RelativeLayout
+        android:id="@+id/rl_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rl_back"
+            android:layout_width="@dimen/_45sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_centerVertical="true"
+            >
+
+            <ImageView
+                android:id="@+id/iv_back"
+                android:layout_width="@dimen/_13sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:rotationY="@integer/mirror_flip"
+                android:src="@drawable/next"
+                tools:ignore="ContentDescription" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tv_activity_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@+id/rl_back"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:hint="service job- Take action"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="bold" />
+
+        <RelativeLayout
+            android:id="@+id/rl_menu_layout"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="20dp"
+            android:visibility="invisible"
+
+            >
+
+            <ImageView
+                android:id="@+id/iv_menu"
+                android:layout_width="50dp"
+                android:layout_height="30dp"
+                android:paddingTop="@dimen/_5sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:scaleType="centerInside"
+                android:visibility="invisible"
+                android:src="@drawable/menu"
+                tools:ignore="ContentDescription" />
+
+
+        </RelativeLayout>
+        <ImageView
+            android:id="@+id/iv_menu_approval_delete"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:paddingTop="@dimen/_5sdp"
+            android:scaleType="centerInside"
+            android:src="@drawable/options"
+            android:visibility="invisible"
+            tools:ignore="ContentDescription" />
+        <RelativeLayout
+            android:id="@+id/rl_info_layout"
+            android:layout_width="@dimen/_80sdp"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_alignParentEnd="true"
+            android:visibility="gone"
+            android:layout_marginEnd="@dimen/_10sdp"
+
+            >
+
+
+
+            <ImageView
+                android:id="@+id/iv_information"
+                android:layout_width="50dp"
+                android:layout_height="30dp"
+                android:paddingTop="@dimen/_5sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:scaleType="centerInside"
+                android:visibility="visible"
+                android:src="@drawable/information"
+                tools:ignore="ContentDescription" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_print"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/_10sdp"
+
+            >
+
+            <ImageView
+                android:id="@+id/sw_on_call"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/print"
+                android:layout_centerVertical="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="@dimen/_3sdp"
+                />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/sw_on_call"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:letterSpacing="0.05"
+                android:text="@string/Print_Invoice"
+                android:textSize="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_centerHorizontal="true"
+                android:textColor="@color/grey_four" />
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+</com.google.android.material.appbar.AppBarLayout>

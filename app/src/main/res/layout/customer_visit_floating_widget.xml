@@ -1,0 +1,85 @@
+﻿<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_customer_visit_floating_widget">
+
+    <FrameLayout
+        android:id="@+id/fl_swipe_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="4dp">
+        <LinearLayout
+            android:id="@+id/customer_floating_widget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_customer_visit_floating"
+            android:elevation="0dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/_10sdp"
+                >
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+
+                    android:background="@drawable/bg_internal_red_button">
+                    <ImageView
+                        android:id="@+id/iv_customer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/ongoing"
+                        android:rotationY="@integer/mirror_flip"
+                        android:layout_marginEnd="@dimen/_3sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ongoingAction"
+                        android:textColor="@color/red8"
+                        android:textSize="@dimen/_6sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:layout_marginEnd="@dimen/_5sdp"
+
+                        />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/customerStarted"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_14sdp" />
+
+                <TextView
+                    android:id="@+id/tv_customer_detail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="A029004 - Denesik, Marquardt and Hodkiewicz"
+                    android:textColor="@color/black2"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+            <ImageView
+                android:id="@+id/iv_cus_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/cus_ongoing"
+                android:layout_marginEnd="@dimen/_10sdp"
+                />
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

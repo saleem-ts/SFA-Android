@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+    <!-- Header Toolbar (Pinned to Top) -->
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true" />
+    <!-- Main Parent -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_above="@+id/footerLayout"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp">
+
+        <!-- ============================= -->
+        <!-- 1️⃣ COUPON CARD SECTION -->
+        <!-- ============================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp"
+            android:background="@drawable/bg_coupon_card">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Left Section -->
+                <LinearLayout
+                    android:id="@+id/ll_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingBottom="@dimen/_2sdp">
+
+                    <ImageView
+                        android:id="@+id/img_icon"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:src="@drawable/coupon_collection"
+                        android:scaleType="centerInside" />
+
+                    <TextView
+                        android:id="@+id/tv_book_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_4sdp"
+                        android:text="BE10001867"
+                        android:textColor="@color/black4"
+                        android:textSize="@dimen/_10sdp"
+                        android:fontFamily="@font/inter_semibold"/>
+                </LinearLayout>
+                <!-- Coupon Name -->
+                <TextView
+                    android:id="@+id/tv_coupon_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/ll_top"
+                    android:layout_alignStart="@id/ll_top"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/_70sdp"
+                    android:text="0005GC - 5 Gallon Coupon"
+                    android:textColor="@color/black4"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/inter_medium"/>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="@dimen/_55sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp">
+                <!-- Right Image -->
+                <ImageView
+                    android:id="@+id/img_couponimage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:scaleType="centerCrop" />
+                </androidx.cardview.widget.CardView>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+
+        <!-- ============================= -->
+        <!-- 2️⃣ HEADER + SELECT ALL -->
+        <!-- ============================= -->
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_7sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:text="@string/Coupon_Leaflets"
+                android:textColor="#000000"
+                android:fontFamily="@font/inter_medium"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:textSize="@dimen/_12sdp"
+                />
+
+            <LinearLayout
+                android:id="@+id/iv_un_checked"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="5dp"
+                android:paddingVertical="4dp">
+
+
+                <TextView
+                    android:id="@+id/tv_leafletcount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:text="12"
+                    android:textColor="#000000"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="@dimen/_12sdp" />
+            </LinearLayout>
+
+        </RelativeLayout>
+
+
+        <!-- ============================= -->
+        <!-- 3️⃣ SEARCH BOX (UNCHANGED) -->
+        <!-- ============================= -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/rel_search"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_below="@+id/ll_heading"
+            app:cardElevation="0dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/tab_spinner_filtering">
+
+                <!-- Search Icon -->
+                <ImageView
+                    android:id="@+id/iv_search"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:src="@drawable/search" />
+
+                <!-- Search Input -->
+                <EditText
+                    android:id="@+id/tv_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:layout_toStartOf="@id/iv_clear"
+                    android:layout_toEndOf="@id/iv_search"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:hint="@string/Search_here"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/_9sdp" />
+
+                <!-- Clear Icon -->
+                <ImageView
+                    android:id="@+id/iv_clear"
+                    android:layout_width="@dimen/_13sdp"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/clearsearch"
+                    android:visibility="invisible" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_below="@+id/rel_search_parent"
+            android:id="@+id/rv_couponitems"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:orientation="vertical">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </LinearLayout>
+    <include
+        android:id="@+id/footerLayout1"
+        layout="@layout/serialetailheaderlayout_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/footerLayout"
+        />
+    <include
+        android:id="@+id/footerLayout"
+        layout="@layout/loadoutdetailfooterlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
+
+</RelativeLayout>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/_55sdp"
+    android:layout_height="@dimen/_55sdp"
+    android:layout_margin="@dimen/_5sdp"
+    app:cardCornerRadius="@dimen/_10sdp"
+    tools:context=".KPIs.FieldserviceKpi.ServiceRequestKpi.ServiceRequestPreviousDetailKpi.PreviousServiceRequestImageKPiAdapter">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white_one">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_imageGallery"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:rotationY="0"
+            android:scaleType="fitXY"
+            android:src="@drawable/ic_attach_image"
+            tools:ignore="MissingConstraints" />
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

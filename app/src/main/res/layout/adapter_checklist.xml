@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    tools:context=".fieldservice.servicejob.itemparts.ServiceJobItemPartAdapter"
+    android:id="@+id/lin_item_list">
+
+
+
+        <RelativeLayout
+            android:id="@+id/rl_bad_stk_adapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+
+
+            >
+
+            <ImageView
+                android:id="@+id/iv_search_load_transfer"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:src="@drawable/unchecked"
+                tools:ignore="ContentDescription" />
+            <TextView
+                android:id="@+id/tv_item_code_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="apple juice 500 ml"
+                android:textAlignment="viewStart"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_10sdp"
+                android:layout_toEndOf="@+id/iv_search_load_transfer"
+                android:gravity="start" />
+
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+

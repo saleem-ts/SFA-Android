@@ -1,0 +1,88 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_assigned_survey_section"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_3sdp"
+    android:layout_marginStart="@dimen/_2sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_assigned_survey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="@dimen/_6sdp"
+        app:cardUseCompatPadding="true"
+        app:cardElevation="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_70sdp"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_card_border">
+
+
+            <TextView
+                android:id="@+id/tv_assigned_survey_progress_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4 of 12"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_14sdp"
+                android:fontFamily="@font/inter_semibold"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+            <TextView
+                android:id="@+id/tv_assigned_survey_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/assigned_surveys"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_below="@+id/tv_assigned_survey_progress_text"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"
+                android:fontFamily="@font/segoe_ui_regular" />
+
+
+            <FrameLayout
+                android:id="@+id/fl_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_2sdp"
+                >
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/circularProgressIndicatorAssignedSurvey"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    android:rotation="-90"
+                    app:indicatorDirectionCircular="clockwise"
+                    app:indicatorSize="@dimen/_40sdp"
+                    app:trackThickness="@dimen/_4sdp"
+                    app:trackColor="@color/red4"
+                    app:indicatorColor="@color/red3"
+                    />
+
+
+                <TextView
+                    android:id="@+id/tv_progress_percent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="35%"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

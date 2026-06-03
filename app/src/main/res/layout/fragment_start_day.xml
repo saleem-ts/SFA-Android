@@ -1,0 +1,475 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_item_parent_view_delivery_fragment"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="0dp"
+    android:gravity="center">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_delivery_fragment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        android:elevation="0dp"
+        app:cardCornerRadius="@dimen/_5sdp">
+
+        <RelativeLayout
+            android:id="@+id/rl_delivery_detail_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_asset_code_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/start_day"
+                android:textColor="#000000"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginStart="@dimen/_20sdp" />
+
+            <TextView
+                android:id="@+id/tv_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Cancel"
+                android:textColor="#F64343"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/poppins_medium"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_15sdp" />
+
+            <View
+                android:id="@+id/view_divider"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:layout_below="@id/tv_asset_code_label"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@color/grey_six" />
+
+   <RelativeLayout
+       android:layout_below="@id/view_divider"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+      >
+      <!--        vehicle-->
+      <RelativeLayout
+          android:id="@+id/rl_vehicle"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/_8sdp">
+         <TextView
+             android:id="@+id/tv_vehicle_text"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:gravity="center_horizontal"
+             android:text="@string/vehicle_text"
+             android:textSize="@dimen/_10sdp"
+             android:textColor="@color/greyish_black"
+             android:layout_toEndOf="@+id/iv_vehicle"
+             android:layout_marginStart="@dimen/_10sdp"
+             />
+
+         <ImageView
+             android:layout_marginStart="@dimen/_15sdp"
+             android:id="@+id/iv_vehicle"
+             android:layout_width="@dimen/_14sdp"
+             android:layout_height="@dimen/_14sdp"
+             android:src="@drawable/veh"
+             />
+
+
+            <RelativeLayout
+                android:id="@+id/cv_vehicle"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:layout_below="@+id/iv_vehicle"
+                android:background="@drawable/bg_input_fieldnew">
+            <TextView
+                android:id="@+id/VEHICLE"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium"
+                android:layout_centerVertical="true"
+                android:text="10.30AM"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_11sdp" />
+            <ImageView
+                android:id="@+id/iv_vehicle_click"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:padding="@dimen/_3sdp"
+                android:scaleType="centerInside"
+                android:src="@drawable/refresh_new"/>
+            </RelativeLayout>
+         <Button
+             android:visibility="gone"
+             android:layout_marginStart="@dimen/_10sdp"
+             android:layout_toEndOf="@+id/cv_vehicle"
+             android:id="@+id/btnVehicleChange"
+             android:layout_width="@dimen/_65sdp"
+             android:layout_height="@dimen/_25sdp"
+             android:background="@drawable/button_blue"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:textAlignment="center"
+             android:gravity="center"
+             android:text="@string/Change"
+             android:letterSpacing=".05"
+             android:textSize="@dimen/_11sdp"
+             android:textAllCaps="false"
+             android:textColor="@color/white_one"
+             android:textStyle="normal"
+             android:layout_marginTop="@dimen/_25sdp"/>
+
+      </RelativeLayout>
+
+      <!--        helpers-->
+
+      <RelativeLayout
+          android:id="@+id/rl_helper"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/_8sdp"
+          android:layout_below="@+id/rl_vehicle">
+         <TextView
+             android:id="@+id/tv_helper_text"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:gravity="center_horizontal"
+             android:text="@string/helpers"
+             android:textSize="@dimen/_10sdp"
+             android:textColor="@color/greyish_black"
+             android:layout_toEndOf="@+id/iv_helper"
+             android:layout_marginStart="@dimen/_10sdp"
+             />
+
+         <ImageView
+             android:layout_marginStart="@dimen/_15sdp"
+             android:id="@+id/iv_helper"
+             android:layout_width="@dimen/_14sdp"
+             android:layout_height="@dimen/_14sdp"
+             android:src="@drawable/hel"
+             />
+
+
+            <RelativeLayout
+                android:id="@+id/cv_helper1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:elevation="0dp"
+                android:layout_below="@+id/iv_helper"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:background="@drawable/bg_input_fieldnew">
+
+               <TextView
+                   android:id="@+id/tvHelper1"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_centerVertical="true"
+                   android:layout_marginStart="@dimen/_10sdp"
+                   android:fontFamily="@font/inter_medium"
+                   android:text="10.30AM"
+                   android:textColor="@color/black1"
+                   android:textSize="@dimen/_11sdp" />
+             <ImageView
+                android:id="@+id/iv_Helper_click"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:padding="@dimen/_3sdp"
+                android:scaleType="centerInside"
+                android:src="@drawable/refresh_new"/>
+            </RelativeLayout>
+         <Button
+             android:visibility="gone"
+             android:layout_marginStart="@dimen/_10sdp"
+             android:layout_toEndOf="@+id/cv_helper1"
+             android:id="@+id/btnHelper1Change"
+             android:layout_width="@dimen/_65sdp"
+             android:layout_height="@dimen/_25sdp"
+             android:background="@drawable/button_blue"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:textAlignment="center"
+             android:gravity="center"
+             android:text="@string/Change"
+             android:letterSpacing=".05"
+             android:textSize="@dimen/_11sdp"
+             android:textAllCaps="false"
+             android:textColor="@color/white_one"
+             android:textStyle="normal"
+             android:layout_marginTop="@dimen/_25sdp"/>
+
+            <RelativeLayout
+
+                android:id="@+id/cv_helper2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:elevation="0dp"
+                android:layout_below="@+id/cv_helper1"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:background="@drawable/bg_input_fieldnew">
+            <TextView
+                android:id="@+id/tvHelper2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium"
+                android:layout_centerVertical="true"
+                android:text="10.30AM"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_11sdp" />
+            <ImageView
+                android:id="@+id/iv_Helper1_click"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:padding="@dimen/_3sdp"
+                android:scaleType="centerInside"
+                android:src="@drawable/refresh_new"/>
+            </RelativeLayout>
+
+         <Button
+             android:visibility="gone"
+             android:layout_below="@+id/btnHelper1Change"
+             android:layout_marginStart="@dimen/_10sdp"
+             android:layout_toEndOf="@+id/cv_helper2"
+             android:id="@+id/btnHelper2Change"
+             android:layout_width="@dimen/_65sdp"
+             android:layout_height="@dimen/_25sdp"
+             android:background="@drawable/button_blue"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:textAlignment="center"
+             android:gravity="center"
+             android:text="@string/Change"
+             android:letterSpacing=".05"
+             android:textSize="@dimen/_11sdp"
+             android:textAllCaps="false"
+             android:textColor="@color/white_one"
+             android:textStyle="normal"
+             android:layout_marginTop="@dimen/_12sdp"/>
+      </RelativeLayout>
+
+      <!--        odo reading-->
+      <RelativeLayout
+          android:id="@+id/rl_odo"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/_10sdp"
+          android:layout_below="@+id/rl_helper">
+         <TextView
+             android:id="@+id/tv_odo_meter_text"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:gravity="center_horizontal"
+             android:text="@string/ODO_meter_reading"
+             android:textSize="@dimen/_10sdp"
+             android:textColor="@color/greyish_black"
+             android:layout_toEndOf="@+id/iv_odo"
+             android:layout_marginStart="@dimen/_10sdp"
+             />
+
+         <ImageView
+             android:layout_marginStart="@dimen/_15sdp"
+             android:id="@+id/iv_odo"
+             android:layout_width="@dimen/_14sdp"
+             android:layout_height="@dimen/_14sdp"
+             android:src="@drawable/odo1"
+             />
+
+         <RelativeLayout
+             android:id="@+id/rl_odo_reading"
+             android:layout_width="match_parent"
+             android:layout_height="@dimen/_30sdp"
+             android:layout_below="@+id/iv_odo"
+             android:layout_marginTop="@dimen/_10sdp"
+             android:layout_marginBottom="@dimen/_1sdp"
+             android:layout_marginStart="@dimen/_15sdp"
+             android:layout_marginEnd="@dimen/_15sdp"
+             android:background="@drawable/bg_input_fieldnew">
+
+            <EditText
+                android:id="@+id/et_odo_reading"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/inter_medium"
+                android:hint="@string/plz_enter_odo_meter_reading"
+                android:inputType="number"
+                android:maxLines="1"
+                android:maxLength="10"
+                android:textSize="@dimen/_11sdp"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingEnd="@dimen/_10sdp"
+                tools:ignore="Autofill" />
+
+         </RelativeLayout>
+      </RelativeLayout>
+
+      <RelativeLayout
+          android:id="@+id/rl_pwd"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/_5sdp"
+          android:layout_below="@+id/rl_odo">
+
+         <TextView
+             android:id="@+id/tv_password_text"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:fontFamily="@font/segoe_ui_regular"
+             android:gravity="center_horizontal"
+             android:text="@string/password"
+             android:textSize="@dimen/_10sdp"
+             android:textColor="@color/greyish_black"
+             android:layout_marginTop="@dimen/_10sdp"
+             android:layout_toEndOf="@+id/iv_pwd"
+             android:layout_marginStart="@dimen/_10sdp"
+             />
+
+         <ImageView
+             android:layout_marginStart="@dimen/_15sdp"
+             android:id="@+id/iv_pwd"
+             android:layout_width="@dimen/_14sdp"
+             android:layout_height="@dimen/_14sdp"
+             android:src="@drawable/password1"
+             android:layout_marginTop="@dimen/_10sdp"
+             />
+
+
+         <RelativeLayout
+             android:id="@+id/rl_password"
+             android:layout_width="match_parent"
+             android:layout_height="@dimen/_30sdp"
+             android:layout_below="@+id/tv_password_text"
+             android:layout_marginTop="@dimen/_8sdp"
+             android:layout_marginBottom="@dimen/_1sdp"
+             android:layout_marginStart="@dimen/_15sdp"
+             android:layout_marginEnd="@dimen/_15sdp"
+             android:background="@drawable/bg_input_fieldnew">
+
+            <EditText
+                android:id="@+id/et_start_day_password"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/inter_medium"
+                android:hint="@string/Please_enter_password"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textSize="@dimen/_11sdp"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingEnd="@dimen/_35sdp"
+                tools:ignore="Autofill"
+                android:textAlignment="viewStart"/>
+
+            <ImageView
+                android:id="@+id/iv_pass_show_start_day"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:padding="@dimen/_3sdp"
+                android:scaleType="centerInside"
+                android:src="@drawable/hide" />
+
+         </RelativeLayout>
+
+         <!--         <Button-->
+<!--             android:id="@+id/btn_start_your_day"-->
+<!--             android:layout_marginBottom="@dimen/_10sdp"-->
+<!--             android:layout_width="wrap_content"-->
+<!--             android:layout_height="@dimen/_30sdp"-->
+<!--             android:background="@drawable/button_blue_proceed"-->
+<!--             android:fontFamily="@font/segoe_ui_regular"-->
+<!--             android:layout_alignParentEnd="true"-->
+<!--             android:gravity="center"-->
+<!--             android:text="@string/start_your_day"-->
+<!--             android:letterSpacing=".05"-->
+<!--             android:textSize="@dimen/_11sdp"-->
+<!--             android:textAllCaps="false"-->
+<!--             android:textColor="@color/white_one"-->
+<!--             android:textStyle="normal"-->
+<!--             android:layout_below="@id/cv_password"-->
+<!--             android:layout_marginTop="@dimen/_18sdp"-->
+<!--             android:layout_marginEnd="@dimen/_30sdp"-->
+<!--             />-->
+         <Button
+             android:id="@+id/btn_start_your_day"
+             android:layout_width="@dimen/_120sdp"
+             android:layout_height="@dimen/_30sdp"
+             android:background="@drawable/button_blue_startday"
+             android:elevation="0dp"
+             android:fontFamily="@font/roboto_medium"
+             android:text="@string/start_my_day"
+             android:textAllCaps="false"
+             android:textColor="#FAFAFE"
+             android:textSize="16dp"
+             android:clickable="true"
+             android:layout_below="@id/rl_password"
+             android:layout_alignParentEnd="true"
+             android:layout_marginBottom="@dimen/_10sdp"
+             android:layout_marginTop="@dimen/_18sdp"
+             android:layout_marginEnd="@dimen/_30sdp"
+
+             />
+
+         <TextView
+             android:id="@+id/btn_back"
+             android:layout_width="@dimen/_70sdp"
+             android:layout_height="@dimen/_30sdp"
+             android:text="@string/Back"
+             android:layout_marginBottom="@dimen/_15sdp"
+             android:fontFamily="@font/roboto_medium"
+             android:gravity="center"
+             android:letterSpacing=".05"
+             android:textSize="@dimen/_11sdp"
+             android:textAllCaps="false"
+             android:layout_below="@id/rl_password"
+             android:textColor="@color/black1"
+
+             android:layout_marginTop="@dimen/_18sdp"
+             android:layout_marginStart="@dimen/_30sdp"/>
+
+         <Space
+             android:layout_width="8dp"
+             android:layout_height="wrap_content" />
+
+
+
+      </RelativeLayout>
+
+   </RelativeLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

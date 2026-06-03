@@ -1,0 +1,131 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_planned_visit_section"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_3sdp"
+    android:layout_marginStart="@dimen/_3sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_planned_visit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        app:cardCornerRadius="@dimen/_5sdp"
+        app:cardUseCompatPadding="true"
+        app:cardElevation="0dp">
+
+        <RelativeLayout
+             android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_card_border">
+
+
+                <TextView
+                    android:id="@+id/tv_plannedvisit_progress_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_14sdp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:padding="@dimen/_1sdp"/>
+
+                <TextView
+                    android:id="@+id/tv_plannedvisit_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/Planned_Visited"
+                    android:textColor="@color/black2"
+                    android:textSize="@dimen/_10sdp"
+                    android:layout_below="@+id/tv_plannedvisit_progress_text"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:padding="@dimen/_1sdp"
+                    android:fontFamily="@font/segoe_ui_regular" />
+
+            <!-- Horizontal layout for leaderboard + points -->
+            <!-- Horizontal layout for leaderboard + points -->
+            <LinearLayout
+                android:id="@+id/layout_points_leaderboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_plannedvisit_label"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Points badge (TOP visually) -->
+                <TextView
+                    android:id="@+id/tv_plannedvisit_count"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_1sdp"
+                    android:text="100 pts"
+                    android:textColor="@color/white_two"
+                    android:textSize="@dimen/_6sdp"
+                    android:gravity="center"
+                    android:background="@drawable/oval_plannedvisit"
+                    android:fontFamily="@font/inter_medium"
+                    android:elevation="1dp" />
+
+                <!-- Leaderboard (slides under points) -->
+                <TextView
+                    android:id="@+id/tv_leaderboard"
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-5dp"
+                android:background="@drawable/cloud_leaderboard"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:gravity="center"
+                android:padding="@dimen/_2sdp"
+                android:text="@string/leaderboard"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_6sdp" />
+            </LinearLayout>
+
+
+            <FrameLayout
+                android:id="@+id/fl_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_2sdp"
+
+                >
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/circularProgressIndicator"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    android:rotation="-90"
+                    app:indicatorDirectionCircular="clockwise"
+                    app:indicatorSize="@dimen/_40sdp"
+                    app:trackThickness="@dimen/_4sdp"
+                    app:trackColor="@color/teallight"
+                     app:indicatorColor="@color/tealdrk"
+
+                   />
+
+                <TextView
+                    android:id="@+id/tv_progress_percent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="0%"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

@@ -1,0 +1,46 @@
+<ripple
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:color="@color/grey_one"
+    tools:ignore="NewApi">
+
+    <item>
+        <selector>
+            <item android:state_enabled="true">
+                <shape android:shape="rectangle">
+                    <corners
+                        android:bottomRightRadius="300dp"
+                        android:bottomLeftRadius="300dp"
+                        android:topLeftRadius="300dp"
+                        android:topRightRadius="300dp"/>
+
+                    <solid android:color="@color/blue_four" />
+                </shape>
+            </item>
+
+            <item android:state_enabled="false">
+                <shape android:shape="rectangle">
+                    <corners
+                        android:bottomRightRadius="300dp"
+                        android:bottomLeftRadius="300dp"
+                        android:topLeftRadius="300dp"
+                        android:topRightRadius="300dp" />
+
+                    <solid android:color="@color/grey_one" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+
+    <item
+        android:id="@android:id/mask"
+        android:state_pressed="true"
+        tools:ignore="NewApi">
+        <shape android:shape="rectangle">
+            <corners android:radius="300dp" />
+            <solid android:color="@color/grey_one" />
+
+        </shape>
+    </item>
+
+</ripple>

@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_inventory_history"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    >
+        <include
+            android:id="@+id/abl_customer_selection"
+            layout="@layout/container_app_bar_layout"
+            />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_search_inv_history"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_below="@+id/abl_customer_selection"
+            android:layout_marginStart="@dimen/_10sdp"
+            app:cardCornerRadius="5dp"
+            android:layout_marginEnd="@dimen/_53sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_15sdp">
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+
+                >
+
+                <ImageView
+                    android:id="@+id/iv_search_inventory_history"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:src="@drawable/search"
+                    tools:ignore="ContentDescription" />
+
+                <EditText
+                    android:id="@+id/et_search_inv_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:hint="@string/search_item"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:layout_toEndOf="@+id/iv_search_inventory_history"
+                    android:layout_toStartOf="@+id/iv_clear_inv_history"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:textSize="@dimen/_9sdp"
+                    android:maxLines="1"
+                    android:inputType="text"
+                    android:imeOptions="actionDone"
+                    android:textAlignment="viewStart"
+                    />
+
+                <ImageView
+                    android:id="@+id/iv_clear_inv_history"
+                    android:layout_width="@dimen/_13sdp"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:scaleType="centerInside"
+                    android:visibility="invisible"
+                    android:src="@drawable/clear" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+        <RelativeLayout
+            android:id="@+id/rl_filter_inventory_history"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/abl_customer_selection">
+            <ImageView
+                android:id="@+id/iv_filter_dot_inv_history"
+                android:layout_width="@dimen/_5sdp"
+                android:layout_height="@dimen/_5sdp"
+                android:src="@drawable/greendot"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_8sdp"/>
+            <ImageView
+                android:id="@+id/iv_filter_inv_history"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_below="@+id/iv_filter_dot_inv_history"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:src="@drawable/filter"
+                />
+            <TextView
+                android:id="@+id/tv_filter_inventory_history"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/iv_filter_inv_history"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:textSize="@dimen/_7sdp"
+                android:text="@string/filter"
+                android:layout_marginTop="@dimen/_1sdp"/>
+        </RelativeLayout>
+        <TextView
+            android:id="@+id/tv_nodata_inv_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:text="@string/no_item_found"
+            android:textAlignment="center"
+            android:textSize="@dimen/_15sdp"
+            android:visibility="gone"
+            android:layout_below="@+id/cv_search_inv_history"
+            android:gravity="center_horizontal" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_items_inv_history"
+            android:layout_below="@+id/cv_search_inv_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            >
+        </androidx.recyclerview.widget.RecyclerView>
+    </RelativeLayout>

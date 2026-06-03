@@ -1,0 +1,145 @@
+package com.product.sfa.merchandising.customercomplaints;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+
+import androidx.appcompat.widget.AppCompatImageView;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+import com.product.sfa.R;
+import com.product.sfa.utils.customalertdialog.CustomAlertDialog;
+import com.product.sfa.utils.listeners.ImageCapturingCallBackListener;
+
+import org.checkerframework.checker.nullness.qual.NonNull;
+
+import java.util.List;
+
+public class CaptureImagePrdSpecAdaptor extends RecyclerView.Adapter<CaptureImagePrdSpecAdaptor.MyViewHolder> implements CustomAlertDialog.OnAlertButtonClickListeners{
+
+    //  private List<CaptureImageMerchandisingArrayList> captureImagePrdSpecList;
+    private List<Bitmap> captureImagePrdSpecList;
+    private Context context;
+    String fromPage;
+
+    ImageCapturingCallBackListener listener;
+
+    public CaptureImagePrdSpecAdaptor(List<Bitmap> captureImagePrdSpecList, Context context, String fromPage) {
+        this.captureImagePrdSpecList = captureImagePrdSpecList;
+        this.context = context;
+        this.fromPage = fromPage;
+        listener = (ImageCapturingCallBackListener) context;
+    }
+
+    @NonNull
+    @Override
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.adaptor_capture_image_merchandising, parent, false);
+        return new MyViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        //  CaptureImageMerchandisingArrayList captureImageMerchandisingArrayList = captureImagePrdSpecList.get(position);
+        try {
+            holder.iv_imageGallery.setImageBitmap(captureImagePrdSpecList.get(position));
+
+            holder.cvParent.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (fromPage.equals("customerOperation")) {
+                        if (position == captureImagePrdSpecList.size() - 1) {
+                            listener.captureImage();
+                        } else {
+                            listener.showImage(position);
+                        }
+                    } else {
+                        listener.showImage(position);
+                    }
+
+                }
+            });
+
+            if (fromPage.equals("customerOperation")) {
+                if (position == captureImagePrdSpecList.size() - 1) {
+                    holder.ivDelete.setVisibility(View.GONE);
+                } else {
+                    holder.ivDelete.setVisibility(View.VISIBLE);
+                }
+            } else {
+                holder.ivDelete.setVisibility(View.GONE);
+            }
+
+//        } else {
+//            holder.ivDelete.setVisibility(View.GONE);
+//            holder.cvParent.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View v) {
+//                    listener.showImage(position);
+//                }
+//            });
+//        }
+            holder.ivDelete.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    listener.deleteImage(position);
+                }
+            });
+        }
+        catch (Exception ex) {
+            StackTraceElement element = ex.getStackTrace()[0];
+            String location = "At: " + element.getFileName() + " (Line " + element.getLineNumber() + ")";
+            String fullMessage = String.valueOf(ex) + "\n" + location;
+            showAlertDialog(context.getResources().getString(R.string.alert), fullMessage, context.getResources().getString(R.string.ok), "", "");
+        }
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return captureImagePrdSpecList.size();
+    }
+
+    @Override
+    public void onAlertPositiveButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+
+    @Override
+    public void onAlertNegativeButtonClicked(Object tag, Object supplementaryValues) {
+
+    }
+
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
+
+        AppCompatImageView iv_imageGallery;
+        CardView cvParent;
+        ImageView ivDelete;
+
+        public MyViewHolder(@NonNull View itemView) {
+            super(itemView);
+            iv_imageGallery = itemView.findViewById(R.id.iv_imageGallery);
+            cvParent = itemView.findViewById(R.id.cv_adapter_parent);
+            ivDelete = itemView.findViewById(R.id.iv_delete);
+        }
+    }
+    private void showAlertDialog(String title, String description, String postiveBtn, String negtiveBtn, String tag) {
+        new CustomAlertDialog.Builder()
+                .with(context)
+                .setTitle(title)
+                .setDescription(description)
+                .setPositiveButtonText(postiveBtn)
+                .setNegativeButtonText(negtiveBtn)
+                .setTag(tag)
+                .setListener(this)
+                .isCancelable(true)
+                .show();
+    }
+
+
+}

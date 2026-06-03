@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/View_Closed_Requests"
+        android:title="@string/view_resolved_requests" />
+</menu>

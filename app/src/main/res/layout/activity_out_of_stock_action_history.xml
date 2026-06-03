@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:paddingBottom="@dimen/_10sdp"
+   >
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/abl_customer_selection">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <RelativeLayout
+                android:id="@+id/rl_items"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/Items"
+                    android:textColor="@color/grey_four"
+                    android:textSize="15dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_items"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="4"
+                    android:textColor="@color/grey_four"
+                    android:textSize="15dp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rl_items"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_20sdp"
+                android:layout_marginBottom="@dimen/_20sdp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_one"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_20sdp"
+                android:layout_above="@+id/rl_remarks"
+                android:layout_marginBottom="@dimen/_5sdp"/>
+
+            <RelativeLayout
+                android:id="@+id/rl_remarks"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/rv_items"
+                android:layout_marginTop="@dimen/_10sdp">
+
+                <TextView
+                    android:id="@+id/tv_remarks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/remarks"
+                    android:textSize="@dimen/_12sdp" />
+
+                <EditText
+                    android:id="@+id/et_notes_one_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_remarks"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/transparent"
+                    android:enabled="false"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:hint="Type here..."
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine"
+                    android:padding="5dp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    android:visibility="invisible"
+                    tools:ignore="Autofill"
+
+                    />
+
+                <RelativeLayout
+                    android:id="@+id/rel_divider_one_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_below="@+id/et_notes_one_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/grey_one"
+                    tools:ignore="UselessLeaf"
+
+                    />
+
+                <EditText
+                    android:id="@+id/et_notes_two_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rel_divider_one_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/transparent"
+                    android:enabled="false"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine"
+                    android:padding="5dp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    android:visibility="invisible"
+                    tools:ignore="Autofill,LabelFor"
+
+                    />
+
+                <RelativeLayout
+                    android:id="@+id/rel_divider_two_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_below="@+id/et_notes_two_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/grey_one"
+                    tools:ignore="UselessLeaf"
+
+                    />
+
+                <EditText
+                    android:id="@+id/et_notes_three_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rel_divider_two_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/transparent"
+                    android:enabled="false"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine"
+                    android:padding="5dp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    android:visibility="invisible"
+                    tools:ignore="Autofill,LabelFor"
+
+                    />
+
+                <RelativeLayout
+                    android:id="@+id/rel_divider_three_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_below="@+id/et_notes_three_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/grey_one"
+                    tools:ignore="UselessLeaf"
+
+                    />
+
+                <EditText
+                    android:id="@+id/et_notes_capture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignTop="@+id/et_notes_one_capture"
+                    android:layout_alignBottom="@id/rel_divider_three_capture"
+                    android:layout_marginStart="@dimen/_20sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@color/transparent"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="top|start"
+                    android:hint="Type here..."
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_26sdp"
+                    android:lines="3"
+                    android:maxLength="120"
+                    android:maxLines="3"
+                    android:padding="5dp"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_11sdp"
+                    tools:ignore="Autofill,LabelFor,TextFields"
+
+                    />
+            </RelativeLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

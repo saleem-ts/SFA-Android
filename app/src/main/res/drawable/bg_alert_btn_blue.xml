@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#99CFFF"> <!-- Ripple color -->
+    <!-- The normal (non-pressed) background -->
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <shape>
+                    <solid android:color="#99CFFF" />
+                    <corners android:radius="12dp" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <gradient
+                        android:type="linear"
+                        android:startColor="#377DF4"
+                        android:endColor="#377DF4"
+                        android:angle="0" />
+                    <corners android:radius="12dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

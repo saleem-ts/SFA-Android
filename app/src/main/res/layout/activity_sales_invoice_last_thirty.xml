@@ -1,0 +1,500 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:id="@+id/rl_sales_invoice_last30_days"
+    >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/abl_customer_selection"
+        >
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cv_start_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.03" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_cv_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.08" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_start_begin_left_one"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.05" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_start_end_right_two"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.40" />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_date_sales_invoice_last30_days"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="10dp"
+            android:elevation="@dimen/_5sdp"
+            app:layout_constraintBottom_toBottomOf="@id/gl_cv_start"
+            app:layout_constraintEnd_toEndOf="@id/gl_start_end_right_two"
+            app:layout_constraintStart_toStartOf="@id/gl_start_begin_left_one"
+            app:layout_constraintTop_toTopOf="@id/gl_cv_start_end"
+            >
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                >
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.20" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.80" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.10" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.20" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.24" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.74" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_end"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.35" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_start"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.90" />
+
+                <ImageView
+                    android:id="@+id/iv_date_sales_invoice_last30_days"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintTop_toTopOf="@+id/gl_start_image_top"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_start_image_bottom"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start_image_left"
+                    app:layout_constraintEnd_toEndOf="@+id/gl_start_image_right"
+                    android:src="@drawable/date"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_from_date_sales_invoice_last30_days"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/date"
+                    android:textSize="@dimen/_9sdp"
+                    android:textColor="@color/grey_four"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textStyle="bold"
+                    app:layout_constraintTop_toTopOf="@+id/gl_start_txt_top"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_start_txt_bottom"
+                    app:layout_constraintEnd_toEndOf="@+id/gl_start_txt_start"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start_txt_end"
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.45" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.55" />
+        <TextView
+            android:id="@+id/tv_to"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/To"
+            android:textSize="@dimen/_9sdp"
+            android:textColor="@color/grey_four"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textStyle="bold"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="@+id/gl_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_start"
+            app:layout_constraintTop_toTopOf="@id/gl_cv_start_end"
+            app:layout_constraintBottom_toBottomOf="@id/gl_cv_start"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_start_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.60" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_end_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.95" />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_date2_sales_invoice_last30_days"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="10dp"
+            android:elevation="@dimen/_5sdp"
+            app:layout_constraintBottom_toBottomOf="@id/gl_cv_start"
+            app:layout_constraintEnd_toEndOf="@id/gl_end_date"
+            app:layout_constraintStart_toStartOf="@id/gl_start_date"
+            app:layout_constraintTop_toTopOf="@id/gl_cv_start_end"
+            >
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                >
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_top1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.20" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_bottom1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.80" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_left1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.10" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_image_right1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.20" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_top1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.24" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_bottom1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent="0.74" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_end1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.35" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_txt_start1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.90" />
+
+                <ImageView
+                    android:id="@+id/iv_date2_sales_invoice_last30_days"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintTop_toTopOf="@+id/gl_start_image_top1"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_start_image_bottom1"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start_image_left1"
+                    app:layout_constraintEnd_toEndOf="@+id/gl_start_image_right1"
+                    android:src="@drawable/date"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_to_date_sales_invoice_last30_days"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/date"
+                    android:textSize="@dimen/_9sdp"
+                    android:textColor="@color/grey_four"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:textStyle="bold"
+                    app:layout_constraintTop_toTopOf="@+id/gl_start_txt_top1"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_start_txt_bottom1"
+                    app:layout_constraintEnd_toEndOf="@+id/gl_start_txt_start1"
+                    app:layout_constraintStart_toStartOf="@+id/gl_start_txt_end1"
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_filter1_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.13" />
+        <LinearLayout
+            android:id="@+id/li_filter1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="@+id/gl_filter1_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_filter1_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_start_begin_left_one"
+            >
+
+            <ImageView
+                android:id="@+id/iv_sales_checked_sales_invoice_last30_days"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_centerVertical="true"
+                android:layout_gravity="center"
+                android:src="@drawable/checked"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_sales_sales_invoice_last30_days"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_50sdp"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_four"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/sales" />
+
+            <ImageView
+                android:id="@+id/iv_gd_return_checked_sales_invoice_last30_days"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_gravity="center"
+                android:scaleType="fitXY"
+                android:src="@drawable/checked" />
+            <TextView
+                android:id="@+id/tv_good_return_sales_invoice_last30_days"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_50sdp"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_four"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/good_return" />
+
+        </LinearLayout>
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_filter2_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.15" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_filter2_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.18" />
+        <LinearLayout
+            android:id="@+id/li_filter2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="@+id/gl_filter2_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_filter2_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_start_begin_left_one"
+            >
+
+            <ImageView
+                android:id="@+id/iv_bd_return_checked_sales_invoice_last30_days"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_centerVertical="true"
+                android:layout_gravity="center"
+                android:src="@drawable/checked"
+                tools:ignore="ContentDescription"
+                />
+
+            <TextView
+                android:id="@+id/tv_bd_return_sales_invoice_last30_days"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_50sdp"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_four"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="@string/bad_return" />
+
+            <ImageView
+                android:id="@+id/iv_foc_checked_sales_invoice_last30_days"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_gravity="center"
+                android:scaleType="fitXY"
+                android:src="@drawable/checked" />
+            <TextView
+                android:id="@+id/tv_foc_sales_invoice_last30_days"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/_9sdp"
+                android:textColor="@color/grey_four"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_50sdp"
+                android:text="@string/FOC" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_nodata_sales_invoice_last30_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:text="@string/no_data_available"
+            android:textAlignment="center"
+            android:textSize="@dimen/_15sdp"
+            android:visibility="gone"
+            android:gravity="center"
+            app:layout_constraintTop_toTopOf="@+id/gl_top"/>
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_top1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.20" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_bottom1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.23" />
+        <RelativeLayout
+            android:id="@+id/rl_sales1_invoice_last_visit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="@+id/gl_start_begin_left_one"
+            app:layout_constraintEnd_toEndOf="@+id/gl_end_date"
+            app:layout_constraintTop_toTopOf="@+id/gl_top1"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_bottom1"
+            >
+            <TextView
+                android:id="@+id/tv_sales_invoice_last_visit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Sales_Invoices"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+            <TextView
+                android:id="@+id/tv_count_sales_invoice_last30_days"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_toStartOf="@+id/divider"
+                />
+            <TextView
+                android:id="@+id/divider"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="/"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_toStartOf="@+id/tv_amount_sales_invoice_last30_days"
+                />
+            <TextView
+                android:id="@+id/tv_amount_sales_invoice_last30_days"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.00"
+                android:layout_alignParentEnd="true"
+                android:textColor="@color/grey_four"
+                android:textStyle="bold"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                />
+        </RelativeLayout>
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.25" />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.96" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_sales_invoice_last30_days"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintTop_toTopOf="@+id/gl_top"
+            app:layout_constraintStart_toStartOf="@+id/gl_start_begin_left_one"
+            app:layout_constraintEnd_toEndOf="@+id/gl_end_date"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_bottom">
+        </androidx.recyclerview.widget.RecyclerView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

@@ -1,0 +1,599 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_sales_job_parent_view_fragment_free_gud"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_5sdp"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:layout_marginTop="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp"
+    android:padding="@dimen/_1sdp"
+    android:background="@color/white"
+
+    >
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_sales_job_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:elevation="3dp"
+            android:layout_marginTop="@dimen/_30sdp"
+            app:cardCornerRadius="@dimen/_5sdp"
+            android:background="@color/white"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+
+
+            <RelativeLayout
+                android:id="@+id/rl_parent_sales_job_Fragment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/tv_item_name_sales_job"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_item_code_sales_job"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="Item Name Item Name Item Name Item Name "
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_12sdp" />
+
+
+                <TextView
+                    android:id="@+id/tv_item_code_sales_job"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:text="Item Name"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp" />
+            </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_van_stk_ales_job_free_good_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/rl_parent_sales_job_Fragment"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:background="@drawable/loadin_border">
+
+                    <TextView
+                        android:id="@+id/tv_van_stk_ales_job_free_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/van_stockk"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_Uom_higher_sales_job_good_fragment"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_van_stk_ales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=""
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_Uom_higher_seprator_sales_job_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_Uom_higher_sales_job_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=": "
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_Uom_higher_price_sales_job_good_fragment"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_Uom_higher_seprator_sales_job_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="10"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_Uom_lower_sales_job_good_fragment"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_Uom_higher_price_sales_job_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=""
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_Uom_lower_seprator_sales_job_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_Uom_lower_sales_job_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=":"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_Uom_lower_qty_sales_job_good_fragment"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_Uom_lower_seprator_sales_job_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="40"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_Uom_lower_total_sales_job_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="24034534 Pc"
+                        android:textColor="@color/green_2"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_eligable_qty_sales_job_free_good_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_below="@+id/rl_van_stk_ales_job_free_good_fragment"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:background="@drawable/loadin_border">
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_ales_job_free_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="@string/Eligible_Qty"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_higher_sales_job_free_good_fragment"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_ales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=""
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_higher_seprator_sales_job_free_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_higher_sales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=": "
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_higher_qty_sales_job_free_good_fragment"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_higher_seprator_sales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="10"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_lower_sales_job_free_good_fragment"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_higher_qty_sales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=""
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_lower_seprator_sales_job_free_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_lower_sales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text=":"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_lower_qty_sales_job_free_good_fragment"
+                        android:layout_width="@dimen/_25sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:layout_toEndOf="@+id/tv_eligable_qty_lower_seprator_sales_job_free_good_fragment"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="40"
+                        android:textColor="@color/grey_three"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_eligable_qty_lower_total_qty_sales_job_free_good_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginStart="@dimen/_14sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_3sdp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:text="2403555 Pc"
+                        android:textColor="@color/green_2"
+                        android:textSize="@dimen/_8sdp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rl_qty_plus_minus_sals_job_free_good_fragment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_eligable_qty_sales_job_free_good_fragment"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:background="@drawable/loadin_border"
+                    android:gravity="center_horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_qty_sales_free_good_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/Quantity"
+                            android:textColor="@color/grey_three"
+                            android:textSize="@dimen/_9sdp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tv_total_qty_sales_free_good_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:layout_toStartOf="@+id/tv_qty_Total_sales_job_free_gud_fragment"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="@string/Total_Pc_Quantity"
+                            android:textColor="@color/grey_one"
+                            android:textSize="@dimen/_7sdp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_qty_Total_sales_job_free_gud_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginStart="@dimen/_3sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_3sdp"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:text="4457 Pc"
+                            android:textColor="@color/green_2"
+                            android:textSize="@dimen/_8sdp"
+                            android:textStyle="bold" />
+
+
+                    <RelativeLayout
+                        android:id="@+id/rl_parent_adj_higher_load_in_fragment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_qty_sales_free_good_fragment"
+                        android:layout_alignEnd="@+id/view_middle"
+                        android:layout_marginStart="@dimen/_30sdp"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:layout_marginBottom="@dimen/_10sdp">
+
+                        <RelativeLayout
+                            android:id="@+id/rl_adj_higher_load_in_fragment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:gravity="center">
+
+
+                            <RelativeLayout
+                                android:id="@+id/rl_sp_adj_higher_load_in_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/border"
+                                android:orientation="horizontal">
+
+                                <Spinner
+                                    android:id="@+id/sp_qty_higher_sales_job_free_gud_fragment"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginStart="@dimen/_3sdp"
+                                    android:layout_marginEnd="@dimen/_3sdp"
+                                    android:background="@drawable/droplist"
+                                    android:popupBackground="@color/background" />
+                            </RelativeLayout>
+                        </RelativeLayout>
+
+                        <LinearLayout
+                            android:id="@+id/li_adj_higher_uom_delivery_detail_fragment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/rl_adj_higher_load_in_fragment"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <RelativeLayout
+                                android:id="@+id/rl_adj_minus_higher_delivery_detail_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/_3sdp">
+
+                                <ImageView
+                                    android:id="@+id/iv_minus_qty_higher_sales_job_free_gud_fragment"
+                                    android:layout_width="@dimen/_10sdp"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:src="@drawable/minus" />
+                            </RelativeLayout>
+
+                            <EditText
+                                android:id="@+id/et_qty_higher_sales_job_free_gud_fragment"
+                                android:layout_width="@dimen/_40sdp"
+                                android:layout_height="@dimen/_23sdp"
+                                android:background="@drawable/border"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:gravity="center"
+                                android:imeOptions="actionDone"
+                                android:inputType="number"
+                                android:maxLines="1"
+                                android:text="1000"
+                                android:textColor="@color/grey_three"
+                                android:textSize="@dimen/_9sdp" />
+
+                            <RelativeLayout
+                                android:id="@+id/rl_adj_plus_higher_delivery_detail_fragment"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/_3sdp">
+
+                                <ImageView
+                                    android:id="@+id/iv_plus_qty_higher_sales_job_free_gud_fragment"
+                                    android:layout_width="@dimen/_10sdp"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:src="@drawable/plus" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+
+
+                    <View
+                        android:id="@+id/view_middle"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_centerVertical="true" />
+
+                    <RelativeLayout
+                        android:id="@+id/rl_parent_adj_lower_load_in_frag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_qty_sales_free_good_fragment"
+                        android:layout_alignStart="@+id/view_middle"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:layout_marginEnd="@dimen/_30sdp"
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:layout_toEndOf="@+id/view_middle">
+
+                        <RelativeLayout
+                            android:id="@+id/rl_adj_lower_load_in_frag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:gravity="center">
+
+                            <RelativeLayout
+                                android:id="@+id/rl_sp_adj_lower_load_in_frag"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/border">
+
+
+                                <Spinner
+                                    android:id="@+id/sp_qty_lower_sales_job_gud_fragment"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_marginStart="@dimen/_3sdp"
+                                    android:layout_marginEnd="@dimen/_3sdp"
+                                    android:background="@drawable/droplist"
+                                    android:popupBackground="@color/background" />
+
+                            </RelativeLayout>
+                        </RelativeLayout>
+
+                        <LinearLayout
+                            android:id="@+id/li_adj_lower_uom_load_in_frag"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/rl_adj_lower_load_in_frag"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <RelativeLayout
+                                android:id="@+id/rl_adj_lower_minus_higher_load_in_frag"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/_3sdp">
+
+                                <ImageView
+                                    android:id="@+id/iv_minus_qty_lower_sales_job_free_gud_fragment"
+                                    android:layout_width="@dimen/_10sdp"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:src="@drawable/minus" />
+                            </RelativeLayout>
+
+                            <EditText
+                                android:id="@+id/et_qty_lower_sales_job_free_gud_fragment"
+                                android:layout_width="@dimen/_40sdp"
+                                android:layout_height="@dimen/_23sdp"
+                                android:background="@drawable/border"
+                                android:fontFamily="@font/segoe_ui_regular"
+                                android:gravity="center"
+                                android:imeOptions="actionDone"
+                                android:inputType="number"
+                                android:maxLines="1"
+                                android:text="10000"
+                                android:textColor="@color/grey_three"
+                                android:textSize="@dimen/_9sdp" />
+
+                            <RelativeLayout
+                                android:id="@+id/rl_adj_plus_lower_load_in_frag"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/_3sdp">
+
+                                <ImageView
+                                    android:id="@+id/iv_plus_qty_lower_sales_job_free_gud_fragment"
+                                    android:layout_width="@dimen/_10sdp"
+                                    android:layout_height="@dimen/_10sdp"
+                                    android:src="@drawable/plus" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/rl_button_sales_job_gud_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rl_qty_plus_minus_sals_job_free_good_fragment"
+                    android:gravity="center_horizontal">
+
+
+                    <Button
+                        android:id="@+id/btn_confirm_sales_job_gud_fragment"
+                        android:layout_width="@dimen/_80sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_centerInParent="true"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_15sdp"
+                        android:background="@drawable/button_green"
+                        android:elevation="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/confirm"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="normal" />
+                </LinearLayout>
+
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+
+</RelativeLayout>

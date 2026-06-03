@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_margin="@dimen/_3sdp"
+    android:padding="@dimen/_5sdp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_survey_header_adapter">
+
+
+    <TextView
+        android:id="@+id/tv_sh_name_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="M1261745"
+        android:textColor="@color/grey_four"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:textStyle="bold"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textSize="@dimen/_9sdp"
+
+        />
+    <TextView
+        android:id="@+id/tv_cus_id_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_sh_name_adapter"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="123"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_8sdp" />
+    <TextView
+        android:id="@+id/tv_cus_divider_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_sh_name_adapter"
+        android:layout_toEndOf="@+id/tv_cus_id_adapter"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="-"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_8sdp" />
+    <TextView
+        android:id="@+id/tv_cus_name_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@+id/tv_cus_divider_adapter"
+        android:layout_below="@+id/tv_sh_name_adapter"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="dubai"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_8sdp" />
+    <TextView
+        android:id="@+id/tv_sh_date_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_cus_id_adapter"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:text="22 Mar 2022"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_8sdp" />
+    <TextView
+        android:id="@+id/tv_divider_sh2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="|"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:layout_below="@+id/tv_cus_id_adapter"
+        android:layout_toEndOf="@+id/tv_sh_date_adapter"
+        android:textColor="@color/grey_four"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textSize="@dimen/_8sdp"
+        />
+    <TextView
+        android:id="@+id/tv_sh_time_adapter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10.23"
+        android:layout_marginBottom="@dimen/_3sdp"
+        android:layout_below="@+id/tv_cus_id_adapter"
+        android:textColor="@color/grey_four"
+        android:layout_toEndOf="@+id/tv_divider_sh2"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textSize="@dimen/_8sdp"
+        />
+
+    <ImageView
+        android:id="@+id/iv_sh_tick"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_centerVertical="true"
+        android:src="@drawable/done"
+        android:scaleType="centerInside"
+        android:visibility="invisible"/>
+
+</RelativeLayout>

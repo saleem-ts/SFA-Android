@@ -1,0 +1,48 @@
+<ripple
+    xmlns:android="http://schemas.android.com/apk/res/android"  android:color="#22b936">
+
+    <item>
+        <selector>
+            <item android:state_enabled="true">
+                <shape android:shape="rectangle">
+                    <corners
+                        android:bottomRightRadius="4dp"
+                        android:bottomLeftRadius="4dp"
+                        android:topLeftRadius="4dp"
+                        android:topRightRadius="4dp"/>
+                    <gradient
+                        android:centerY="0.2"
+                        android:startColor="#4D979A"
+                        android:centerColor="#4D979A"
+                        android:endColor="#4D979A"
+                        android:angle="270"
+                        />
+                    <!--                        <solid android:color="#22b936" />-->
+                </shape>
+            </item>
+
+            <item android:state_enabled="false">
+                <shape android:shape="rectangle">
+                    <corners
+                        android:bottomRightRadius="4dp"
+                        android:bottomLeftRadius="4dp"
+                        android:topLeftRadius="4dp"
+                        android:topRightRadius="4dp" />
+
+                    <solid android:color="#7cc0d9" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+
+    <item
+        android:id="@android:id/mask"
+        android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#c9753c" />
+
+        </shape>
+    </item>
+
+</ripple>

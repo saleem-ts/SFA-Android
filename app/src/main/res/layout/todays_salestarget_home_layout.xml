@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_parent_view_to_be_collected_fragment"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_cardMonthlySales"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        >
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_border"
+
+            >
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Left side title -->
+                <TextView
+                    android:id="@+id/tvsales_target"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/todays_sales_target"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textSize="@dimen/_13sdp"
+                    android:textColor="@color/black"
+                    android:layout_alignParentStart="true"
+                    android:gravity="center_vertical"/>
+
+                <LinearLayout
+                    android:id="@+id/ll_sales_target"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- Cloud badge -->
+                    <TextView
+                        android:id="@+id/tv_cloud_value"
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/_1sdp"
+                        android:text="100 pts"
+                        android:textColor="@color/white_two"
+                        android:textSize="@dimen/_6sdp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_sales_target_cloud_vector"
+                        android:fontFamily="@font/inter_medium"
+                        android:elevation="1dp" />
+
+                    <!-- Leaderboard badge (same alignment, goes under cloud visually) -->
+                    <TextView
+                        android:id="@+id/tv_leaderboard"
+                        android:layout_width="@dimen/_47sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-5dp"
+                        android:background="@drawable/cloud_leaderboard"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:padding="@dimen/_2sdp"
+                        android:text="@string/leaderboard"
+                        android:textColor="@color/black2"
+                        android:textSize="@dimen/_6sdp" />
+                </LinearLayout>
+
+
+            </RelativeLayout>
+
+
+            <LinearLayout
+                android:id="@+id/expandedLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="1dp"
+                android:visibility="visible">
+                <FrameLayout
+                    android:id="@+id/fl_progress_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_13sdp"
+                    android:layout_marginTop="@dimen/_6sdp">
+
+                    <ProgressBar
+                        android:id="@+id/sales_progressbar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/todays_sales_target_progressbar"
+                        android:padding="0dp"/>
+
+                    <TextView
+                        android:id="@+id/tvtodays_sales_Progress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins_regular"
+                        />
+                </FrameLayout>
+                <!-- Values row -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp">
+
+                    <TextView
+                        android:id="@+id/tv_obtained_sales_amount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:fontFamily="@font/inter_bold"
+                        android:textColor="@color/black5"
+                        android:text="0.00"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <TextView
+                        android:id="@+id/tv_target_sales_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:fontFamily="@font/inter_bold"
+                        android:textColor="@color/black5"
+                        android:text="0.00"
+                        android:textSize="@dimen/_12sdp" />
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tv_sales_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:textColor="@color/black5"
+                    android:textSize="12dp"
+                    android:fontFamily="@font/roboto_regular"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

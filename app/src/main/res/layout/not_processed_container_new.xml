@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/inventory_recent_activity_background"
+    >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/_8sdp"
+        android:gravity="center_vertical">
+
+        <!-- Icon -->
+        <ImageView
+            android:id="@+id/img_icon"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:src="@drawable/logistics_np"
+            android:layout_marginEnd="@dimen/_8sdp"/>
+
+        <!-- Text Section -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tv_header_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DSP_Imd01_41"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/inter_bold"/>
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/tv_customer_code_not_delivered"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FSD - Eat  Drink Sharjah"
+                android:layout_below="@+id/tv_header_id"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_9sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+            <TextView
+                android:id="@+id/tv_customer_code_sep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-"
+                android:layout_below="@+id/tv_header_id"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_9sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:layout_toEndOf="@+id/tv_customer_code_not_delivered"
+                android:fontFamily="@font/segoe_ui_regular"/>
+            <TextView
+                android:id="@+id/tv_customer_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FSD - Eat  Drink Sharjah"
+                android:layout_below="@+id/tv_header_id"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_9sdp"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_toEndOf="@+id/tv_customer_code_sep"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+
+            <!-- Date -->
+            <TextView
+                android:id="@+id/tv_created_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_customer_name"
+                android:text="@string/created_on"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+            <TextView
+                android:id="@+id/tv_date_not_delivered"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_customer_name"
+                android:text="20 sep 2025"
+                android:textColor="@color/grey_three"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:textSize="@dimen/_8sdp"
+                android:layout_toEndOf="@+id/tv_created_date"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+            <TextView
+                android:id="@+id/tv_customer_date_sep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_customer_code_not_delivered"
+                android:layout_toEndOf="@+id/tv_date_not_delivered"
+                android:text="-"
+                android:visibility="gone"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/segoe_ui_regular"/>
+            <TextView
+                android:id="@+id/tv_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_customer_code_not_delivered"
+                android:text=""
+                android:visibility="gone"
+                android:textColor="@color/grey_three"
+                android:textSize="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:layout_toEndOf="@+id/tv_customer_date_sep"
+                android:fontFamily="@font/segoe_ui_regular"/>
+
+        </RelativeLayout>
+
+    </LinearLayout>
+</RelativeLayout>

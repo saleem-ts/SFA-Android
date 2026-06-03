@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:id="@+id/rl_loadin_dashboard"
+    >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollview"
+            android:layout_below="@+id/abl_customer_selection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/footerLayout"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                >
+                <LinearLayout
+                    android:id="@+id/ll_loadin_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/inventory_loadin_header_background">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tvTransferNumber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="LTG-30062534315"
+                            android:textSize="@dimen/_12sdp"
+                            android:textColor="#000000"
+                            android:fontFamily="@font/inter_semibold"/>
+
+                        <TextView
+                            android:id="@+id/tvTransferDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="24 Sep 2026 | 11.20 AM"
+                            android:textSize="@dimen/_9sdp"
+                            android:textColor="@color/black4"
+                            android:fontFamily="@font/interregular"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
+                        <RelativeLayout
+                            android:id="@+id/rl_card_1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_rounded"
+                            android:padding="@dimen/_5sdp"
+                            >
+                            <ImageView
+                                android:id="@+id/iv_card_1"
+                                android:layout_width="@dimen/_14sdp"
+                                android:layout_height="@dimen/_14sdp"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:paddingBottom="@dimen/_5sdp"
+                                android:background="@drawable/item_list_new"
+                                android:layout_marginTop="@dimen/_3sdp"
+
+                                />
+
+                            <TextView
+                                android:id="@+id/tv_total_items_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_3sdp"
+
+                                android:layout_toEndOf="@+id/iv_card_1"
+                                android:fontFamily="@font/inter_semibold"
+                                android:padding="@dimen/_1sdp"
+                                android:textAlignment="viewStart"
+                                android:text="0"
+                                android:textColor="#060606"
+                                android:textSize="@dimen/_10sdp" />
+                            <TextView
+                                android:id="@+id/tvLabel"
+                                android:layout_below="@id/tv_total_items_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:text="@string/total_items"
+                                android:textSize="@dimen/_8sdp"
+                                android:textColor="@color/black4"
+                                android:fontFamily="@font/poppins_medium"/>
+
+                        </RelativeLayout>
+                        <RelativeLayout
+                            android:id="@+id/rl_card_2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_rounded"
+                            android:padding="@dimen/_5sdp"
+                            >
+                            <ImageView
+                                android:id="@+id/iv_card_2"
+                                android:layout_width="@dimen/_14sdp"
+                                android:layout_height="@dimen/_14sdp"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:paddingBottom="@dimen/_5sdp"
+                                android:background="@drawable/loadin_green_completed"
+                                />
+
+                            <TextView
+                                android:id="@+id/tv_approved_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_3sdp"
+                                android:layout_toEndOf="@+id/iv_card_2"
+                                android:fontFamily="@font/inter_semibold"
+                                android:padding="@dimen/_1sdp"
+                                android:textAlignment="viewStart"
+                                android:text="0"
+                                android:textColor="#060606"
+                                android:textSize="@dimen/_10sdp" />
+                            <TextView
+                                android:id="@+id/tvLabel_pending"
+                                android:layout_below="@id/tv_approved_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:text="@string/approved"
+                                android:textSize="@dimen/_8sdp"
+                                android:textColor="@color/black4"
+                                android:fontFamily="@font/poppins_medium"/>
+
+                        </RelativeLayout>
+                        <RelativeLayout
+                            android:id="@+id/rl_card_3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/background_rounded"
+                            android:padding="@dimen/_5sdp"
+                            >
+                            <ImageView
+                                android:id="@+id/iv_card_3"
+                                android:layout_width="@dimen/_14sdp"
+                                android:layout_height="@dimen/_14sdp"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:paddingBottom="@dimen/_5sdp"
+                                android:background="@drawable/coupon_red_cancel"
+                                />
+
+                            <TextView
+                                android:id="@+id/tv_rejected_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_3sdp"
+                                android:layout_toEndOf="@+id/iv_card_3"
+                                android:fontFamily="@font/inter_semibold"
+                                android:padding="@dimen/_1sdp"
+                                android:textAlignment="viewStart"
+                                android:text="0"
+                                android:textColor="#060606"
+                                android:textSize="@dimen/_10sdp" />
+                            <TextView
+                                android:id="@+id/tvLabel_waiting"
+                                android:layout_below="@id/tv_rejected_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:text="@string/rejected"
+                                android:textSize="@dimen/_8sdp"
+                                android:textColor="@color/black4"
+                                android:fontFamily="@font/poppins_medium"/>
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_nodata_load_transfer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/ll_loadin_header"
+                    android:gravity="center_horizontal"
+                    android:text="@string/no_data_available"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_15sdp"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_items_load_transfer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_below="@+id/ll_loadin_header"/>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+
+    <include
+        android:id="@+id/footerLayout1"
+        layout="@layout/serialetailheaderlayout_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/footerLayout"
+        />
+    <include
+        android:id="@+id/footerLayout"
+        layout="@layout/loadtransfer_approval_footerlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
+</RelativeLayout>

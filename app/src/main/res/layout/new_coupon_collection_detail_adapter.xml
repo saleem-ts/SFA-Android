@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="5dp">
+    <RelativeLayout
+        android:id="@+id/rl_couponcollection_parent_adapter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        >
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_border"
+            >
+            <!-- Header Section -->
+            <RelativeLayout
+                android:id="@+id/rl_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:layout_marginTop="@dimen/_2sdp">
+                <!-- Coupon Section -->
+                <TextView
+                    android:id="@+id/tv_coupon_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0005GC"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#422193"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/roboto_medium"/>
+                <TextView
+                    android:id="@+id/tv_item_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tv_coupon_code"
+                    android:text="Coupon name"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/black4"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/inter_medium"/>
+                <!-- Expiry Date Section -->
+
+
+            </RelativeLayout>
+            <!-- Bottom Pink Section -->
+            <LinearLayout
+                android:id="@+id/ll_bottom_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/rl_header"
+                android:orientation="horizontal"
+                android:background="@drawable/cardborder"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:paddingStart="@dimen/_4sdp"
+                android:paddingEnd="@dimen/_4sdp"
+                android:paddingTop="@dimen/_6sdp"
+                android:paddingBottom="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:baselineAligned="false"
+                android:gravity="center">
+                <!-- LI QTY -->
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tv_adj_qty_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/SYSQTY"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+                        android:fontFamily="@font/inter_medium"
+                        android:layout_centerHorizontal="true"
+
+                        />
+                    <TextView
+                        android:id="@+id/tv_sysQty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tv_adj_qty_label"
+                        android:text="50.00"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+                        android:fontFamily="@font/inter_medium"
+                        android:gravity="center"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:layout_centerHorizontal="true"
+
+                        />
+                </RelativeLayout>
+                <!-- Divider -->
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/white"
+                    />
+
+                <!-- FIN LI QTY / CONTROLS -->
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tv_offload_qty_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ADJQTY"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+                        android:fontFamily="@font/inter_medium"
+                        android:layout_centerHorizontal="true"
+
+                        />
+                    <TextView
+                        android:id="@+id/tv_adjQty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tv_offload_qty_label"
+                        android:text="50.00"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+
+                        android:fontFamily="@font/inter_medium"
+                        android:gravity="center"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:layout_centerHorizontal="true"
+
+                        />
+
+                </RelativeLayout>
+                <!-- Divider -->
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/white"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="2dp"/>
+
+                <!-- ADJ QTY -->
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tv_bal_in_hand_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/final_coll"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+                        android:layout_centerHorizontal="true"
+                        android:fontFamily="@font/inter_medium"/>
+                    <EditText
+                        android:id="@+id/tv_finalcolQty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/tv_bal_in_hand_label"
+                        android:text="2.00"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#707070"
+                        android:textAlignment="center"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:background="@null"
+                        android:fontFamily="@font/inter_medium"/>
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

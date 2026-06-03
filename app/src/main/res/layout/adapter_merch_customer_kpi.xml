@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_margin="@dimen/_3sdp"
+    android:padding="@dimen/_5sdp"
+    android:background="@drawable/button_customer_sel"
+    android:elevation="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_survey_header_adapter">
+
+
+    <TextView
+        android:id="@+id/tv_customer_code"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="M1261745"
+        android:textColor="@color/grey_four"
+        android:textStyle="bold"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:fontFamily="@font/segoe_ui_regular"
+        android:textSize="@dimen/_9sdp"
+
+        />
+
+    <TextView
+        android:id="@+id/tv_customer_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_customer_code"
+        android:layout_toEndOf="@+id/tv_divider"
+        android:fontFamily="@font/barlow_regular"
+        android:letterSpacing="0.05"
+        android:paddingEnd="@dimen/_2sdp"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
+        android:text="gjgjgjjjg jjgjgjgjjg jgjgjgjgjgjgjggjgj"
+        android:textColor="@color/grey_four"
+        android:textSize="@dimen/_9sdp"
+        />
+    <TextView
+        android:id="@+id/tv_date_ah_customer_list"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_medium"
+        android:text="27-06-2022"
+        android:layout_below="@+id/tv_customer_name"
+        android:textColor="@color/grey_new"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:textSize="@dimen/_7sdp"
+        android:padding="@dimen/_2sdp"/>
+    <TextView
+        android:id="@+id/tv_customer_divider_profile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_medium"
+        android:text="|"
+        android:layout_below="@+id/tv_customer_name"
+        android:layout_toEndOf="@+id/tv_date_ah_customer_list"
+        android:textColor="@color/grey_three"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:layout_marginEnd="@dimen/_3sdp"
+        android:textSize="@dimen/_7sdp"
+        android:padding="@dimen/_2sdp"/>
+    <TextView
+        android:id="@+id/tv_time_ah_customer_list"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_medium"
+        android:text="1.26PM"
+        android:layout_toEndOf="@+id/tv_customer_divider_profile"
+        android:layout_below="@+id/tv_customer_name"
+        android:textColor="@color/grey_new"
+        android:textSize="@dimen/_7sdp"
+        android:padding="@dimen/_2sdp"/>
+
+</RelativeLayout>

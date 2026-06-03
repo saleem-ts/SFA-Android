@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center"
+    android:id="@+id/rel_confm_parent">
+
+    <!-- CARD CONTAINER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ================= HEADER (CURVED TOP) ================= -->
+        <LinearLayout
+            android:id="@+id/ll_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_card_header_curved">
+
+            <!-- Cancel -->
+            <RelativeLayout
+                android:id="@+id/rl_header_cancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_5sdp">
+
+                <TextView
+                    android:id="@+id/tv_cancel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:drawableStart="@drawable/close_circle_svgrepo_com"
+                    android:drawableTint="#FF5252"
+                    android:drawablePadding="8dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:gravity="center"
+                    android:text="@string/cancel"
+                    android:textColor="#FF5252"
+                    android:textSize="@dimen/_14sdp" />
+            </RelativeLayout>
+            <!-- Employee Code Label -->
+            <TextView
+                android:id="@+id/tv_employee_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/interregular"
+                android:text="@string/select_expected_load_date"
+                android:textSize="@dimen/_10sdp"
+                android:textColor="@color/black4"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_5sdp" />
+
+            <RelativeLayout
+                android:id="@+id/rl_load_date"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:background="@drawable/bg_input_fieldnew">
+
+                <EditText
+                    android:id="@+id/tv_date_picker"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="@font/interregular"
+                    android:textSize="12sp"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:paddingEnd="35dp"
+                    android:gravity="center_vertical"
+                    android:textColorHint="@color/grey_20"
+                    android:hint="dd/mm/yyyy"
+                    android:layout_toStartOf="@+id/iv_calender"
+                    android:inputType="date"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    />
+
+                <ImageView
+                    android:id="@+id/iv_calender"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/calendar2"
+                    app:tint="#B17B36"
+                    android:background="@android:color/transparent"
+                    android:fillColor="#B68541"/>
+            </RelativeLayout>
+
+
+        </LinearLayout>
+
+        <!-- ================= BODY (STRAIGHT EDGES) ================= -->
+        <LinearLayout
+            android:id="@+id/ll_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:background="@drawable/bg_card_body_straight">
+
+            <!-- Password Label Row -->
+            <RelativeLayout
+                android:id="@+id/rl_password_employee"
+                android:layout_width="match_parent"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_pwd"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/comment_icon" />
+
+                <TextView
+                    android:id="@+id/tv_confirm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_toEndOf="@id/iv_pwd"
+                    android:text="@string/comments"
+                    android:textColor="@color/black4"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/interregular"
+                    />
+            </RelativeLayout>
+
+            <!-- Password Input -->
+
+
+                <EditText
+                    android:id="@+id/et_comments"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_80sdp"
+                    android:hint="@string/type_your_comments_here"
+                    android:fontFamily="@font/interregular"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_15sdp"
+                    android:gravity="top"
+                    android:textAlignment="@integer/line_speed"
+                    android:paddingVertical="@dimen/_5sdp"
+                    android:background="@drawable/bg_input_fieldnew"
+                    android:layout_below="@+id/tv_confirm"
+                    android:textSize="12sp"
+                    android:textColorHint="@color/grey_20"
+                    />
+
+
+
+
+            <!-- Buttons -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp">
+
+                <TextView
+                    android:id="@+id/btn_cancel_confirm_fragment"
+                    android:layout_width="@dimen/_75sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:text="@string/Cancel"
+                    android:textColor="#484848"
+                    android:textSize="@dimen/_11sdp"
+                    android:fontFamily="@font/roboto_medium"
+                    android:gravity="center"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_30sdp"/>
+
+                <Button
+                    android:id="@+id/btn_confirm_confirm_fragment"
+                    android:layout_width="@dimen/_120sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:background="@drawable/bg_button_blue"
+                    android:text="@string/confirm"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:layout_marginEnd="@dimen/_30sdp"/>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

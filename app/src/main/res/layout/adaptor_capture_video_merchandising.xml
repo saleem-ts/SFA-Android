@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/_55sdp"
+    android:layout_height="@dimen/_55sdp"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="@dimen/_10sdp"
+    android:id="@+id/cv_adapter_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white_one">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_imageGallery"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:rotationY="@integer/mirror_flip"
+            android:scaleType="fitXY"
+            android:src="@drawable/addvideo"
+            tools:ignore="MissingConstraints" />
+
+        <ImageView
+            android:id="@+id/iv_delete"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_alignParentEnd="true"
+            android:scaleType="fitXY"
+            android:rotationY="@integer/mirror_flip"
+            android:padding="@dimen/_5sdp"
+            android:src="@drawable/remove3" />
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

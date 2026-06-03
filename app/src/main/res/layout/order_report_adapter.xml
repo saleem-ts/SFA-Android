@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_margin="@dimen/_3sdp"
+    android:padding="@dimen/_3sdp"
+    android:background="@color/background"
+    android:elevation="2dp"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_40sdp"
+    android:id="@+id/rl_order_report_adapter">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.22"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.65"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.01"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_item_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.42"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.48"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_adjqty_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.66"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_loqty_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.88"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_loqty_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".99"
+            />
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_mode_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.70"
+            />
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_mode_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent=".84"
+            />
+
+        <TextView
+            android:id="@+id/tv_customer_order_report_adapter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="JW Marriot Marquis Hotel fjjjsagdhhhhhhhhhhhhhhhdddddddsfgssgggsggsggdguwdiweriweriwritywriuwr"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            android:textAlignment="textStart"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintTop_toTopOf="@+id/gl_item_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_item_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_item_left"
+            app:layout_constraintEnd_toEndOf="@+id/gl_item_right"
+            android:gravity="start" />
+
+        <TextView
+            android:id="@+id/tv_date_time_order_report_adapter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="05 Feb 21 - 10.30 AM"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            android:textAlignment="textStart"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintTop_toTopOf="@+id/gl_item_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_item_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_adjqty_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_adjqty_end"
+            android:gravity="start" />
+
+        <TextView
+            android:id="@+id/tv_amount_order_report_adapter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_3sdp"
+            android:textSize="@dimen/_8sdp"
+            android:text="0.00"
+            android:textAlignment="textEnd"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textColor="@color/grey_three"
+            app:layout_constraintTop_toTopOf="@+id/gl_item_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_item_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_loqty_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_loqty_end"
+            android:gravity="end" />
+
+        <TextView
+            android:id="@+id/tv_mode_order_report_adapter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="online"
+            android:textColor="@color/grey_three"
+            android:textSize="@dimen/_8sdp"
+            android:textAlignment="center"
+            android:fontFamily="@font/segoe_ui_regular"
+            app:layout_constraintTop_toTopOf="@+id/gl_item_top"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_item_bottom"
+            app:layout_constraintStart_toStartOf="@+id/gl_mode_start"
+            app:layout_constraintEnd_toEndOf="@+id/gl_mode_end"
+            android:gravity="center" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

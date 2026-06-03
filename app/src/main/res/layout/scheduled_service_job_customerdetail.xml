@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:background="@drawable/bg_card_border"
+        >
+    <!-- Static Title -->
+    <TextView
+        android:id="@+id/tvScheduledServiceJob"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Scheduled_Service_Job"
+        android:textColor="#6B6B6B"
+        android:fontFamily="@font/inter_medium"
+        android:textSize="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_5sdp"
+
+        />
+
+    <!-- Horizontal RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvServiceJobs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:layout_below="@id/tvScheduledServiceJob"
+         />
+    </RelativeLayout>
+
+</RelativeLayout>

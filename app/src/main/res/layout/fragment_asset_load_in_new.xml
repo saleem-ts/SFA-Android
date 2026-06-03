@@ -1,0 +1,172 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_header_curved"
+    android:padding="@dimen/_20sdp">
+    <!-- Top Cancel Button -->
+    <RelativeLayout
+        android:layout_marginTop="@dimen/_5sdp"
+        android:id="@+id/rl_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center">
+        <ImageView
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/close_circle_svgrepo_com"
+            android:id="@+id/iv_cancel"/>
+
+        <TextView
+            android:id="@+id/tv_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:drawableTint="#FF5252"
+            android:fontFamily="@font/inter_medium"
+            android:text="Cancel"
+            android:textColor="#FF5252"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:textSize="@dimen/_10sdp"
+            android:layout_toEndOf="@+id/iv_cancel"
+            />
+    </RelativeLayout>
+    <!-- Main Content -->
+    <LinearLayout
+        android:id="@+id/ll_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_cancel"
+        android:gravity="center"
+        android:orientation="vertical">
+        <!-- Asset Serial -->
+        <TextView
+            android:id="@+id/tv_asset_serial_no"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="ast-007"
+            android:textColor="@color/black_one"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold" />
+        <!-- Customer Name/Info (Ref Name) -->
+        <TextView
+            android:id="@+id/tv_ref_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="NEW AL WAFA RTL3714 - HYPERMARKET LLC BR-2"
+            android:textColor="@color/grey_four"
+            android:textSize="@dimen/_9sdp" />
+        <!-- Date Time -->
+        <TextView
+            android:id="@+id/tv_date_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="28 Aug 2025 | 09.55"
+            android:textColor="#707070"
+            android:textSize="@dimen/_9sdp" />
+        <!-- Hidden ID compatibility fields -->
+        <TextView
+            android:id="@+id/tv_asset_title"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/tv_ref_code"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/tv_asset_code"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+        <!-- Rejection Label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:text="Reason for Rejection"
+            android:textColor="@color/black_one"
+            android:textSize="@dimen/_9sdp" />
+        <!-- Spinner -->
+        <RelativeLayout
+            android:id="@+id/spinner"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:background="@drawable/bg_card_border">
+            <Spinner
+                android:id="@+id/sp_Reason"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:paddingRight="30dp"/>
+
+            <ImageView
+                android:layout_width="@dimen/_10sdp"
+                android:layout_height="@dimen/_10sdp"
+                android:src="@drawable/arrwasset"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="@dimen/_5sdp"/>
+        </RelativeLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:baselineAligned="false">
+            <!-- Container for LBX and PCS -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:layout_marginEnd="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btn_reject_loadin_details"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_orange"
+                    android:stateListAnimator="@null"
+                    android:text="@string/Reject"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <!-- Done Button -->
+            <Button
+                android:id="@+id/btn_confirm_loadin_details"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_blue"
+                android:stateListAnimator="@null"
+                android:text="@string/confirm"
+                android:gravity="center"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Buttons -->
+
+</RelativeLayout>

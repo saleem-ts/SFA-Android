@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/rl_select_invoice"
+    android:background="@color/background">
+    <include
+        android:id="@+id/abl_title"
+        layout="@layout/container_app_bar_layout" />
+    <TextView
+        android:id="@+id/tv_nodata_Cus_item_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_130sdp"
+        android:gravity="center_horizontal"
+        android:text="@string/no_data_available"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone"
+        tools:ignore="MissingConstraints" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_invoice_list_select_invoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/abl_title"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_3sdp"
+                >
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+</RelativeLayout>

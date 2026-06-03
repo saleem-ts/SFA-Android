@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+
+    <RelativeLayout
+        android:id="@+id/rl_action"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_card_border"
+        android:layout_below="@+id/abl_customer_selection">
+
+        <TextView
+            android:id="@+id/tvActionsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/actions"
+            android:textSize="14sp"
+            android:textAllCaps="true"
+            android:textColor="#999999"
+            android:fontFamily="@font/inter_bold"
+            android:layout_marginBottom="@dimen/_5sdp"/>
+
+        <!-- ✅ Changed to LinearLayout for equal spacing -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvActionsTitle"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="3">
+
+            <!-- Good Stock -->
+            <RelativeLayout
+                android:id="@+id/ll_good_stock"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_85sdp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/ivStatus_gd"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_alignParentEnd="true"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_minus5sdp"
+                    android:src="@drawable/loadin_seleceted_sl"/>
+
+                <LinearLayout
+                    android:id="@+id/li_ld_gd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/rl_ld_gd"
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/bg_action_icon"
+                        android:padding="14dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/goodproductnew"
+                            android:scaleType="centerInside" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/good_stock"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:textColor="#333333"
+                        android:fontFamily="@font/inter_medium"/>
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Bad Stock -->
+            <RelativeLayout
+                android:id="@+id/ll_bad_stock"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_85sdp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/ivStatus_bd"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_alignParentEnd="true"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_minus5sdp"
+                    android:src="@drawable/loadin_seleceted_sl"/>
+
+                <LinearLayout
+                    android:id="@+id/li_ld_bd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/rl_ld_bd"
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/bg_action_icon"
+                        android:padding="14dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/badproductnew"
+                            android:scaleType="centerInside" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/bad_stock"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:textColor="#333333"
+                        android:fontFamily="@font/inter_medium"/>
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Empty Bottles -->
+            <RelativeLayout
+                android:id="@+id/ll_empty_bottles"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_85sdp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/ivStatus_rt"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_alignParentEnd="true"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_minus5sdp"
+                    android:src="@drawable/loadin_seleceted_sl"/>
+
+                <LinearLayout
+                    android:id="@+id/li_rt_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/rl_rt_empty"
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/bg_action_icon"
+                        android:padding="14dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/watertank"
+                            android:scaleType="centerInside" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/empty_bottles"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:textColor="#333333"
+                        android:fontFamily="@font/inter_medium"/>
+                </LinearLayout>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

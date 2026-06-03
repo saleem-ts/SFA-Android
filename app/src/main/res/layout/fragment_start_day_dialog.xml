@@ -1,0 +1,533 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rel_start_day_parent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/transparent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.27" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.73"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.1"
+
+            />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/gl_card_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.9"
+
+            />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintBottom_toBottomOf="@+id/gl_card_bottom"
+            app:layout_constraintEnd_toEndOf="@+id/gl_card_end"
+            app:layout_constraintStart_toStartOf="@+id/gl_card_start"
+            app:layout_constraintTop_toTopOf="@+id/gl_card_top">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_start_day_section_start"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".50"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_user_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".1"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_user_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".9"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_user_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".2"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_user_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".28"
+
+                    />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_head"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:padding="@dimen/_5sdp"
+                    android:text="@string/txt_start_day_heading"
+                    android:textAllCaps="true"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/tv_start_day_user"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_user"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:textSize="@dimen/_10sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:includeFontPadding="false"
+                    android:text="@string/user"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_user_bottom"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toBottomOf="@id/tv_start_day_head"
+                    app:layout_constraintTop_toTopOf="@+id/gl_user_top"
+
+                    />
+
+                <RelativeLayout
+                    android:id="@+id/rl_start_day_user"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:background="@color/grey_one"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_user"
+                    app:layout_constraintEnd_toEndOf="@id/gl_start_day_section_start"
+                    app:layout_constraintStart_toEndOf="@id/tv_start_day_user" />
+
+                <TextView
+                    android:id="@+id/tv_start_day_user_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Minsha Ajith"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_user"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_start_day_section_start" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_route_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".36"
+
+                    />
+
+                <TextView
+                    android:id="@+id/tv_start_day_route_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:text="@string/route_name"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_route_bottom"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toBottomOf="@id/tv_start_day_user"
+                    app:layout_constraintTop_toTopOf="@+id/gl_user_bottom" />
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_start_day_route_name"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:background="@color/grey_one"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_route_name"
+                    app:layout_constraintEnd_toEndOf="@id/gl_start_day_section_start"
+                    app:layout_constraintStart_toEndOf="@id/tv_start_day_route_name" />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_route_name_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="RN012345"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_route_name"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_start_day_section_start" />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:text="@string/date"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_date_bottom"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toBottomOf="@id/tv_start_day_route_name"
+                    app:layout_constraintTop_toTopOf="@+id/gl_route_bottom" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_date_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".44"
+
+                    />
+
+                <RelativeLayout
+                    android:id="@+id/rl_start_day_date"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:background="@color/grey_one"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_date"
+                    app:layout_constraintEnd_toEndOf="@id/gl_start_day_section_start"
+                    app:layout_constraintStart_toEndOf="@id/tv_start_day_date" />
+
+                <TextView
+                    android:id="@+id/tv_start_day_date_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textSize="@dimen/_10sdp"
+                    android:text="08 jan 2021"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_date"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_start_day_section_start" />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:text="@string/time"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_time_bottom"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toBottomOf="@id/tv_start_day_date"
+                    app:layout_constraintTop_toTopOf="@id/gl_date_bottom" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_time_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".52"
+
+                    />
+
+
+                <RelativeLayout
+                    android:id="@+id/rl_start_day_time"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:background="@color/grey_one"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_time"
+                    app:layout_constraintEnd_toEndOf="@id/gl_start_day_section_start"
+                    app:layout_constraintStart_toEndOf="@id/tv_start_day_time" />
+
+
+                <TextView
+                    android:id="@+id/tv_start_day_time_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="10.20 AM"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_start_day_time"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_start_day_section_start"
+
+                    />
+
+
+                <TextView
+                    android:id="@+id/tv_password_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:text="@string/password"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="@color/grey_five"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_password_bottom"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toBottomOf="@id/tv_start_day_time"
+                    app:layout_constraintTop_toTopOf="@+id/gl_time_bottom"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_password_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".61"
+
+                    />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cv_password"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:elevation="5dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/gl_etpaswword_bottom"
+                    app:layout_constraintEnd_toEndOf="@id/gl_user_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_user_left"
+                    app:layout_constraintTop_toTopOf="@+id/gl_password_bottom">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <EditText
+                            android:id="@+id/et_start_day_password"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/alert_day_password"
+                            android:fontFamily="@font/segoe_ui_regular"
+                            android:hint="@string/alert_day_password_txt"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:textSize="@dimen/_13sdp"
+                            android:paddingLeft="@dimen/_10sdp"
+                            android:textColor="#7A7A7A"
+                            tools:ignore="Autofill" />
+
+                        <ImageView
+                            android:id="@+id/iv_pass_show_start_day"
+                            android:layout_width="@dimen/_18sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="@dimen/_2sdp"
+                            android:layout_marginRight="@dimen/_2sdp"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/hide" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_etpaswword_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".73"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_button_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".55"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_button_pass_show_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".75"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_button_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".9"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_cancel_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".1"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_cancel_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent=".45"
+
+                    />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_button_top"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".8"
+
+                    />
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/gl_button_bottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintGuide_percent=".92"
+
+                    />
+
+
+                <Button
+                    android:id="@+id/btn_start_your_day"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/button_green"
+                    android:elevation="5dp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="@string/start_day_txt"
+                    android:textAllCaps="false"
+                    android:textStyle="normal"
+                    android:textSize="@dimen/_11sdp"
+                    android:padding="@dimen/_2sdp"
+                    android:textColor="#fff"
+                    app:layout_constraintBottom_toBottomOf="@id/gl_button_bottom"
+                    app:layout_constraintEnd_toEndOf="@id/gl_button_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_button_left"
+                    app:layout_constraintTop_toTopOf="@id/gl_button_top" />
+
+                <Button
+                    android:id="@+id/btn_cancel_start_day"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/transparent"
+                    android:elevation="5dp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="Cancel"
+                    android:textAllCaps="false"
+                    android:textStyle="normal"
+                    android:textSize="@dimen/_11sdp"
+                    android:padding="@dimen/_2sdp"
+                    android:textColor="@color/grey_three"
+                    app:layout_constraintBottom_toBottomOf="@id/gl_button_bottom"
+                    app:layout_constraintEnd_toEndOf="@id/gl_cancel_right"
+                    app:layout_constraintStart_toStartOf="@id/gl_cancel_left"
+                    app:layout_constraintTop_toTopOf="@id/gl_button_top" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</RelativeLayout>
+

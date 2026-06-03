@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pdf"
+        android:title="@string/View_as_PDF" />
+    <item
+        android:id="@+id/getvanstock"
+        android:title="Get Van Stock"
+        />
+    <item android:id="@+id/Download_Opening"
+        android:title="@string/Download_Opening_Stock" />
+</menu>

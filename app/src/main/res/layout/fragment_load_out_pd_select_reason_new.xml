@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="center">
+
+    <!-- POPUP CARD -->
+    <LinearLayout
+        android:layout_width="@dimen/_320sdp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card_header_curved"
+        android:padding="20dp">
+
+        <!-- Cancel Button -->
+        <LinearLayout
+            android:id="@+id/ll_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/close_circle_svgrepo_com"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/Cancel"
+                android:textColor="#E53935"
+                android:layout_marginStart="6dp"
+                android:textSize="13sp"/>
+        </LinearLayout>
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+
+        <!-- Title -->
+            <TextView
+                android:id="@+id/tv_title_reason_fragment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/inter_medium"
+                android:text="@string/Old_Reason"
+                android:textColor="#000000"
+                android:textSize="@dimen/_11sdp" />
+        <TextView
+            android:layout_toEndOf="@+id/tv_title_reason_fragment"
+            android:id="@+id/tv_old_reason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:gravity="start"
+            android:text="hiiiddiiii"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="#000000" />
+        </RelativeLayout>
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/selectreason"
+            android:textColor="#434343"
+            android:fontFamily="@font/interregular"
+            android:textSize="@dimen/_11sdp"
+            android:layout_marginTop="20dp"/>
+
+        <!-- Spinner -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_spinner">
+
+            <Spinner
+                android:id="@+id/sp_schedule"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/down_arrow_dropdown"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
+        </RelativeLayout>
+
+        <!-- Buttons -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp">
+
+            <Button
+                android:id="@+id/btn_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/grey_four"
+                android:textSize="14sp"
+                android:background="@color/transparent"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"/>
+
+            <Button
+                android:id="@+id/btn_confirm"
+                android:layout_width="@dimen/_130sdp"
+                android:layout_height="40dp"
+                android:text="@string/confirm"
+                android:stateListAnimator="@null"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button_blue"
+                android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

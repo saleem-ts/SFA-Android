@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/const_picking_start_activity_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    >
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <!-- Row 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Load In -->
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="@dimen/_48sdp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_dashboard_item"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/tvBadrettitle"
+                        android:text="@string/Bad_Return"
+                        android:textSize="@dimen/_10sdp"
+                        android:textColor="#434343"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:layout_alignParentTop="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/tvBrValue"
+                        android:text="125,000.00"
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#49AE3E"
+                        android:layout_below="@id/tvBadrettitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </RelativeLayout>
+
+                <!-- Van to Van Transfer In -->
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="@dimen/_48sdp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_dashboard_item"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/tvVanToVanTitle"
+                        android:text="@string/loadtransfer_offload"
+                        android:textSize="@dimen/_10sdp"
+                        android:textColor="#434343"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/tvltoffloadvalue"
+                        android:text="10,000.00"
+                        android:textSize="@dimen/_12sdp"
+                        android:fontFamily="@font/inter_medium"
+                        android:textColor="#D34747"
+                        android:layout_below="@id/tvVanToVanTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

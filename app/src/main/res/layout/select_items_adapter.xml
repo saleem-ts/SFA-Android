@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_item_parent_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_4sdp"
+    android:background="@drawable/button_customer_sel"
+    >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_4sdp">
+
+            <RelativeLayout
+                android:id="@+id/rl_item_uom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_5sdp"
+               >
+
+
+                <LinearLayout
+                    android:id="@+id/ll_brand_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_item_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="ITCBJ3453"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_8sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="|"
+                        android:textColor="@color/black"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tv_item_brand"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:text="Woodpecker"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_8sdp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_item_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/ll_brand_code"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text="Licensed Soft Ball"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/grey_four"
+                    android:textSize="@dimen/_9sdp" />
+
+                <LinearLayout
+                    android:id="@+id/ll_category_subcategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_item_name"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_item_category"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Furniture"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_8sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="|"
+                        android:textColor="@color/grey_four"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_item_subcategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:text="Chair"
+                        android:textColor="@color/grey_four"
+                        android:textSize="@dimen/_8sdp" />
+
+                    <TextView
+                        android:id="@+id/tv_must_sell_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_14sdp"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_toEndOf="@+id/tv_item_subcategory"
+                        android:background="@drawable/button_mustsell"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:gravity="center"
+                        android:paddingStart="@dimen/_2sdp"
+                        android:paddingTop="@dimen/_2sdp"
+                        android:paddingEnd="@dimen/_2sdp"
+                        android:paddingBottom="@dimen/_2sdp"
+                        android:text="@string/must_sell"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_5sdp"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tv_promo_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_14sdp"
+                        android:background="@drawable/button_teal_green"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:paddingStart="@dimen/_2sdp"
+                        android:paddingEnd="@dimen/_2sdp"
+                        android:gravity="center"
+                        android:text="@string/promo"
+                        android:layout_marginTop="@dimen/_1sdp"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_8sdp"
+                        android:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tv_freq_bought_items_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_11sdp"
+                        android:background="@drawable/button_freq_bought_items"
+                        android:fontFamily="@font/segoe_ui_regular"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:paddingStart="@dimen/_2sdp"
+                        android:paddingEnd="@dimen/_2sdp"
+                        android:gravity="center"
+                        android:text="@string/Freq"
+                        android:visibility="visible"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_8sdp" />
+
+
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_Item_sales_hold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="16dp"
+                    android:layout_below="@+id/tv_item_name"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:text=""
+                    android:textColor="@color/red_300"
+                    android:textSize="@dimen/_8sdp"
+                    android:layout_alignParentEnd="true"
+                    />
+
+
+            </RelativeLayout>
+        </RelativeLayout>
+
+
+</RelativeLayout>

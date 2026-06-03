@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:id="@+id/cl_layout_sales_adapter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/rl_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/tv_item_code_sales_adapter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:text="4305787"
+                android:textAlignment="viewStart"
+                android:textColor="@color/purple_700"
+                android:textSize="@dimen/_9sdp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_item_name_sales_adapter"
+                android:layout_width="@dimen/_90sdp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_item_code_sales_adapter"
+                android:layout_marginStart="@dimen/_9sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:fontFamily="@font/inter_bold"
+                android:text="apple juice 500 ml"
+                android:textAlignment="viewStart"
+                android:textStyle="bold"
+                android:textColor="@color/grey_four"
+                android:textSize="@dimen/_9sdp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_cs_pc"
+            android:layout_width="@dimen/_120sdp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginBottom="@dimen/_5sdp">
+
+            <RelativeLayout
+                android:id="@+id/ll_cs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:id="@+id/tv_cs_price_sales_adapter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:padding="@dimen/_3sdp"
+                    android:text="cs"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"/>
+
+                <!--                <LinearLayout-->
+                <!--                    android:id="@+id/li_layout1"-->
+                <!--                    android:layout_marginTop="@dimen/_3sdp"-->
+                <!--                    android:layout_width="wrap_content"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_alignParentEnd="true"-->
+                <!--                    android:layout_centerInParent="true">-->
+
+                <TextView
+                    android:id="@+id/tv_cs_price_value_return_adapter_adapter"
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_toEndOf="@+id/tv_cs_price_sales_adapter"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:padding="@dimen/_3sdp"
+                    android:text="ffffffffff"
+                    android:textColor="@color/grey_three"
+                    android:visibility="gone"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold" />
+
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_minus_case_sales_adapter"
+                    android:layout_width="@dimen/_21sdp"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="@dimen/_3sdp">
+
+                    <ImageView
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:src="@drawable/minus" />
+                </RelativeLayout>
+
+                <EditText
+                    android:id="@+id/et_adj_csqty_sales_adapter"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_2sdp"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:padding="@dimen/_3sdp"
+                    android:hint="0"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold"
+                    android:enabled="false"
+                    android:background="@color/background"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:visibility="gone"
+                    android:layout_toStartOf="@+id/rl_minus_case_sales_adapter1"
+                    />
+                <RelativeLayout
+                    android:visibility="gone"
+                    android:id="@+id/rl_plus_case_sales_adapter1"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_width="@dimen/_21sdp"
+                    android:layout_height="@dimen/_12sdp">
+
+                    <ImageView
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/plus" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:visibility="invisible"
+                    android:id="@+id/rl_minus_case_sales_adapter1"
+                    android:layout_width="@dimen/_21sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@+id/et_adj_csqty_sales_adapter1">
+
+                    <ImageView
+                        android:id="@+id/iv_minus_case_sales_adapter1"
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_centerInParent="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="0dp"
+                        android:src="@drawable/minus" />
+                </RelativeLayout>
+
+
+                <EditText
+                    android:id="@+id/et_adj_csqty_sales_adapter1"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_3sdp"
+                    android:layout_marginEnd="@dimen/_3sdp"
+                    android:layout_toStartOf="@+id/rl_plus_case_sales_adapter"
+                    android:background="@drawable/button_home_white"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center_horizontal"
+                    android:hint="0"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/grey_three"
+                    android:textSize="@dimen/_7sdp" />
+
+
+                <RelativeLayout
+                    android:visibility="invisible"
+                    android:id="@+id/rl_plus_case_sales_adapter"
+                    android:layout_width="@dimen/_21sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_3sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true">
+
+                    <ImageView
+                        android:id="@+id/iv_plus_case_sales_adapter"
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/plus" />
+                </RelativeLayout>
+                <!--                </LinearLayout>-->
+            </RelativeLayout>
+
+
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:background="@color/light_grey"
+        android:layout_below="@+id/cl_layout_sales_adapter"
+        >
+    </View>
+
+</RelativeLayout>

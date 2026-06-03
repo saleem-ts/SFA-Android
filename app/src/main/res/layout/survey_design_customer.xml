@@ -1,0 +1,196 @@
+﻿<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_surveydesign"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_2sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_surveycustomer_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="@dimen/_6sdp"
+        app:cardElevation="0dp"
+        app:cardUseCompatPadding="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_card_border">
+            <TextView
+                android:id="@+id/tv_survey_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/surveys"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_12sdp"
+                android:fontFamily="@font/inter_bold"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+            <TextView
+                android:id="@+id/tv_scheduled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3 Scheduled"
+                android:textColor="@color/black1"
+                android:textSize="@dimen/_9sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:padding="@dimen/_1sdp"/>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSurveys"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:nestedScrollingEnabled="false"
+                android:layout_below="@+id/tv_survey_text"
+
+                />
+
+
+
+            <!--            <TextView-->
+<!--                android:id="@+id/tv_pending_availabilty"-->
+<!--                android:layout_width="@dimen/_45sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/Pending"-->
+<!--                android:textColor="@color/orange"-->
+<!--                android:background="@drawable/button_montly_percentage"-->
+<!--                android:textSize="@dimen/_9sdp"-->
+<!--                android:gravity="center"-->
+<!--                android:layout_below="@+id/tv_scheduled"-->
+<!--                android:fontFamily="@font/inter_regular"-->
+<!--                android:layout_alignParentEnd="true"-->
+<!--                android:layout_marginTop="@dimen/_20sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:layout_marginEnd="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_2sdp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_total_orders_text"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/availability_oos_check"-->
+<!--                android:textColor="@color/black1"-->
+<!--                android:textSize="@dimen/_12sdp"-->
+<!--                android:layout_below="@+id/tv_survey_text"-->
+<!--                android:fontFamily="@font/inter_semibold"-->
+<!--                android:layout_marginTop="@dimen/_8sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_total_orders"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/onshelf_backroom_stock"-->
+<!--                android:layout_marginTop="@dimen/_2sdp"-->
+<!--                android:textColor="@color/black2"-->
+<!--                android:textSize="@dimen/_10sdp"-->
+<!--                android:layout_below="@+id/tv_total_orders_text"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"-->
+<!--                android:fontFamily="@font/inter_regular" />-->
+<!--            <TextView-->
+<!--                android:id="@+id/tv_delivered_text"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/facing_share"-->
+<!--                android:textColor="@color/black1"-->
+<!--                android:textSize="@dimen/_12sdp"-->
+<!--                android:layout_below="@+id/tv_total_orders"-->
+<!--                android:fontFamily="@font/inter_semibold"-->
+<!--                android:layout_marginTop="@dimen/_12sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_delivered"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/top_10_sku"-->
+<!--                android:layout_marginTop="@dimen/_2sdp"-->
+<!--                android:textColor="@color/black2"-->
+<!--                android:textSize="@dimen/_10sdp"-->
+<!--                android:layout_below="@+id/tv_delivered_text"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"-->
+<!--                android:fontFamily="@font/inter_regular" />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_facing_share_pending"-->
+<!--                android:layout_width="@dimen/_45sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/Pending"-->
+<!--                android:textColor="@color/orange"-->
+<!--                android:background="@drawable/button_montly_percentage"-->
+<!--                android:textSize="@dimen/_9sdp"-->
+<!--                android:gravity="center"-->
+<!--                android:layout_below="@+id/tv_pending_availabilty"-->
+<!--                android:fontFamily="@font/inter_regular"-->
+<!--                android:layout_alignParentEnd="true"-->
+<!--                android:layout_marginTop="@dimen/_28sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:layout_marginEnd="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_2sdp"/>-->
+
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_not_delivered_text"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/competitor_presence"-->
+<!--                android:textColor="@color/black1"-->
+<!--                android:textSize="@dimen/_12sdp"-->
+<!--                android:layout_below="@+id/tv_delivered"-->
+<!--                android:fontFamily="@font/inter_semibold"-->
+<!--                android:layout_marginTop="@dimen/_12sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_not_delivered"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/capture_sku_prices"-->
+<!--                android:layout_marginTop="@dimen/_2sdp"-->
+<!--                android:textColor="@color/black2"-->
+<!--                android:textSize="@dimen/_10sdp"-->
+<!--                android:layout_below="@+id/tv_not_delivered_text"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_1sdp"-->
+<!--                android:fontFamily="@font/inter_regular" />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_competitor_done"-->
+<!--                android:layout_width="@dimen/_45sdp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/done"-->
+<!--                android:textColor="@color/green2"-->
+<!--                android:background="@drawable/button_montly_percentage"-->
+<!--                android:textSize="@dimen/_9sdp"-->
+<!--                android:gravity="center"-->
+<!--                android:layout_below="@+id/tv_facing_share_pending"-->
+<!--                android:fontFamily="@font/inter_regular"-->
+<!--                android:layout_alignParentEnd="true"-->
+<!--                android:layout_marginTop="@dimen/_35sdp"-->
+<!--                android:layout_marginStart="@dimen/_8sdp"-->
+<!--                android:layout_marginEnd="@dimen/_8sdp"-->
+<!--                android:padding="@dimen/_2sdp"/>-->
+
+
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#FFFFFF"
+    android:id="@+id/transaction_selection_loadin_details">
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true" />
+    <RelativeLayout
+        android:layout_marginBottom="@dimen/_5sdp"
+        android:id="@+id/rlAllData"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_marginEnd="@dimen/_13sdp"
+                    android:layout_marginStart="@dimen/_13sdp"
+                    android:id="@+id/selection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <TextView
+                        android:clickable="true"
+                        android:id="@+id/tv_last_visit"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:text="@string/Last_Visit"
+                        android:gravity="center"
+                        android:padding="@dimen/_5sdp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:textColor="#437EF6"
+                        android:textSize="@dimen/_10sdp"
+                        android:background="@drawable/ll_unselected"
+
+                        android:layout_marginEnd="@dimen/_5sdp"/>
+
+                    <TextView
+                        android:clickable="true"
+                        android:id="@+id/tv_last_thirty_days"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:text="@string/Last_Thirty_days"
+                        android:gravity="center"
+                        android:padding="@dimen/_5sdp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:textColor="#437EF6"
+                        android:textSize="@dimen/_10sdp"
+                        android:background="@drawable/ll_unselected"
+                        android:layout_marginEnd="@dimen/_5sdp"/>
+
+                    <TextView
+
+                        android:clickable="true"
+                        android:id="@+id/tv_mnth_till_date"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:text="@string/Month_Till_Date"
+                        android:gravity="center"
+                        android:padding="@dimen/_5sdp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:textColor="#437EF6"
+                        android:textSize="@dimen/_10sdp"
+                        android:background="@drawable/ll_unselected"/>
+
+                </LinearLayout>
+
+
+                <LinearLayout
+
+                    android:layout_below="@+id/selection"
+                    android:id="@+id/ll_start_end_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:clipChildren="false"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginEnd="@dimen/_13sdp"
+                    android:layout_marginStart="@dimen/_13sdp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:id="@+id/tv_start_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/interregular"
+                            android:text="@string/Select_start_date"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:textSize="@dimen/_11sdp"
+                            android:textColor="#6E6E6E" />
+
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cv_date_ar_mtd_header"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_below="@+id/tv_start_date"
+                            android:layout_marginStart="1dp"
+                            android:layout_marginEnd="@dimen/_5sdp"
+                            android:layout_marginBottom="1dp"
+                            app:cardCornerRadius="@dimen/_5sdp"
+                            android:background="@drawable/bg_ar_outline_card_new"
+                            android:elevation="0dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <ImageView
+                                    android:id="@+id/iv_start_date"
+                                    android:layout_width="@dimen/_20sdp"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_centerVertical="true"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_marginEnd="@dimen/_12sdp"
+                                    android:padding="@dimen/_2sdp"
+                                    android:rotation="@integer/mirror_flip"
+                                    android:rotationX="@integer/mirror_flip"
+                                    android:src="@drawable/calender_batch_invcnfrm" />
+
+                                <TextView
+                                    android:id="@+id/tv_start_day_text"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_12sdp"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:fontFamily="@font/segoe_ui_regular"
+                                    android:text="@string/dd_mm_yyyy1"
+                                    android:textSize="@dimen/_10sdp"
+                                    android:textColor="#C3C2C2"/>
+
+                            </RelativeLayout>
+
+                        </androidx.cardview.widget.CardView>
+
+
+                    </RelativeLayout>
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:id="@+id/tv_end_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/interregular"
+                            android:text="@string/select_End_date"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:textSize="@dimen/_11sdp"
+                            android:textColor="#6E6E6E" />
+
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cv_date2_ar_mtd_header"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_marginStart="@dimen/_5sdp"
+                            android:layout_below="@+id/tv_end_date"
+                            android:layout_marginEnd="1dp"
+                            android:layout_marginBottom="1dp"
+                            app:cardCornerRadius="@dimen/_5sdp"
+                            android:background="@drawable/bg_ar_outline_card_new"
+                            android:elevation="0dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <ImageView
+                                    android:id="@+id/iv_end_date"
+                                    android:layout_width="@dimen/_20sdp"
+                                    android:layout_height="@dimen/_20sdp"
+                                    android:layout_centerVertical="true"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_marginEnd="@dimen/_12sdp"
+                                    android:padding="@dimen/_2sdp"
+                                    android:rotation="@integer/mirror_flip"
+                                    android:rotationX="@integer/mirror_flip"
+                                    android:src="@drawable/calender_batch_invcnfrm" />
+
+                                <TextView
+                                    android:id="@+id/tv_end_date_text"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginStart="@dimen/_12sdp"
+                                    android:fontFamily="@font/segoe_ui_regular"
+                                    android:gravity="center_vertical"
+                                    android:textColor="#C3C2C2"
+                                    android:text="@string/dd_mm_yyyy1"
+                                    android:textSize="@dimen/_10sdp" />
+
+                            </RelativeLayout>
+
+                        </androidx.cardview.widget.CardView>
+
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                    <RelativeLayout
+                        android:layout_marginEnd="@dimen/_13sdp"
+                        android:layout_marginStart="@dimen/_13sdp"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_60sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_below="@+id/ll_start_end_date"
+                        android:id="@+id/cvlastvisit"
+                        android:background="@drawable/insightxml">
+                        <View
+                            android:id="@+id/view1"
+                            android:layout_width="6dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_9sdp"
+                            android:layout_marginBottom="@dimen/_8sdp"
+                            android:background="@drawable/insightnw"
+                            tools:ignore="MissingConstraints"
+                            android:layout_centerVertical="true"
+
+                            />
+
+                        <LinearLayout
+                            android:layout_toEndOf="@+id/view1"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_10sdp"
+                        android:id="@+id/right"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="Last visit"
+                            android:textSize="12sp"
+                            android:textColor="#888"/>
+
+                        <TextView
+                            android:id="@+id/tv_date_KPI_cusOp"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="Apr 20, 2024"
+                            android:textSize="18sp"
+                            android:textColor="#000000"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/tv_time_KPI_cusOp"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="Started : 11:30  •  End : 17:35"
+                            android:textSize="12sp"/>
+                    </LinearLayout>
+                    </RelativeLayout>
+
+
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_marginStart="@dimen/_13sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:id="@+id/rv_last_visit_details"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/cvlastvisit"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    tools:itemCount="1"
+                    android:orientation="horizontal"
+                    tools:listitem="@layout/activity_dynamic_kpi_home_adapter_new" />
+
+
+
+
+                 <RelativeLayout
+
+                     android:layout_marginStart="@dimen/_13sdp"
+                     android:layout_width="wrap_content"
+                     android:layout_height="wrap_content"
+                     android:layout_below="@+id/rv_last_visit_details"
+                     >
+                     <HorizontalScrollView
+                         android:id="@+id/hsv_carousel"
+                         android:layout_width="match_parent"
+                         android:layout_height="wrap_content"
+                         android:scrollbars="none">
+
+                     <LinearLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:orientation="horizontal">
+                     <RelativeLayout
+                         android:id="@+id/sale"
+                         android:paddingHorizontal="@dimen/_2sdp"
+                         android:layout_marginTop="@dimen/_5sdp"
+                         android:layout_marginEnd="@dimen/_4sdp"
+                         android:background="@drawable/insightxml"
+                         android:layout_width="@dimen/_280sdp"
+                         android:layout_height="wrap_content"
+                         android:paddingTop="@dimen/_8sdp"
+                         android:paddingBottom="@dimen/_5sdp">
+                         <RelativeLayout
+                             android:id="@+id/rlhead"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content">
+
+                             <!-- Title: Top Items Sold -->
+                             <!-- Aligned to the top-start (top-left) of the RelativeLayout -->
+                             <TextView
+                                 android:id="@+id/tv_top_items_title"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:layout_alignParentStart="true"
+                                 android:layout_alignParentTop="true"
+                                 android:layout_marginStart="@dimen/_5sdp"
+                                 android:fontFamily="sans-serif-medium"
+                                 android:text="Top Items Sold"
+                                 android:textColor="#212121"
+                                 android:textSize="@dimen/_12sdp"
+                                 android:textStyle="bold" />
+
+                             <!-- Subtitle: Best performing products -->
+                             <!-- Placed below the Title and aligned to its start edge -->
+                             <TextView
+                                 android:id="@+id/tv_top_items_subtitle"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/tv_top_items_title"
+                                 android:layout_alignStart="@id/tv_top_items_title"
+                                 android:layout_marginTop="4dp"
+                                 android:text="Best performing products"
+                                 android:textColor="#757575"
+                                 android:fontFamily="@font/segoe_ui_regular"
+                                 android:textSize="@dimen/_10sdp" />
+
+                             <!-- View Item-Wise Invoices Button -->
+                             <!-- Pinned to the end (right) and vertically aligned to match the Title's height -->
+
+
+                             <TextView
+                                 android:visibility="visible"
+                                 android:id="@+id/tv_view_invoices"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:textDirection="rtl"
+                                 android:text="@string/view_item_wise_invoices"
+                                 android:layout_toStartOf="@+id/iv_card_1"
+                                 android:layout_centerVertical="true"
+                                 android:textSize="@dimen/_9sdp"
+                                 android:gravity="start"
+                                 android:textColor="#F4511E"
+                                 android:fontFamily="@font/inter_semibold"
+                                 />
+                             <ImageView
+                                 android:layout_marginEnd="@dimen/_5sdp"
+                                 android:visibility="visible"
+                                 android:layout_alignParentEnd="true"
+                                 android:layout_centerVertical="true"
+                                 android:id="@+id/iv_card_1"
+                                 android:rotationY="0"
+                                 android:layout_width="@dimen/_5sdp"
+                                 android:layout_height="@dimen/_8sdp"
+                                 android:layout_marginStart="@dimen/_8sdp"
+                                 android:background="@drawable/viewnowvector"
+                                 />
+                         </RelativeLayout>
+
+                         <!-- The RecyclerView that holds the items -->
+                         <!-- Placed exactly below the Subtitle -->
+                         <androidx.recyclerview.widget.RecyclerView
+                             android:id="@+id/rv_iw_last_visit"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/rlhead"
+                             android:layout_marginTop="@dimen/_6sdp"
+                             android:nestedScrollingEnabled="false"
+                             android:orientation="vertical"
+                             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                             tools:itemCount="2"
+                             tools:listitem="@layout/item_top_sold_product" />
+
+                         <TextView
+                             android:id="@+id/tv_nodata_collection_detail"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/rv_iw_last_visit"
+                             android:gravity="center"
+                             android:layout_marginTop="10dp"
+                             android:text="@string/no_data_available"
+                             android:textColor="#757575"
+                             android:textSize="14sp"
+                             android:visibility="gone" />
+
+                     </RelativeLayout>
+
+                         <RelativeLayout
+                             android:id="@+id/bad"
+                             android:layout_marginStart="@dimen/_5sdp"
+                             android:paddingHorizontal="@dimen/_2sdp"
+                             android:layout_marginTop="@dimen/_5sdp"
+                             android:layout_marginEnd="@dimen/_4sdp"
+                             android:background="@drawable/insightxml"
+                             android:layout_width="@dimen/_280sdp"
+                             android:layout_height="wrap_content"
+                             android:paddingTop="@dimen/_8sdp"
+                             android:paddingBottom="@dimen/_5sdp">
+                             <RelativeLayout
+                                 android:id="@+id/rlhead2"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content">
+
+                                 <!-- Title: Top Items Sold -->
+                                 <!-- Aligned to the top-start (top-left) of the RelativeLayout -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_title2"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_alignParentStart="true"
+                                     android:layout_alignParentTop="true"
+                                     android:layout_marginStart="@dimen/_5sdp"
+                                     android:fontFamily="sans-serif-medium"
+                                     android:text="Damaged Returns"
+                                     android:textColor="#212121"
+                                     android:textSize="@dimen/_12sdp"
+                                     android:textStyle="bold" />
+
+                                 <!-- Subtitle: Best performing products -->
+                                 <!-- Placed below the Title and aligned to its start edge -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_subtitle2"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_below="@id/tv_top_items_title2"
+                                     android:layout_alignStart="@id/tv_top_items_title2"
+                                     android:layout_marginTop="4dp"
+                                     android:text="Most returned as Bad"
+                                     android:textColor="#757575"
+                                     android:fontFamily="@font/segoe_ui_regular"
+                                     android:textSize="@dimen/_10sdp" />
+
+                                 <!-- View Item-Wise Invoices Button -->
+                                 <!-- Pinned to the end (right) and vertically aligned to match the Title's height -->
+
+
+                                 <TextView
+                                     android:visibility="visible"
+                                     android:id="@+id/tv_view_invoices2"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:textDirection="rtl"
+                                     android:text="@string/view_item_wise_invoices"
+                                     android:layout_toStartOf="@+id/iv_card_2"
+                                     android:layout_centerVertical="true"
+                                     android:textSize="@dimen/_9sdp"
+                                     android:gravity="start"
+                                     android:textColor="#F4511E"
+                                     android:fontFamily="@font/inter_semibold"
+                                     />
+                                 <ImageView
+                                     android:layout_marginEnd="@dimen/_5sdp"
+                                     android:visibility="visible"
+                                     android:layout_alignParentEnd="true"
+                                     android:layout_centerVertical="true"
+                                     android:id="@+id/iv_card_2"
+                                     android:rotationY="0"
+                                     android:layout_width="@dimen/_5sdp"
+                                     android:layout_height="@dimen/_8sdp"
+                                     android:layout_marginStart="@dimen/_8sdp"
+                                     android:background="@drawable/viewnowvector"
+                                     />
+                             </RelativeLayout>
+
+                             <!-- The RecyclerView that holds the items -->
+                             <!-- Placed exactly below the Subtitle -->
+                             <androidx.recyclerview.widget.RecyclerView
+                                 android:id="@+id/rv_iw_last_visit2"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rlhead2"
+                                 android:layout_marginTop="@dimen/_6sdp"
+                                 android:nestedScrollingEnabled="false"
+                                 android:orientation="vertical"
+                                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                 tools:itemCount="2"
+                                 tools:listitem="@layout/item_top_sold_product" />
+
+                             <TextView
+                                 android:id="@+id/tv_nodata_collection_detail2"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rv_iw_last_visit2"
+                                 android:gravity="center"
+                                 android:layout_marginTop="10dp"
+                                 android:text="@string/no_data_available"
+                                 android:textColor="#757575"
+                                 android:textSize="14sp"
+                                 android:visibility="gone" />
+
+                         </RelativeLayout>
+                         <RelativeLayout
+                             android:id="@+id/good"
+                             android:layout_marginStart="@dimen/_5sdp"
+                             android:paddingHorizontal="@dimen/_2sdp"
+                             android:layout_marginTop="@dimen/_5sdp"
+                             android:layout_marginEnd="@dimen/_4sdp"
+                             android:background="@drawable/insightxml"
+                             android:layout_width="@dimen/_280sdp"
+                             android:layout_height="wrap_content"
+                             android:paddingTop="@dimen/_8sdp"
+                             android:paddingBottom="@dimen/_5sdp">
+                             <RelativeLayout
+                                 android:id="@+id/rlhead3"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content">
+
+                                 <!-- Title: Top Items Sold -->
+                                 <!-- Aligned to the top-start (top-left) of the RelativeLayout -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_title3"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_alignParentStart="true"
+                                     android:layout_alignParentTop="true"
+                                     android:layout_marginStart="@dimen/_5sdp"
+                                     android:fontFamily="sans-serif-medium"
+                                     android:text="Good Returns"
+                                     android:textColor="#212121"
+                                     android:textSize="@dimen/_12sdp"
+                                     android:textStyle="bold" />
+
+                                 <!-- Subtitle: Best performing products -->
+                                 <!-- Placed below the Title and aligned to its start edge -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_subtitle3"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_below="@id/tv_top_items_title3"
+                                     android:layout_alignStart="@id/tv_top_items_title3"
+                                     android:layout_marginTop="4dp"
+                                     android:text="Most returned as Good "
+                                     android:textColor="#757575"
+                                     android:fontFamily="@font/segoe_ui_regular"
+                                     android:textSize="@dimen/_10sdp" />
+
+                                 <!-- View Item-Wise Invoices Button -->
+                                 <!-- Pinned to the end (right) and vertically aligned to match the Title's height -->
+
+
+                                 <TextView
+                                     android:visibility="visible"
+                                     android:id="@+id/tv_view_invoices3"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:textDirection="rtl"
+                                     android:text="@string/view_item_wise_invoices"
+                                     android:layout_toStartOf="@+id/iv_card_3"
+                                     android:layout_centerVertical="true"
+                                     android:textSize="@dimen/_9sdp"
+                                     android:gravity="start"
+                                     android:textColor="#F4511E"
+                                     android:fontFamily="@font/inter_semibold"
+                                     />
+                                 <ImageView
+                                     android:layout_marginEnd="@dimen/_5sdp"
+                                     android:visibility="visible"
+                                     android:layout_alignParentEnd="true"
+                                     android:layout_centerVertical="true"
+                                     android:id="@+id/iv_card_3"
+                                     android:rotationY="0"
+                                     android:layout_width="@dimen/_5sdp"
+                                     android:layout_height="@dimen/_8sdp"
+                                     android:layout_marginStart="@dimen/_8sdp"
+                                     android:background="@drawable/viewnowvector"
+                                     />
+                             </RelativeLayout>
+
+                             <!-- The RecyclerView that holds the items -->
+                             <!-- Placed exactly below the Subtitle -->
+                             <androidx.recyclerview.widget.RecyclerView
+                                 android:id="@+id/rv_iw_last_visit3"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rlhead3"
+                                 android:layout_marginTop="@dimen/_6sdp"
+                                 android:nestedScrollingEnabled="false"
+                                 android:orientation="vertical"
+                                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                 tools:itemCount="2"
+                                 tools:listitem="@layout/item_top_sold_product" />
+
+                             <TextView
+                                 android:id="@+id/tv_nodata_collection_detail3"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rv_iw_last_visit3"
+                                 android:gravity="center"
+                                 android:layout_marginTop="10dp"
+                                 android:text="@string/no_data_available"
+                                 android:textColor="#757575"
+                                 android:textSize="14sp"
+                                 android:visibility="gone" />
+
+                         </RelativeLayout>
+                         <RelativeLayout
+
+                             android:id="@+id/ord"
+                             android:layout_marginStart="@dimen/_5sdp"
+                             android:paddingHorizontal="@dimen/_2sdp"
+                             android:layout_marginTop="@dimen/_5sdp"
+                             android:layout_marginEnd="@dimen/_4sdp"
+                             android:background="@drawable/insightxml"
+                             android:layout_width="@dimen/_280sdp"
+                             android:layout_height="wrap_content"
+                             android:paddingTop="@dimen/_8sdp"
+                             android:paddingBottom="@dimen/_5sdp">
+                             <RelativeLayout
+                                 android:id="@+id/rlhead4"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content">
+
+                                 <!-- Title: Top Items Sold -->
+                                 <!-- Aligned to the top-start (top-left) of the RelativeLayout -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_title4"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_alignParentStart="true"
+                                     android:layout_alignParentTop="true"
+                                     android:layout_marginStart="@dimen/_5sdp"
+                                     android:fontFamily="sans-serif-medium"
+                                     android:text="Top Items Ordered"
+                                     android:textColor="#212121"
+                                     android:textSize="@dimen/_12sdp"
+                                     android:textStyle="bold" />
+
+                                 <!-- Subtitle: Best performing products -->
+                                 <!-- Placed below the Title and aligned to its start edge -->
+                                 <TextView
+                                     android:id="@+id/tv_top_items_subtitle4"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:layout_below="@id/tv_top_items_title3"
+                                     android:layout_alignStart="@id/tv_top_items_title3"
+                                     android:layout_marginTop="4dp"
+                                     android:text="Best Performing products"
+                                     android:textColor="#757575"
+                                     android:fontFamily="@font/segoe_ui_regular"
+                                     android:textSize="@dimen/_10sdp" />
+
+                                 <!-- View Item-Wise Invoices Button -->
+                                 <!-- Pinned to the end (right) and vertically aligned to match the Title's height -->
+
+
+                                 <TextView
+                                     android:visibility="visible"
+                                     android:id="@+id/tv_view_invoices4"
+                                     android:layout_width="wrap_content"
+                                     android:layout_height="wrap_content"
+                                     android:textDirection="rtl"
+                                     android:text="@string/view_item_wise_invoices"
+                                     android:layout_toStartOf="@+id/iv_card_4"
+                                     android:layout_centerVertical="true"
+                                     android:textSize="@dimen/_9sdp"
+                                     android:gravity="start"
+                                     android:textColor="#F4511E"
+                                     android:fontFamily="@font/inter_semibold"
+                                     />
+                                 <ImageView
+                                     android:layout_marginEnd="@dimen/_5sdp"
+                                     android:visibility="visible"
+                                     android:layout_alignParentEnd="true"
+                                     android:layout_centerVertical="true"
+                                     android:id="@+id/iv_card_4"
+                                     android:rotationY="0"
+                                     android:layout_width="@dimen/_5sdp"
+                                     android:layout_height="@dimen/_8sdp"
+                                     android:layout_marginStart="@dimen/_8sdp"
+                                     android:background="@drawable/viewnowvector"
+                                     />
+                             </RelativeLayout>
+
+                             <!-- The RecyclerView that holds the items -->
+                             <!-- Placed exactly below the Subtitle -->
+                             <androidx.recyclerview.widget.RecyclerView
+                                 android:id="@+id/rv_iw_last_visit4"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rlhead4"
+                                 android:layout_marginTop="@dimen/_6sdp"
+                                 android:nestedScrollingEnabled="false"
+                                 android:orientation="vertical"
+                                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                 tools:itemCount="2"
+                                 tools:listitem="@layout/item_top_sold_product" />
+
+                             <TextView
+                                 android:id="@+id/tv_nodata_collection_detail4"
+                                 android:layout_width="match_parent"
+                                 android:layout_height="wrap_content"
+                                 android:layout_below="@id/rv_iw_last_visit4"
+                                 android:gravity="center"
+                                 android:layout_marginTop="10dp"
+                                 android:text="@string/no_data_available"
+                                 android:textColor="#757575"
+                                 android:textSize="14sp"
+                                 android:visibility="gone" />
+
+                         </RelativeLayout>
+                     </LinearLayout>
+
+                     </HorizontalScrollView>
+                 </RelativeLayout>
+
+
+
+            </RelativeLayout>
+
+
+
+
+        </androidx.core.widget.NestedScrollView>
+
+    </RelativeLayout>
+</RelativeLayout>

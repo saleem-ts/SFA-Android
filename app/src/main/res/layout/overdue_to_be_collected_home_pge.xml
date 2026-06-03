@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_parent_view_to_be_collected_fragment"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_3sdp"
+    android:layout_marginStart="@dimen/_3sdp"
+    app:layout_constraintCircleRadius="@dimen/_10sdp"
+    >
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_over_due"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        app:cardCornerRadius="@dimen/_5sdp"
+        app:cardUseCompatPadding="true"
+        app:cardElevation="0dp">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:background="@drawable/bg_card_border"
+            >
+            <RelativeLayout
+                android:id="@+id/rl_image"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginBottom="@dimen/_3sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                >
+                <ImageView
+                    android:id="@+id/iv_over_due"
+                    android:layout_width="@dimen/_19sdp"
+                    android:layout_height="@dimen/_19sdp"
+                    android:src="@drawable/overdue"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    />
+            </RelativeLayout>
+            <TextView
+                android:id="@+id/tv_over_due_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_toEndOf="@+id/rl_image"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/inter_semibold"
+                android:textColor="@color/black1"
+                android:text="6,000.00"
+                android:textSize="@dimen/_14sdp" />
+            <TextView
+                android:id="@+id/tv_overdue_to_be_collected_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:padding="@dimen/_1sdp"
+                android:text="@string/over_due_to_be_collected"
+                android:textColor="@color/black2"
+                android:layout_below="@+id/tv_over_due_amount"
+                android:textSize="@dimen/_10sdp" />
+
+            <!-- Overdue points + leaderboard -->
+            <LinearLayout
+                android:id="@+id/layout_points_leaderboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_overdue_to_be_collected_label"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Overdue points (TOP visually) -->
+                <TextView
+                    android:id="@+id/tv_over_due_count"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_1sdp"
+                    android:background="@drawable/cloud_overdue"
+                    android:text="150 Pts"
+                    android:textColor="@color/white_two"
+                    android:textSize="@dimen/_6sdp"
+                    android:fontFamily="@font/inter_medium"
+                    android:gravity="center"
+                    android:elevation="1dp" />
+
+                <!-- Leaderboard (under cloud visually) -->
+                <TextView
+                    android:id="@+id/tv_leaderboard"
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-5dp"
+                    android:background="@drawable/cloud_leaderboard"
+                    android:fontFamily="@font/segoe_ui_regular"
+                    android:gravity="center"
+                    android:padding="@dimen/_2sdp"
+                    android:text="@string/leaderboard"
+                    android:textColor="@color/black2"
+                    android:textSize="@dimen/_6sdp" />
+            </LinearLayout>
+
+
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

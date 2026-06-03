@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:id="@+id/vanHeader"
+    >
+    <include
+        android:id="@+id/abl_customer_selection"
+        layout="@layout/container_app_bar_layout_new" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/tr_out"
+        android:layout_below="@+id/abl_customer_selection"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_70sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="14dp">
+
+        <RelativeLayout
+            android:id="@+id/rl_trout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingEnd="@dimen/_15sdp"
+            android:background="@drawable/bg_transfer_out">
+
+            <!-- Right Watermark (same icon) -->
+            <FrameLayout
+                android:id="@+id/imgWatermarkContainer_out"
+                android:layout_width="@dimen/_62sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_alignParentEnd="true"
+                android:alpha="0.10">
+
+                <!-- Arrow (top) -->
+                <ImageView
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:src="@drawable/troarrow"
+                    android:tint="#BDBDBD"/>
+
+                <!-- Tray icon (bottom) -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_54sdp"
+                    android:layout_marginBottom="@dimen/_4sdp"
+                    android:src="@drawable/tr_in"
+                    android:tint="#BDBDBD"/>
+
+            </FrameLayout>
+
+            <!-- Icon Container (Double Circle) -->
+            <FrameLayout
+                android:id="@+id/iconContainer"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_16sdp">
+
+                <!-- Outer circle -->
+                <View
+                     android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_circle_outer"/>
+
+                <!-- Inner white circle -->
+                <View
+                    android:layout_width="@dimen/_22sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_circle_inner"/>
+
+                <!-- Icon -->
+                <ImageView
+                    android:id="@+id/toutBg"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_10sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/tr_out"
+                    android:tint="#4F7BFF"/>
+
+                <ImageView
+                    android:id="@+id/tout"
+                    android:layout_width="@dimen/_8sdp"
+                    android:layout_height="@dimen/_8sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:src="@drawable/troarrow"
+                    android:tint="#4F7BFF"/>
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/iconContainer"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/transfer_out"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="bold"/>
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/tvTitlesub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/iconContainer"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:text="@string/send_stock_to_another_van"
+                android:textColor="#E6FFFFFF"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_10sdp"/>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+    <androidx.cardview.widget.CardView
+        android:id="@+id/tr_in"
+        android:layout_below="@+id/tr_out"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_70sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:cardCornerRadius="14dp"
+        android:background="@drawable/bg_transfer_in">
+
+        <RelativeLayout
+            android:id="@+id/rltr_in"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingEnd="@dimen/_15sdp"
+            android:background="@drawable/bg_transfer_in">
+
+            <!-- Right Watermark (same icon) -->
+            <FrameLayout
+                android:id="@+id/imgWatermarkContainer"
+                android:layout_width="@dimen/_62sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:layout_alignParentEnd="true"
+                android:alpha="0.10">
+
+                <!-- Arrow (top) -->
+                <ImageView
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_36sdp"
+
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:src="@drawable/tr_in_arrow"/>
+
+                <!-- Tray icon (bottom) -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_54sdp"
+                    android:src="@drawable/tr_in"/>
+
+            </FrameLayout>
+
+            <!-- Icon Container (Double Circle) -->
+            <FrameLayout
+                android:id="@+id/iconContainer_in"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_16sdp">
+
+                <!-- Outer circle -->
+                <View
+                     android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_circle_outer_gray"/>
+
+                <!-- Inner white circle -->
+                <View
+                    android:layout_width="@dimen/_22sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_circle_inner"/>
+
+                <!-- Icon -->
+<!--                <ImageView-->
+<!--                    android:layout_width="@dimen/_10sdp"-->
+<!--                    android:layout_height="@dimen/_10sdp"-->
+<!--                    android:layout_gravity="center"-->
+<!--                    android:src="@drawable/tr_in"-->
+<!--                    />-->
+                <!-- Arrow (top) -->
+                <ImageView
+                    android:id="@+id/tin"
+                    android:layout_width="@dimen/_8sdp"
+                    android:layout_height="@dimen/_8sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/_2sdp"
+                    android:src="@drawable/tr_in_arrow"
+                    android:tint="#616161"/>
+
+                <!-- Tray / Base icon -->
+                <ImageView
+                    android:id="@+id/tinBg"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_10sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/tr_in"
+                    android:tint="#616161"/>
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvTitle_in"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/iconContainer_in"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/transfer_in"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textColor="#000000"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="bold"/>
+
+            <!-- Subtitle -->
+            <TextView
+                android:id="@+id/tvTitle_insub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/iconContainer_in"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:text="@string/receive_stock_from_another_van"
+                android:textColor="#000000"
+                android:fontFamily="@font/segoe_ui_regular"
+                android:textSize="@dimen/_10sdp"/>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+    <RelativeLayout
+        android:layout_below="@+id/tr_in"
+        android:id="@+id/rlAllData"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_7sdp"
+
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Todays_Activity"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:fontFamily="@font/segoe_ui_regular"
+            android:textSize="@dimen/_12sdp"/>
+
+        <TextView
+            android:layout_toStartOf="@+id/tvTransferOutCount"
+            android:id="@+id/tvTransferCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:paddingStart="@dimen/_9sdp"
+            android:paddingEnd="@dimen/_9sdp"
+            android:paddingTop="@dimen/_2sdp"
+            android:paddingBottom="@dimen/_2sdp"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:text="All (0)"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_8sdp"
+            android:background="@drawable/bg_badge_selected"
+            android:fontFamily="@font/segoe_ui_regular"/>
+        <TextView
+            android:layout_toStartOf="@+id/tvTransferInCount"
+            android:id="@+id/tvTransferOutCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:paddingStart="@dimen/_9sdp"
+            android:paddingEnd="@dimen/_9sdp"
+            android:paddingTop="@dimen/_2sdp"
+            android:paddingBottom="@dimen/_2sdp"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:text="T. Out (0)"
+            android:textColor="#333333"
+            android:textSize="@dimen/_8sdp"
+            android:background="@drawable/bg_badge_light"
+            android:fontFamily="@font/segoe_ui_regular"/>
+<TextView
+            android:layout_alignParentEnd="true"
+            android:id="@+id/tvTransferInCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_5sdp"
+    android:paddingStart="@dimen/_9sdp"
+    android:paddingEnd="@dimen/_9sdp"
+    android:paddingTop="@dimen/_2sdp"
+    android:paddingBottom="@dimen/_2sdp"
+    android:gravity="center_vertical"
+    android:layout_centerVertical="true"
+            android:text="T. In (0)"
+            android:textColor="#333333"
+            android:textSize="@dimen/_8sdp"
+            android:background="@drawable/bg_badge_light"
+            android:fontFamily="@font/segoe_ui_regular"/>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_nodata_vanstock_gs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rlAllData"
+        android:layout_marginTop="@dimen/_40sdp"
+        android:gravity="center_horizontal"
+        android:text="@string/No_data_available"
+        android:textAlignment="center"
+        android:textSize="@dimen/_15sdp"
+        android:visibility="gone" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/sr_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_below="@+id/rlAllData"
+        >
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:layout_below="@+id/lin_divider_add">
+
+<!--            <TextView-->
+<!--                android:id="@+id/text_transfer"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/Transfers"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textSize="@dimen/_10sdp"-->
+<!--                android:layout_marginTop="@dimen/_5sdp"-->
+<!--                android:layout_marginStart="@dimen/_5sdp"-->
+<!--                android:layout_alignParentStart="true"-->
+<!--                android:layout_marginBottom="@dimen/_8sdp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tv_size"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="2"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:layout_marginTop="@dimen/_5sdp"-->
+<!--                android:textSize="@dimen/_10sdp"-->
+<!--                android:layout_marginEnd="@dimen/_8sdp"-->
+<!--                android:layout_alignParentEnd="true"/>-->
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_items_transfer_fragment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </RelativeLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+
+</RelativeLayout>
